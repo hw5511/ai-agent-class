@@ -14,7 +14,7 @@ python scripts/agy_tool.py login-check --show-url
 ```
 
 - `LOGGED_IN` 이 나오면 바로 2번으로 간다.
-- `NOT_LOGGED_IN` 이 나오면 아래 3번 로그인 절차를 한다.
+- `NOT_LOGGED_IN` 이 나오면 아래 3번 `login` 절차를 한다.
 - `agy` 명령이 없으면 먼저 설치한다. 설치 방법은 agy 공식 안내를 따른다.
   설치 후 `agy --version` 이 나오는지 확인한다. 윈도우에서 PATH 에 안 잡혀도 스크립트가 LOCALAPPDATA 아래 agy/bin 폴더에서 찾는다.
 
@@ -31,6 +31,7 @@ python scripts/agy_tool.py video --video ad.mp4 --task "샷 단위로 정리해�
 | 하위 명령 | 하는 일 |
 |---|---|
 | `login-check` | 로그인 여부를 점검한다 |
+| `login` | 가상 콘솔에서 agy 를 띄워 인증 주소를 출력하고 받은 코드를 타이핑해 로그인한다 |
 | `image` | 이미지 한 장을 만들어 `--out` 으로 가져온다. 화면비 `--aspect` 1:1 2:3 3:2 3:4 4:3 9:16 16:9, 참조 이미지 `--ref` |
 | `ask` | agy 에게 물어본다. `--model`, `--file`, `--resume` |
 | `video` | 영상 파일을 그대로 읽혀 분석한다 |
@@ -39,23 +40,23 @@ python scripts/agy_tool.py video --video ad.mp4 --task "샷 단위로 정리해�
 - 여러 장이 필요하면 `image` 를 장마다 따로 실행한다. 동시에 불러도 스크립트가 한 장씩 순서대로 처리하므로 결과가 섞이지 않는다. 음성 · 영상 조립 같은 다른 작업과는 나란히 진행해도 된다.
 - 권한 플래그(`--dangerously-skip-permissions`)가 없으면 agy 는 아무 답 없이 끝난다. 스크립트가 항상 붙인다.
 
-## 3. 로그인 절차 (처음 쓰는 경우)
+## 3. 로그인 절차 (처음 쓰는 경우, 윈도우)
 
-agy 에는 `auth login` 같은 로그인 전용 명령이 없다. 로그인되지 않은 상태에서 `agy -p "..."` 를 실행하면
-인증 주소를 출력하고 60초 동안 기다린다.
+agy 에는 `auth login` 명령이 없다. 로그인 안 된 `agy -p "..."` 는 인증 주소를 출력하고 60초 기다린다.
+그런데 agy 는 **파이프(stdin)로 들어온 코드를 무시한다.** 진짜 콘솔에 타이핑해야 받으므로, 스크립트의 `login` 이 agy 를 가상 콘솔(ConPTY, pywinpty) 안에서 띄운다. pywinpty 가 없으면 스스로 설치한다.
 
-```
-Authentication required. Please visit the URL to log in:
-  https://accounts.google.com/o/oauth2/auth?...redirect_uri=https%3A%2F%2Fantigravity.google%2Foauth-callback...
-Waiting for authentication (timeout 60s)...
-Or, paste the authorization code here and press Enter:
+```bash
+python scripts/agy_tool.py login
 ```
 
-순서:
-1. `login-check --show-url` 이 출력한 인증 주소를 받는다.
-2. agy 를 백그라운드로 실행해 둔 채(`--print-timeout` 을 늘려 60초 안에 끝나지 않게 한다) 그 주소를 Playwright MCP 로 연다.
-3. 이미 로그인되어 있는 구글 프로필로 계정을 고르고 동의를 누른다. 비밀번호나 2단계 인증은 사용자가 직접 한다.
-4. agy 가 스스로 인증을 받거나, 화면에 나온 인증 코드를 agy 입력에 붙여 넣는다.
-5. 다시 `login-check` 로 `LOGGED_IN` 을 확인한 뒤 `image` 로 이미지 한 장 생성 테스트를 한다.
+`login` 은 백그라운드로 실행해 두고 아래 순서로 진행한다.
+1. `LOGIN_URL ...` 줄(같은 주소가 `%TEMP%/agy_login_url.txt` 에 저장됨)을 읽는다. 이 주소는 agy 한 번(60초)에만 유효하다.
+2. 그 주소를 Playwright MCP 로 이미 구글에 로그인된 브라우저 프로필에서 연다.
+3. 화면 순서: 계정 선택 → 「Google Antigravity(으)로 이동」 → `로그인` 버튼 → antigravity.google/oauth-callback 페이지.
+   마지막 페이지에 「애플리케이션에 이 코드를 붙여넣어 인증을 완료하세요」 문구와 `4/0` 으로 시작하는 긴 코드(73자), `클립보드에 복사` 버튼이 보인다.
+4. 그 코드를 `%TEMP%/agy_login_code.txt` 에 저장한다(또는 `login --code 코드` 로 다시 실행하지 말고 파일로 넘긴다). `login` 이 파일을 보자마자 콘솔에 코드 + Enter 를 타이핑한다.
+5. `LOGIN_OK` 가 나오면 토큰이 `~/.gemini/antigravity-cli/antigravity-oauth-token` 에 저장된 것이다. `login-check` 로 `LOGGED_IN` 을 확인하고 `image` 로 한 장 만들어 본다.
 
-주의: 구글 계정 비밀번호를 대신 입력하거나 저장하지 않는다. 로그인은 사용자 브라우저 프로필의 기존 로그인에 의존한다.
+- 60초 안에 코드가 오지 않으면 agy 가 끝나므로 `login` 이 새 agy 를 띄우고 새 주소를 다시 출력한다. 이전 주소의 코드는 쓸 수 없으니 새 주소로 다시 한다.
+- 시험은 `--home 빈폴더` 로 실제 로그인과 분리해서 한다.
+- 구글 비밀번호나 2단계 인증은 대신 입력하지 않는다. 사용자 브라우저 프로필의 기존 로그인에 의존한다.

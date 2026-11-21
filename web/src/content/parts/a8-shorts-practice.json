@@ -1,7 +1,7 @@
 {
   "id": "a8-shorts-practice",
   "title": "실습: 병렬 쇼츠 제작",
-  "summary": "대본, 타입캐스트 음성, agy 이미지, Remotion 조립을 병렬로 돌려 30초 쇼츠를 만든다.",
+  "summary": "한 번의 붙여넣기로 대본, 타입캐스트 음성, agy 이미지, Remotion 조립을 병렬로 돌려 30초 쇼츠를 만든다.",
   "slides": [
     {
       "id": "a8-shorts-practice-01",
@@ -27,7 +27,7 @@
         {
           "n": "!",
           "head": "준비물",
-          "body": "타입캐스트 cast 명령 · API 키 · agy 스킬 로그인"
+          "body": "4회차에서 만든 typecast-tts 스킬 · agy 스킬 로그인 · Remotion 공식 스킬"
         }
       ]
     },
@@ -67,7 +67,7 @@
         {
           "n": "!",
           "head": "걸리는 시간",
-          "body": "실측 첫 요청 30분 안팎 · 음성 이후 3분"
+          "body": "실측 18분 · 한 번 붙여넣기로 30초 mp4 완성"
         }
       ],
       "action": {
@@ -83,7 +83,7 @@
     {
       "id": "a8-shorts-practice-03",
       "template": "screen",
-      "title": "음성 단계에서 멈춤",
+      "title": "붙여넣고 완성까지",
       "screen": {
         "kind": "vscode",
         "folder": "shorts-class",
@@ -99,7 +99,7 @@
             },
             {
               "role": "tool",
-              "text": "Skill(create-typecast-shorts)"
+              "text": "Skill(typecast-tts)"
             },
             {
               "role": "tool",
@@ -107,16 +107,24 @@
             },
             {
               "role": "tool",
-              "text": "PowerShell(npx create-video@latest --yes --blank shorts)",
+              "text": "Skill(remotion-best-practices)"
+            },
+            {
+              "role": "tool",
+              "text": "PowerShell(npx create-video@latest --yes --blank eiffel-shorts)  백그라운드",
               "badge": 2
             },
             {
               "role": "tool",
-              "text": "Bash(python agy_tool.py image --prompt \"...\" --aspect 9:16 --out s1.jpg)"
+              "text": "PowerShell(python typecast.py timestamps --text-file script.txt)  백그라운드"
+            },
+            {
+              "role": "tool",
+              "text": "PowerShell(python agy_tool.py image --aspect 9:16 ...)  백그라운드"
             },
             {
               "role": "assistant",
-              "text": "대본과 이미지, Remotion 컴포지션은 준비됐지만 음성 생성은 하지 못했습니다. Typecast 음성에는 cast CLI 와 API 키가 필요한데 둘 다 없습니다.",
+              "text": "30초 쇼츠 렌더가 끝났습니다. 1080x1920, 30.0초, H.264 + AAC 입니다. 음성은 타입캐스트 타임스탬프로 만들었고 자막이 단어마다 맞춰집니다. 이미지는 agy 할당량 초과로 실패해서 Remotion 안의 그림으로 대신했습니다.",
               "badge": 3
             }
           ],
@@ -127,77 +135,23 @@
       "notes": [
         {
           "n": 1,
-          "head": "스킬 두 개 호출",
-          "body": "타입캐스트 쇼츠 스킬과 agy 스킬"
+          "head": "스킬 세 개 호출",
+          "body": "typecast-tts · agy · Remotion 스킬을 스스로 읽고 시작"
         },
         {
           "n": 2,
-          "head": "영상 프로젝트 생성",
-          "body": "Remotion 프로젝트 폴더 shorts"
-        },
-        {
-          "n": 3,
-          "head": "cast 와 키 없음",
-          "body": "대본 · 이미지 · 영상 틀까지 만들고 음성에서 중단"
-        },
-        {
-          "n": "!",
-          "head": "미리 준비",
-          "body": "cast 설치와 키 등록은 수업 전에 마쳐 둠"
-        }
-      ]
-    },
-    {
-      "id": "a8-shorts-practice-04",
-      "template": "screen",
-      "title": "이어서 완성",
-      "screen": {
-        "kind": "vscode",
-        "folder": "shorts-class",
-        "files": [],
-        "terminal": {
-          "vendor": "claude",
-          "cwd": "C:\\shorts-class",
-          "turns": [
-            {
-              "role": "user",
-              "text": "cast 는 설치해 뒀고 PATH 에도 넣었어. 키는 TYPECAST_API_KEY 환경변수에 있어. 무료 플랜이라 TTS 요청 진행해도 돼. 위 대본 그대로 쓰고 이어서 끝까지 만들어줘.",
-              "badge": 1
-            },
-            {
-              "role": "tool",
-              "text": "Bash(cast \"...\" --out narration.wav --timestamp-out captions.srt)",
-              "badge": 2
-            },
-            {
-              "role": "tool",
-              "text": "Bash(npx remotion render Shorts out/final.mp4)"
-            },
-            {
-              "role": "assistant",
-              "text": "30초대 쇼츠를 완성했고 final.mp4 까지 렌더했습니다. 영상은 32.0초이고 1080x1920 H.264 영상에 AAC 오디오가 들어 있습니다.",
-              "badge": 3
-            }
-          ],
-          "fit": true
-        },
-        "noSidebar": true
-      },
-      "notes": [
-        {
-          "n": 1,
-          "head": "이어서 요청",
-          "body": "cast 설치 · 키 준비 · 요금 승인을 알려 주고 계속"
-        },
-        {
-          "n": 2,
-          "head": "음성과 자막 시간",
-          "body": "음성 파일과 SRT 를 한 번의 요청으로 생성"
+          "head": "백그라운드 병렬",
+          "body": "영상 프로젝트 · 음성 · 이미지 요청 3개를 동시에 실행"
         },
         {
           "n": 3,
           "head": "완성 보고",
-          "body": "32초 · 1080x1920 · 소리 포함 mp4"
+          "body": "30초 · 1080x1920 · 소리 포함 mp4"
+        },
+        {
+          "n": "!",
+          "head": "실측",
+          "body": "17분 42초 · 도구 호출 54회 · 추가 메시지 없음"
         }
       ]
     },
@@ -211,13 +165,13 @@
         "badges": [
           {
             "n": 1,
-            "x": 50,
-            "y": 30
+            "x": 30,
+            "y": 18
           },
           {
             "n": 2,
-            "x": 25,
-            "y": 80
+            "x": 50,
+            "y": 78
           }
         ]
       },
@@ -225,17 +179,17 @@
         {
           "n": 1,
           "head": "장면 전환",
-          "body": "문장마다 이미지가 바뀌고 천천히 확대"
+          "body": "문장마다 배경이 바뀌고 천천히 확대"
         },
         {
           "n": 2,
           "head": "자막",
-          "body": "음성 타임스탬프에 맞춰 하단 표시"
+          "body": "음성 타임스탬프에 맞춰 단어마다 강조"
         },
         {
           "n": "!",
           "head": "내용 확인",
-          "body": "대본의 수치는 게시 전에 출처 확인"
+          "body": "화면 숫자와 음성 숫자가 다를 수 있음 · 게시 전 출처 확인"
         }
       ]
     }

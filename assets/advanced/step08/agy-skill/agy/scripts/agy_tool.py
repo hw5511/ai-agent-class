@@ -7,9 +7,12 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -67,6 +70,115 @@ def cmd_login_check(a) -> int:
         return 0
     out(f"UNKNOWN (rc={rc})\n{text[:800]}")
     return 1
+
+
+ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+URL_RE = re.compile(r"https://accounts\.google\.com/\S+")
+CODE_RE = re.compile(r"4/0[0-9A-Za-z_-]{20,}")
+
+
+def _ensure_winpty():
+    try:
+        import winpty  # noqa: F401
+    except ImportError:
+        out("pywinpty 가 없어 설치한다 (pip install pywinpty)")
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "pywinpty"], check=False)
+    import winpty
+    return winpty
+
+
+def cmd_login(a) -> int:
+    """로그인 안 된 agy 를 진짜 콘솔(ConPTY) 안에서 띄우고, 사용자가 브라우저에서 받은 인증 코드를 거기에 타이핑한다.
+    파이프(stdin)로 보낸 코드는 agy 가 무시하므로 콘솔이 꼭 필요하다. 콘솔 읽기는 스레드로 돌린다
+    (블로킹 읽기가 코드 입력을 60초 제한 뒤로 미루기 때문)."""
+    if os.name != "nt":
+        out("login 은 윈도우 전용이다 (ConPTY 사용).")
+        return 2
+    exe = find_agy()
+    if not exe:
+        out("NOT_INSTALLED: agy 명령을 찾을 수 없다.")
+        return 127
+    winpty = _ensure_winpty()
+    env = dict(os.environ)
+    home = Path(a.home).resolve() if a.home else Path.home()
+    if a.home:
+        home.mkdir(parents=True, exist_ok=True)
+        env.update(USERPROFILE=str(home), HOME=str(home), APPDATA=str(home / "AppData/Roaming"),
+                   LOCALAPPDATA=str(home / "AppData/Local"))
+    env["BROWSER"] = "none"
+    token = home / ".gemini" / "antigravity-cli" / "antigravity-oauth-token"
+    token_before = token.stat().st_mtime if token.exists() else 0
+    code_file = Path(a.code_file)
+    code_file.unlink(missing_ok=True)
+    url_file = Path(a.url_file)
+    url_file.unlink(missing_ok=True)
+    deadline = time.time() + a.total_timeout
+    attempt = 0
+    while time.time() < deadline:
+        attempt += 1
+        proc = winpty.PtyProcess.spawn([exe, "-p", "Reply with the single word OK.", "--dangerously-skip-permissions"],
+                                       cwd=str(home), env=env, dimensions=(40, 600))
+        screen: list[str] = []
+        lock = threading.Lock()
+
+        def reader():
+            while True:
+                try:
+                    chunk = proc.read(4096)
+                except Exception:
+                    break
+                if chunk:
+                    with lock:
+                        screen.append(ANSI_RE.sub("\n", chunk))
+
+        threading.Thread(target=reader, daemon=True).start()
+        t0 = time.time()
+        url_shown = False
+        typed = False
+        while proc.isalive() and time.time() < deadline:
+            with lock:
+                text = "".join(screen)
+            if not url_shown:
+                m = URL_RE.search(text)
+                if m:
+                    url_shown = True
+                    url_file.write_text(m.group(0), encoding="utf-8")
+                    out(f"LOGIN_URL (시도 {attempt}, agy 가 60초 기다린다): {m.group(0)}")
+                    sys.stdout.flush()
+            code = ""
+            if url_shown and not typed:
+                if a.code:
+                    code = a.code.strip()
+                elif code_file.exists():
+                    code = code_file.read_text(encoding="utf-8").strip()
+                    code_file.unlink(missing_ok=True)
+            if code:
+                if not CODE_RE.fullmatch(code):
+                    out("코드 형식이 아니다 (4/0 으로 시작하는 긴 문자열). 무시한다.")
+                    a.code = ""
+                else:
+                    proc.write(code + "\r")
+                    typed = True
+                    out(f"코드를 입력했다 ({time.time() - t0:.1f}초)")
+            time.sleep(0.2)
+        time.sleep(1)
+        with lock:
+            text = CODE_RE.sub("<code>", "".join(screen))
+        if proc.isalive():
+            try:
+                proc.terminate(force=True)
+            except OSError:
+                pass
+        ok = token.exists() and token.stat().st_mtime > token_before
+        if typed and ok:
+            out("LOGIN_OK (토큰 저장: " + str(token) + ")")
+            return 0
+        if typed:
+            out("코드를 넣었지만 로그인이 확인되지 않았다. 코드를 다시 받아야 한다.\n" + text[-600:])
+        elif time.time() < deadline:
+            out("60초 안에 코드가 오지 않아 agy 가 끝났다. 새 agy 로 다시 시작한다 (새 인증 주소를 써야 한다).")
+    out("LOGIN_TIMEOUT")
+    return 4
 
 
 def snapshot(root: Path) -> set[Path]:
@@ -187,6 +299,13 @@ def main() -> int:
     s = sub.add_parser("login-check")
     s.add_argument("--show-url", action="store_true")
     s.set_defaults(fn=cmd_login_check)
+    s = sub.add_parser("login")
+    s.add_argument("--code", default="", help="브라우저에서 받은 인증 코드 (없으면 --code-file 이 생기길 기다린다)")
+    s.add_argument("--code-file", default=str(Path(tempfile.gettempdir()) / "agy_login_code.txt"))
+    s.add_argument("--url-file", default=str(Path(tempfile.gettempdir()) / "agy_login_url.txt"))
+    s.add_argument("--home", default="", help="시험용 격리 홈 폴더 (비우면 실제 홈에 로그인)")
+    s.add_argument("--total-timeout", type=int, default=240)
+    s.set_defaults(fn=cmd_login)
     s = sub.add_parser("image")
     s.add_argument("--prompt", required=True)
     s.add_argument("--out", required=True)
