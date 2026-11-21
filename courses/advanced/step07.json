@@ -67,10 +67,10 @@
         "items": [
           {
             "link": {
-              "href": "https://woohee5511.notion.site/PM-Work-Step-7-345ea273b92681b1a3b6c6fc914aabc3",
-              "text": "PM 에이전트 Work 플레이북 복제하기"
+              "href": "https://app.notion.com/p/345ea273b92681b1a3b6c6fc914aabc3?duplicate=true",
+              "text": "7회차 1부 템플릿 복제하기"
             },
-            "desc": "Duplicate 클릭 → 내 워크스페이스로 복제"
+            "desc": "링크를 열면 복제 창이 바로 열립니다 → 개인 페이지에 추가"
           }
         ]
       }
@@ -194,10 +194,10 @@
           },
           {
             "link": {
-              "href": "https://woohee5511.notion.site/PM-347ea273b92681e191d3ce9586ffaa16",
-              "text": "Work DB 템플릿 복제하기"
+              "href": "https://app.notion.com/p/347ea273b92681e191d3ce9586ffaa16?duplicate=true",
+              "text": "7회차 2부 템플릿 복제하기"
             },
-            "desc": "우상단 복제 버튼 클릭 → 내 워크스페이스에 복제"
+            "desc": "링크를 열면 복제 창이 바로 열립니다 → 개인 페이지에 추가"
           }
         ]
       }
@@ -241,10 +241,10 @@
           },
           {
             "link": {
-              "href": "https://woohee5511.notion.site/PM-347ea273b92681e191d3ce9586ffaa16",
-              "text": "리허설용 Work DB 템플릿 복제하기"
+              "href": "https://app.notion.com/p/347ea273b92681e191d3ce9586ffaa16?duplicate=true",
+              "text": "7회차 2부 템플릿 복제하기"
             },
-            "desc": "복제 → Integration 연결 → 페이지 URL 을 Claude에게 전달"
+            "desc": "복제 창에서 추가 → Integration 연결 → 페이지 URL 을 Claude에게 전달"
           }
         ]
       }
