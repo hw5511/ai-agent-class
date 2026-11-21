@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 840" width="1792" height="840" font-family="Pretendard, 'Pretendard Variable', 'Malgun Gothic', sans-serif">
+<!-- A8 shadcn copies component code into the project -->
+<defs>
+  <filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#101113" flood-opacity="0.12"/></filter>
+  <filter id="shs" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#101113" flood-opacity="0.14"/></filter>
+  <marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1273c4"/></marker>
+  <marker id="ak" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101113"/></marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#12a150"/></marker>
+</defs>
+<rect x="35" y="120" width="840" height="665" rx="36" fill="rgb(234,243,251)"/>
+<rect x="910" y="120" width="845" height="665" rx="36" fill="rgb(255,246,240)"/>
+<text x="95" y="195" font-size="44" font-weight="800" fill="#101113" text-anchor="start">shadcn 저장소</text>
+<text x="965" y="195" font-size="44" font-weight="800" fill="#101113" text-anchor="start">내 프로젝트</text>
+<rect x="95" y="270" width="290" height="130" rx="16" fill="#fff" stroke="#c9ccd1" stroke-width="2" filter="url(#shs)"/>
+<text x="240" y="350" font-size="36" font-weight="800" fill="#101113" text-anchor="middle">Button</text>
+<rect x="425" y="270" width="290" height="130" rx="16" fill="#fff" stroke="#c9ccd1" stroke-width="2" filter="url(#shs)"/>
+<text x="570" y="350" font-size="36" font-weight="800" fill="#101113" text-anchor="middle">Card</text>
+<rect x="95" y="440" width="290" height="130" rx="16" fill="#fff" stroke="#c9ccd1" stroke-width="2" filter="url(#shs)"/>
+<text x="240" y="520" font-size="36" font-weight="800" fill="#101113" text-anchor="middle">Table</text>
+<rect x="425" y="440" width="290" height="130" rx="16" fill="#fff" stroke="#c9ccd1" stroke-width="2" filter="url(#shs)"/>
+<text x="570" y="520" font-size="36" font-weight="800" fill="#101113" text-anchor="middle">Sidebar</text>
+<circle cx="790" cy="250" r="28" fill="#1273c4" stroke="#fff" stroke-width="4"/><text x="790" y="260.6" font-size="29" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+<path d="M830 450L955 450" fill="none" stroke="#cfe3f5" stroke-width="24.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M830 450L955 450" fill="none" stroke="#1273c4" stroke-width="12.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M965.8 450.0L935.8 469.2L935.8 430.8Z" fill="#1273c4" stroke="#1273c4" stroke-width="7" stroke-linejoin="round"/>
+<text x="895" y="405" font-size="28" font-weight="800" fill="#1273c4" text-anchor="middle">복사</text>
+<rect x="965" y="270" width="720" height="300" rx="16" fill="#101113" stroke="#101113" stroke-width="0"/>
+<text x="1005" y="330" font-size="28" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">components/ui/</text>
+<text x="1005" y="378" font-size="28" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">  button.tsx</text>
+<text x="1005" y="426" font-size="28" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">  card.tsx</text>
+<text x="1005" y="474" font-size="28" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">  table.tsx</text>
+<text x="1005" y="522" font-size="28" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">  sidebar.tsx</text>
+<text x="1325" y="620" font-size="30" font-weight="800" fill="#1273c4" text-anchor="middle">코드 파일이 내 폴더로 들어온다</text>
+<circle cx="1655" cy="245" r="28" fill="#1273c4" stroke="#fff" stroke-width="4"/><text x="1655" y="255.6" font-size="29" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+<rect x="965" y="660" width="720" height="90" rx="16" fill="#fff" stroke="#1273c4" stroke-width="4"/>
+<text x="1325" y="718" font-size="32" font-weight="800" fill="#101113" text-anchor="middle">내 마음대로 고쳐 쓸 수 있다</text>
+<circle cx="1665" cy="665" r="28" fill="#1273c4" stroke="#fff" stroke-width="4"/><text x="1665" y="675.6" font-size="29" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+</svg>

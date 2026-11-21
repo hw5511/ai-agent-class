@@ -1,0 +1,225 @@
+{
+  "id": "a8-shadcn-practice",
+  "title": "실습: shadcn 으로 ERP 목업",
+  "summary": "shadcn 공식 스킬 설치와 ERP 대시보드 목업 5페이지 제작을 한 번에 맡긴다.",
+  "slides": [
+    {
+      "id": "a8-shadcn-practice-01",
+      "template": "screen",
+      "title": "shadcn 공식 스킬 설치 · ERP 요청",
+      "screen": {
+        "kind": "vscode",
+        "folder": "erp-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\erp-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "shadcn 공식 스킬 설치한다음 간단한 erp 대시보드 목업페이지 5페이지 정도 만들어줘",
+              "badge": 1
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "한 번에 붙여넣기",
+          "body": "스킬 설치와 5페이지 제작을 한 문장으로 요청"
+        },
+        {
+          "n": "!",
+          "head": "공식 스킬만 사용",
+          "body": "shadcn-ui/ui 저장소 스킬 · 비슷한 이름의 비공식 스킬 주의"
+        }
+      ],
+      "action": {
+        "label": "실습",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "shadcn 공식 스킬 설치한다음 간단한 erp 대시보드 목업페이지 5페이지 정도 만들어줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a8-shadcn-practice-02",
+      "template": "screen",
+      "title": "스킬 설치 진행",
+      "screen": {
+        "kind": "vscode",
+        "folder": "erp-class",
+        "files": [
+          {
+            "name": ".claude",
+            "folder": true
+          },
+          {
+            "name": "skills",
+            "depth": 1,
+            "folder": true
+          },
+          {
+            "name": "shadcn",
+            "depth": 2,
+            "badge": 2
+          },
+          {
+            "name": "migrate-radix-to-base",
+            "depth": 2
+          }
+        ],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\erp-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "shadcn 공식 스킬 설치한다음 간단한 erp 대시보드 목업페이지 5페이지 정도 만들어줘",
+              "badge": 1
+            },
+            {
+              "role": "tool",
+              "text": "Bash(pnpm dlx skills add shadcn/ui)"
+            },
+            {
+              "role": "assistant",
+              "text": "shadcn 공식 스킬을 설치했습니다. 이어서 ERP 대시보드 5페이지를 만들겠습니다.",
+              "badge": 2
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": false
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "명령 실행",
+          "body": "Claude 가 스킬 설치 명령을 직접 실행"
+        },
+        {
+          "n": 2,
+          "head": "설치 결과",
+          "body": "스킬 shadcn 과 migrate-radix-to-base 가 .claude/skills 에 설치"
+        },
+        {
+          "n": "!",
+          "head": "설치 시간",
+          "body": "20초 안팎 · 인터넷 연결 필요"
+        }
+      ],
+      "replaceWithCapture": "Claude Code 가 실제로 설치하는 화면"
+    },
+    {
+      "id": "a8-shadcn-practice-03",
+      "template": "screen",
+      "title": "ERP 대시보드 결과",
+      "screen": {
+        "kind": "web",
+        "url": "localhost:3000/dashboard",
+        "tabs": [
+          {
+            "title": "ERP 목업",
+            "icon": "globe",
+            "active": true
+          }
+        ],
+        "page": {
+          "type": "image",
+          "src": "/shots/a8/a8-erp-dashboard.svg"
+        },
+        "pins": [
+          {
+            "n": 1,
+            "x": 9,
+            "y": 28
+          },
+          {
+            "n": 2,
+            "x": 40,
+            "y": 24
+          },
+          {
+            "n": 3,
+            "x": 40,
+            "y": 55
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "사이드바 메뉴",
+          "body": "대시보드 · 주문 · 재고 · 거래처 · 보고서"
+        },
+        {
+          "n": 2,
+          "head": "요약 카드",
+          "body": "매출 · 신규 주문 · 재고 부족 · 미수금"
+        },
+        {
+          "n": 3,
+          "head": "표와 차트",
+          "body": "최근 주문 표 · 월별 매출 차트 · 주문 상태"
+        },
+        {
+          "n": "!",
+          "head": "목업 데이터",
+          "body": "실제 데이터가 아닌 예시 숫자"
+        }
+      ],
+      "replaceWithCapture": "실제로 만들어진 ERP 대시보드 캡처"
+    },
+    {
+      "id": "a8-shadcn-practice-04",
+      "template": "screen",
+      "title": "5페이지 구성",
+      "screen": {
+        "kind": "web",
+        "url": "localhost:3000",
+        "tabs": [
+          {
+            "title": "ERP 목업",
+            "icon": "globe",
+            "active": true
+          }
+        ],
+        "page": {
+          "type": "image",
+          "src": "/shots/a8/a8-erp-pages.svg"
+        },
+        "pins": [
+          {
+            "n": 1,
+            "x": 12,
+            "y": 18
+          },
+          {
+            "n": 2,
+            "x": 50,
+            "y": 42
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "페이지 5개",
+          "body": "대시보드 · 주문 · 재고 · 거래처 · 보고서"
+        },
+        {
+          "n": 2,
+          "head": "같은 컴포넌트",
+          "body": "카드 · 표 · 사이드바를 모든 페이지에서 공통 사용"
+        }
+      ],
+      "replaceWithCapture": "실제로 만들어진 5페이지 캡처"
+    }
+  ]
+}

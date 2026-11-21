@@ -1,0 +1,215 @@
+{
+  "id": "a8-showreel-practice",
+  "title": "실습: 에디토리얼 쇼릴",
+  "summary": "모델을 Opus 로 바꾼 뒤 Remotion 과 earshot 스킬로 가장 높은 품질의 쇼릴을 만든다.",
+  "slides": [
+    {
+      "id": "a8-showreel-practice-01",
+      "template": "screen",
+      "title": "/model 로 Opus 선택",
+      "screen": {
+        "kind": "vscode",
+        "folder": "reel-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\reel-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "/model",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": "Opus 5 — For complex tasks",
+              "badge": 2
+            },
+            {
+              "role": "assistant",
+              "text": "Sonnet 5 — Most efficient for everyday tasks"
+            },
+            {
+              "role": "assistant",
+              "text": "Haiku 4.5 — Fastest for quick answers"
+            },
+            {
+              "role": "assistant",
+              "text": "Fable 5"
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "/model 입력",
+          "body": "모델 선택 목록 표시"
+        },
+        {
+          "n": 2,
+          "head": "Opus 5 선택",
+          "body": "복잡한 작업에 적합한 모델"
+        }
+      ],
+      "action": {
+        "label": "명령어 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "/model"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a8-showreel-practice-02",
+      "template": "screen",
+      "title": "쇼릴 제작 요청",
+      "screen": {
+        "kind": "vscode",
+        "folder": "reel-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\reel-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "remotion 공식 스킬과 earshot 스킬을 설치한다음. 너가 만들수있는 최대의 퀄리티로 [영상주제]를 보여주는 프로페셔널한 에디토리얼 쇼릴을 만들어줘",
+              "badge": 1
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "[영상주제] 바꾸기",
+          "body": "보여줄 주제로 직접 교체 · 예 우리 동네 카페 · 개인 포트폴리오"
+        },
+        {
+          "n": "!",
+          "head": "Opus 사용량",
+          "body": "Sonnet 보다 사용량이 더 많이 소모"
+        }
+      ],
+      "action": {
+        "label": "실습",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "remotion 공식 스킬과 earshot 스킬을 설치한다음. 너가 만들수있는 최대의 퀄리티로 [영상주제]를 보여주는 프로페셔널한 에디토리얼 쇼릴을 만들어줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a8-showreel-practice-03",
+      "template": "screen",
+      "title": "스킬 설치 · 환경 준비",
+      "screen": {
+        "kind": "vscode",
+        "folder": "reel-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\reel-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "remotion 공식 스킬과 earshot 스킬을 설치한다음. 너가 만들수있는 최대의 퀄리티로 [영상주제]를 보여주는 프로페셔널한 에디토리얼 쇼릴을 만들어줘",
+              "badge": 1
+            },
+            {
+              "role": "tool",
+              "text": "Bash(npx skills add remotion-dev/skills)"
+            },
+            {
+              "role": "tool",
+              "text": "Bash(git clone https://github.com/Leonxlnx/earshot)"
+            },
+            {
+              "role": "tool",
+              "text": "Bash(python -m earshot doctor)"
+            },
+            {
+              "role": "assistant",
+              "text": "Remotion 공식 스킬 13개와 earshot 스킬을 설치했습니다. 쇼릴 제작을 시작합니다.",
+              "badge": 2
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "공식 스킬 설치",
+          "body": "Remotion 13개 스킬과 earshot 스킬"
+        },
+        {
+          "n": 2,
+          "head": "earshot 준비",
+          "body": "파이썬 패키지 설치 · 소리 분석 모델 내려받기"
+        },
+        {
+          "n": "!",
+          "head": "오래 걸리는 구간",
+          "body": "모델 1.1GB 내려받기 때문에 첫 실행이 느림"
+        }
+      ],
+      "replaceWithCapture": "Claude Code 가 실제로 설치하는 화면"
+    },
+    {
+      "id": "a8-showreel-practice-04",
+      "template": "screen",
+      "title": "Remotion Studio 미리보기",
+      "screen": {
+        "kind": "web",
+        "url": "localhost:3000",
+        "tabs": [
+          {
+            "title": "Remotion Studio",
+            "icon": "globe",
+            "active": true
+          }
+        ],
+        "page": {
+          "type": "image",
+          "src": "/shots/a8/a8-remotion-studio.svg"
+        },
+        "pins": [
+          {
+            "n": 1,
+            "x": 50,
+            "y": 78
+          },
+          {
+            "n": 2,
+            "x": 50,
+            "y": 88
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "장면 구성",
+          "body": "Intro · Chapter · Outro 순서의 타임라인"
+        },
+        {
+          "n": 2,
+          "head": "소리 확인",
+          "body": "earshot 이 들은 결과로 싱크와 음량 점검"
+        }
+      ],
+      "replaceWithCapture": "실제 쇼릴 제작 결과 캡처"
+    }
+  ]
+}

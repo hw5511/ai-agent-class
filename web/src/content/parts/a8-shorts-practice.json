@@ -1,0 +1,204 @@
+{
+  "id": "a8-shorts-practice",
+  "title": "실습: 병렬 쇼츠 제작",
+  "summary": "대본, 타입캐스트 음성, agy 이미지, Remotion 조립을 병렬로 돌려 30초 쇼츠를 만든다.",
+  "slides": [
+    {
+      "id": "a8-shorts-practice-01",
+      "template": "illustration",
+      "title": "쇼츠 제작 파이프라인",
+      "illustration": "/illustrations/a8-parallel-shorts.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "대본 작성",
+          "body": "30초 분량 과학 · 역사 이야기"
+        },
+        {
+          "n": 2,
+          "head": "병렬 작업",
+          "body": "음성과 이미지를 동시에 생성"
+        },
+        {
+          "n": 3,
+          "head": "Remotion 조립",
+          "body": "음성 길이에 맞춰 컷 배치 · 자막은 타임스탬프"
+        },
+        {
+          "n": "!",
+          "head": "준비물",
+          "body": "타입캐스트 스킬과 키 · agy 스킬 로그인"
+        }
+      ]
+    },
+    {
+      "id": "a8-shorts-practice-02",
+      "template": "screen",
+      "title": "쇼츠 제작 요청",
+      "screen": {
+        "kind": "vscode",
+        "folder": "shorts-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\shorts-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "remotion을 사용해서 그러면 30초 정도의 흥미로운 과학/역사적 사실을 설명하는 쇼츠 대본을 작성해줘. 그다음 대본은 타입캐스트 스킬로 타임스탬프 방식으로 음성 생성하고, 필요한 이미지나 에셋 소스는 agy스킬로 생성한다음 이를 조립해서 리모션으로 30초 분량의 쇼츠를 만들어줘. 병렬로 작업해야해.",
+              "badge": 1
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "한 번에 붙여넣기",
+          "body": "대본부터 조립까지 한 문장으로 요청"
+        },
+        {
+          "n": 2,
+          "head": "병렬 지시",
+          "body": "음성과 이미지 생성을 동시에 진행"
+        }
+      ],
+      "action": {
+        "label": "실습",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "remotion을 사용해서 그러면 30초 정도의 흥미로운 과학/역사적 사실을 설명하는 쇼츠 대본을 작성해줘. 그다음 대본은 타입캐스트 스킬로 타임스탬프 방식으로 음성 생성하고, 필요한 이미지나 에셋 소스는 agy스킬로 생성한다음 이를 조립해서 리모션으로 30초 분량의 쇼츠를 만들어줘. 병렬로 작업해야해."
+          }
+        ]
+      }
+    },
+    {
+      "id": "a8-shorts-practice-03",
+      "template": "screen",
+      "title": "병렬 작업 진행",
+      "screen": {
+        "kind": "vscode",
+        "folder": "shorts-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\shorts-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "remotion을 사용해서 그러면 30초 정도의 흥미로운 과학/역사적 사실을 설명하는 쇼츠 대본을 작성해줘. 그다음 대본은 타입캐스트 스킬로 타임스탬프 방식으로 음성 생성하고, 필요한 이미지나 에셋 소스는 agy스킬로 생성한다음 이를 조립해서 리모션으로 30초 분량의 쇼츠를 만들어줘. 병렬로 작업해야해.",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": "대본을 먼저 쓴 뒤 음성과 이미지를 병렬로 만들겠습니다.",
+              "badge": 2
+            },
+            {
+              "role": "tool",
+              "text": "Agent(타입캐스트 음성 · 타임스탬프 생성)"
+            },
+            {
+              "role": "tool",
+              "text": "Agent(agy 이미지 에셋 생성)"
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "대본 먼저",
+          "body": "음성과 이미지의 기준이 되는 대본"
+        },
+        {
+          "n": 2,
+          "head": "작업 동시 진행",
+          "body": "타입캐스트 음성과 agy 이미지가 같은 시간에 생성"
+        }
+      ],
+      "replaceWithCapture": "Claude Code 가 실제로 병렬 진행하는 화면"
+    },
+    {
+      "id": "a8-shorts-practice-04",
+      "template": "screen",
+      "title": "결과 파일",
+      "screen": {
+        "kind": "vscode",
+        "folder": "shorts-class",
+        "files": [
+          {
+            "name": "script.md",
+            "badge": 1
+          },
+          {
+            "name": "narration.wav"
+          },
+          {
+            "name": "narration.srt"
+          },
+          {
+            "name": "assets",
+            "folder": true,
+            "badge": 2
+          },
+          {
+            "name": "scene1.jpg",
+            "depth": 1
+          },
+          {
+            "name": "scene2.jpg",
+            "depth": 1
+          },
+          {
+            "name": "scene3.jpg",
+            "depth": 1
+          },
+          {
+            "name": "out",
+            "folder": true
+          },
+          {
+            "name": "short.mp4",
+            "depth": 1,
+            "badge": 3
+          }
+        ],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\shorts-class",
+          "turns": [
+            {
+              "role": "assistant",
+              "text": "30초 쇼츠를 out/short.mp4 로 렌더링했습니다."
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "대본 · 음성 · 자막",
+          "body": "script.md · narration.wav · narration.srt"
+        },
+        {
+          "n": 2,
+          "head": "이미지 에셋",
+          "body": "장면별 이미지 파일"
+        },
+        {
+          "n": 3,
+          "head": "완성 쇼츠",
+          "body": "30초 분량 mp4"
+        }
+      ],
+      "replaceWithCapture": "실제 제작 결과물 목록"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "step": 8,
+  "title": "컴포넌트 라이브러리와 영상 제작",
+  "hours": "2시간",
+  "goal": "화면 부품도 남이 만든 키트로 가져다 쓸 수 있음을 알고, shadcn 공식 스킬로 ERP 목업을 만들고, Remotion 과 earshot 으로 쇼릴을, agy 와 타입캐스트를 합쳐 병렬로 30초 쇼츠를 만든다.",
+  "topics": [
+    "컴포넌트 라이브러리란?",
+    "실습: shadcn 으로 ERP 목업",
+    "Remotion · earshot",
+    "실습: 에디토리얼 쇼릴",
+    "agy 스킬 · 이미지 생성",
+    "실습: 병렬 쇼츠 제작"
+  ],
+  "practice": "shadcn 공식 스킬로 ERP 목업 5페이지를 만들고, Opus 로 Remotion 쇼릴을 만든다. agy 스킬로 이미지 생성을 확인한 뒤 대본, 음성, 이미지, 조립을 병렬로 돌려 30초 쇼츠를 만든다.",
+  "parts": [
+    "a8-kit",
+    "a8-shadcn-practice",
+    "a8-remotion",
+    "a8-showreel-practice",
+    "a8-agy",
+    "a8-shorts-practice"
+  ]
+}
