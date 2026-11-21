@@ -67,7 +67,7 @@
         {
           "n": "!",
           "head": "걸리는 시간",
-          "body": "실측 18분 · 한 번 붙여넣기로 30초 mp4 완성"
+          "body": "실측 27분 · 한 번 붙여넣기로 30초 mp4 완성"
         }
       ],
       "action": {
@@ -111,20 +111,20 @@
             },
             {
               "role": "tool",
-              "text": "PowerShell(npx create-video@latest --yes --blank eiffel-shorts)  백그라운드",
+              "text": "PowerShell(npx create-video@latest --yes --blank oxford-short)  백그라운드",
               "badge": 2
             },
             {
               "role": "tool",
-              "text": "PowerShell(python typecast.py timestamps --text-file script.txt)  백그라운드"
+              "text": "PowerShell(python typecast.py timestamps --text-file script.txt)"
             },
             {
               "role": "tool",
-              "text": "PowerShell(python agy_tool.py image --aspect 9:16 ...)  백그라운드"
+              "text": "PowerShell(python agy_tool.py image --aspect 9:16 ...)  이미지 5장 백그라운드"
             },
             {
               "role": "assistant",
-              "text": "30초 쇼츠 렌더가 끝났습니다. 1080x1920, 30.0초, H.264 + AAC 입니다. 음성은 타입캐스트 타임스탬프로 만들었고 자막이 단어마다 맞춰집니다. 이미지는 agy 할당량 초과로 실패해서 Remotion 안의 그림으로 대신했습니다.",
+              "text": "30초 쇼츠 렌더가 끝났습니다. 1080x1920 세로, 약 30.5초입니다. 음성은 타입캐스트 단어 타임스탬프로 만들었고, agy 이미지 5장을 7개 장면에 넣어 Remotion 으로 조립했습니다.",
               "badge": 3
             }
           ],
@@ -141,17 +141,17 @@
         {
           "n": 2,
           "head": "백그라운드 병렬",
-          "body": "영상 프로젝트 · 음성 · 이미지 요청 3개를 동시에 실행"
+          "body": "영상 프로젝트 · 음성 · agy 이미지를 동시에 시작"
         },
         {
           "n": 3,
           "head": "완성 보고",
-          "body": "30초 · 1080x1920 · 소리 포함 mp4"
+          "body": "30.5초 · 1080x1920 · agy 이미지 5장 사용"
         },
         {
           "n": "!",
-          "head": "실측",
-          "body": "17분 42초 · 도구 호출 54회 · 추가 메시지 없음"
+          "head": "실측과 대체",
+          "body": "26분 47초 · 도구 51회 · agy 할당량이 없으면 Claude 가 Remotion 으로 그림을 대신 그림"
         }
       ]
     },
@@ -166,7 +166,7 @@
           {
             "n": 1,
             "x": 30,
-            "y": 18
+            "y": 24
           },
           {
             "n": 2,
@@ -179,7 +179,7 @@
         {
           "n": 1,
           "head": "장면 전환",
-          "body": "문장마다 배경이 바뀌고 천천히 확대"
+          "body": "문장마다 agy 이미지와 연도 큰 글자가 바뀜"
         },
         {
           "n": 2,
@@ -189,7 +189,7 @@
         {
           "n": "!",
           "head": "내용 확인",
-          "body": "화면 숫자와 음성 숫자가 다를 수 있음 · 게시 전 출처 확인"
+          "body": "연도와 수치는 Claude 가 기억으로 쓴 것 · 게시 전 출처 확인"
         }
       ]
     }
