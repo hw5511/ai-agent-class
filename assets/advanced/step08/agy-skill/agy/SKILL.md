@@ -16,7 +16,7 @@ python scripts/agy_tool.py login-check --show-url
 - `LOGGED_IN` 이 나오면 바로 2번으로 간다.
 - `NOT_LOGGED_IN` 이 나오면 아래 3번 로그인 절차를 한다.
 - `agy` 명령이 없으면 먼저 설치한다. 설치 방법은 agy 공식 안내를 따른다.
-  설치 후 새 터미널에서 `agy --version` 이 나오는지 확인한다.
+  설치 후 `agy --version` 이 나오는지 확인한다. 윈도우에서 PATH 에 안 잡혀도 스크립트가 LOCALAPPDATA 아래 agy/bin 폴더에서 찾는다.
 
 ## 2. 쓰는 법
 
@@ -36,7 +36,7 @@ python scripts/agy_tool.py video --video ad.mp4 --task "샷 단위로 정리해�
 | `video` | 영상 파일을 그대로 읽혀 분석한다 |
 
 - agy 는 이미지를 JPG 로 저장한다. png 를 요청해도 스크립트가 실제 형식에 맞춰 확장자를 고친다.
-- 여러 장이 필요하면 `image` 를 장마다 따로 실행한다. 서로 독립이라 병렬로 돌려도 된다.
+- 여러 장이 필요하면 `image` 를 장마다 따로 실행한다. 동시에 불러도 스크립트가 한 장씩 순서대로 처리하므로 결과가 섞이지 않는다. 음성 · 영상 조립 같은 다른 작업과는 나란히 진행해도 된다.
 - 권한 플래그(`--dangerously-skip-permissions`)가 없으면 agy 는 아무 답 없이 끝난다. 스크립트가 항상 붙인다.
 
 ## 3. 로그인 절차 (처음 쓰는 경우)

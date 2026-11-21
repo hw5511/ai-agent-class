@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -24,8 +25,19 @@ def out(text: str) -> None:
     print(text)
 
 
-def run_agy(args: list[str], timeout: int) -> tuple[int, str]:
+def find_agy() -> str | None:
+    """PATH 에 없어도 기본 설치 위치(윈도우 LOCALAPPDATA 아래 agy/bin, 맥 ~/.local/bin)에서 찾는다."""
     exe = shutil.which("agy")
+    if exe:
+        return exe
+    for cand in (Path(os.environ.get("LOCALAPPDATA", "")) / "agy" / "bin" / "agy.exe", Path.home() / ".local" / "bin" / "agy"):
+        if cand.exists():
+            return str(cand)
+    return None
+
+
+def run_agy(args: list[str], timeout: int) -> tuple[int, str]:
+    exe = find_agy()
     if not exe:
         return 127, "agy 명령을 찾을 수 없다. 설치와 PATH 를 확인하라."
     try:
@@ -63,7 +75,46 @@ def snapshot(root: Path) -> set[Path]:
     return {p for p in root.rglob("*") if p.suffix.lower() in EXTS}
 
 
+class ImageLock:
+    """image 를 동시에 여러 개 불러도 한 번에 하나씩 처리한다.
+    결과 파일을 "새로 생긴 파일"로 찾기 때문에, 동시에 돌면 서로의 결과가 섞인다."""
+
+    def __init__(self, wait: int = 1800):
+        import tempfile
+        self.path = Path(tempfile.gettempdir()) / "agy_image.lock"
+        self.wait = wait
+
+    def __enter__(self):
+        end = time.time() + self.wait
+        while True:
+            try:
+                self.fd = os.open(str(self.path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                return self
+            except FileExistsError:
+                try:
+                    if time.time() - self.path.stat().st_mtime > 900:  # 15분 넘은 잠금은 죽은 것으로 본다
+                        self.path.unlink()
+                        continue
+                except OSError:
+                    pass
+                if time.time() > end:
+                    raise TimeoutError("다른 이미지 생성이 끝나지 않는다")
+                time.sleep(1)
+
+    def __exit__(self, *exc):
+        os.close(self.fd)
+        try:
+            self.path.unlink()
+        except OSError:
+            pass
+
+
 def cmd_image(a) -> int:
+    with ImageLock():
+        return _image(a)
+
+
+def _image(a) -> int:
     refs = [Path(r).resolve() for r in a.ref]
     for r in refs:
         if not r.exists():

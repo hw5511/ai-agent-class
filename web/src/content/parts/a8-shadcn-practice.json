@@ -35,6 +35,11 @@
           "n": "!",
           "head": "공식 스킬만 사용",
           "body": "shadcn-ui/ui 저장소 스킬 · 비슷한 이름의 비공식 스킬 주의"
+        },
+        {
+          "n": "!",
+          "head": "걸리는 시간",
+          "body": "실측 18분 · 기다리는 동안 화면에 진행 표시"
         }
       ],
       "action": {
@@ -50,7 +55,7 @@
     {
       "id": "a8-shadcn-practice-02",
       "template": "screen",
-      "title": "스킬 설치 진행",
+      "title": "스킬 설치와 앱 만들기",
       "screen": {
         "kind": "vscode",
         "folder": "erp-class",
@@ -66,12 +71,16 @@
           },
           {
             "name": "shadcn",
-            "depth": 2,
-            "badge": 2
+            "depth": 2
           },
           {
             "name": "migrate-radix-to-base",
             "depth": 2
+          },
+          {
+            "name": "erp-dashboard",
+            "folder": true,
+            "badge": 2
           }
         ],
         "terminal": {
@@ -85,12 +94,21 @@
             },
             {
               "role": "tool",
-              "text": "Bash(pnpm dlx skills add shadcn/ui)"
+              "text": "PowerShell(npx -y skills add shadcn/ui -y)"
+            },
+            {
+              "role": "tool",
+              "text": "PowerShell(npx -y shadcn@latest init --name erp-dashboard --template vite)",
+              "badge": 2
+            },
+            {
+              "role": "tool",
+              "text": "PowerShell(npx -y shadcn@latest add sidebar card table badge chart ...)"
             },
             {
               "role": "assistant",
-              "text": "shadcn 공식 스킬을 설치했습니다. 이어서 ERP 대시보드 5페이지를 만들겠습니다.",
-              "badge": 2
+              "text": "shadcn 공식 스킬을 설치하고 ERP 대시보드 목업 5페이지를 만들었습니다. 빌드도 통과했습니다.",
+              "badge": 3
             }
           ],
           "fit": true
@@ -100,21 +118,20 @@
       "notes": [
         {
           "n": 1,
-          "head": "명령 실행",
-          "body": "Claude 가 스킬 설치 명령을 직접 실행"
+          "head": "스킬 설치",
+          "body": "npx skills add shadcn/ui · 스킬 shadcn 과 migrate-radix-to-base"
         },
         {
           "n": 2,
-          "head": "설치 결과",
-          "body": "스킬 shadcn 과 migrate-radix-to-base 가 .claude/skills 에 설치"
+          "head": "프로젝트 만들기",
+          "body": "shadcn init 으로 새 앱 폴더 erp-dashboard 생성"
         },
         {
-          "n": "!",
-          "head": "설치 시간",
-          "body": "20초 안팎 · 인터넷 연결 필요"
+          "n": 3,
+          "head": "완성 보고",
+          "body": "5페이지 구성과 빌드 통과 안내"
         }
-      ],
-      "replaceWithCapture": "Claude Code 가 실제로 설치하는 화면"
+      ]
     },
     {
       "id": "a8-shadcn-practice-03",
@@ -122,87 +139,32 @@
       "title": "ERP 대시보드 결과",
       "screen": {
         "kind": "web",
-        "url": "localhost:3000/dashboard",
+        "url": "localhost:4173",
         "tabs": [
           {
-            "title": "ERP 목업",
+            "title": "누리 ERP",
             "icon": "globe",
             "active": true
           }
         ],
         "page": {
           "type": "image",
-          "src": "/shots/a8/a8-erp-dashboard.svg"
+          "src": "/shots/a8/a8-erp-dashboard.png"
         },
         "pins": [
           {
             "n": 1,
-            "x": 9,
-            "y": 28
+            "x": 8,
+            "y": 14
           },
           {
             "n": 2,
-            "x": 40,
-            "y": 24
+            "x": 45,
+            "y": 19
           },
           {
             "n": 3,
-            "x": 40,
-            "y": 55
-          }
-        ]
-      },
-      "notes": [
-        {
-          "n": 1,
-          "head": "사이드바 메뉴",
-          "body": "대시보드 · 주문 · 재고 · 거래처 · 보고서"
-        },
-        {
-          "n": 2,
-          "head": "요약 카드",
-          "body": "매출 · 신규 주문 · 재고 부족 · 미수금"
-        },
-        {
-          "n": 3,
-          "head": "표와 차트",
-          "body": "최근 주문 표 · 월별 매출 차트 · 주문 상태"
-        },
-        {
-          "n": "!",
-          "head": "목업 데이터",
-          "body": "실제 데이터가 아닌 예시 숫자"
-        }
-      ],
-      "replaceWithCapture": "실제로 만들어진 ERP 대시보드 캡처"
-    },
-    {
-      "id": "a8-shadcn-practice-04",
-      "template": "screen",
-      "title": "5페이지 구성",
-      "screen": {
-        "kind": "web",
-        "url": "localhost:3000",
-        "tabs": [
-          {
-            "title": "ERP 목업",
-            "icon": "globe",
-            "active": true
-          }
-        ],
-        "page": {
-          "type": "image",
-          "src": "/shots/a8/a8-erp-pages.svg"
-        },
-        "pins": [
-          {
-            "n": 1,
-            "x": 12,
-            "y": 18
-          },
-          {
-            "n": 2,
-            "x": 50,
+            "x": 45,
             "y": 42
           }
         ]
@@ -210,16 +172,74 @@
       "notes": [
         {
           "n": 1,
-          "head": "페이지 5개",
-          "body": "대시보드 · 주문 · 재고 · 거래처 · 보고서"
+          "head": "사이드바 메뉴",
+          "body": "대시보드 · 주문 · 재고 · 고객 · 재무 5개 페이지"
         },
         {
           "n": 2,
-          "head": "같은 컴포넌트",
-          "body": "카드 · 표 · 사이드바를 모든 페이지에서 공통 사용"
+          "head": "요약 카드",
+          "body": "이번 달 매출 · 신규 주문 · 재고 부족 · 미수금"
+        },
+        {
+          "n": 3,
+          "head": "차트와 표",
+          "body": "매출 · 비용 추이 · 카테고리별 매출 · 최근 주문"
+        },
+        {
+          "n": "!",
+          "head": "예시 데이터",
+          "body": "실제 데이터가 아닌 더미 값"
         }
-      ],
-      "replaceWithCapture": "실제로 만들어진 5페이지 캡처"
+      ]
+    },
+    {
+      "id": "a8-shadcn-practice-04",
+      "template": "screen",
+      "title": "재무 페이지",
+      "screen": {
+        "kind": "web",
+        "url": "localhost:4173/finance",
+        "tabs": [
+          {
+            "title": "누리 ERP",
+            "icon": "globe",
+            "active": true
+          }
+        ],
+        "page": {
+          "type": "image",
+          "src": "/shots/a8/a8-erp-finance.png"
+        },
+        "pins": [
+          {
+            "n": 1,
+            "x": 45,
+            "y": 30
+          },
+          {
+            "n": 2,
+            "x": 8,
+            "y": 30
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "같은 구성 요소",
+          "body": "카드 · 표 · 차트 · 사이드바를 페이지마다 재사용"
+        },
+        {
+          "n": 2,
+          "head": "페이지 이동",
+          "body": "사이드바 메뉴로 5개 페이지 전환"
+        },
+        {
+          "n": "!",
+          "head": "직접 확인한 범위",
+          "body": "대시보드와 재무는 화면 확인 · 나머지 3페이지는 빌드까지"
+        }
+      ]
     }
   ]
 }
