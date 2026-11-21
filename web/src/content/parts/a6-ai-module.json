@@ -1,0 +1,59 @@
+{
+  "id": "a6-ai-module",
+  "title": "AI 모듈이란?",
+  "cover": false,
+  "summary": "Claude Code CLI를 프로그램에서 호출해 결과를 받는 AI 모듈을 살펴봅니다.",
+  "slides": [
+    {
+      "id": "a6-ai-module-01",
+      "template": "illustration",
+      "title": "claude -p · 비대화형 실행",
+      "illustration": "/illustrations/a6-print.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "앱에서 Claude 호출",
+          "body": "사용자 대신 프로그램이 요청 전달"
+        },
+        {
+          "n": 2,
+          "head": "한 번 실행 후 종료",
+          "body": "-p로 응답 출력 · 별도 대화 입력 없이 종료"
+        },
+        {
+          "n": 3,
+          "head": "백그라운드 처리",
+          "body": "호출한 프로그램에서 응답을 받아 후속 작업"
+        }
+      ]
+    },
+    {
+      "id": "a6-ai-module-02",
+      "template": "illustration",
+      "title": "CLI 래핑 · JSON 출력",
+      "illustration": "/illustrations/a6-wrapper.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "GWS와 같은 CLI 래핑",
+          "body": "다른 프로그램에서 Claude Code 실행"
+        },
+        {
+          "n": 2,
+          "head": "일정한 출력 구조",
+          "body": "--output-format json · --json-schema"
+        },
+        {
+          "n": 3,
+          "head": "호출 환경 선택",
+          "body": "개발·개인 실험의 구독 로그인 · 프로덕션의 API"
+        },
+        {
+          "n": "!",
+          "head": "구독 이용 범위",
+          "body": "계정 이용 한도와 적용 약관 확인"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "step": 6,
+  "title": "목적에 맞는 DB 설계와 AI 파이프라인",
+  "hours": "2시간",
+  "goal": "개인·업무 DB를 설계해 todo·work CRUD 스킬로 연결하고, 메모 DB에 영상 분석을 저장하는 앱과 study DB에 수업 노트를 정리하는 앱을 만듭니다.",
+  "topics": [
+    "목적에 맞는 DB 만들기",
+    "스키마 구조란?",
+    "데이터 타입이란?",
+    "실습 1 · 개인과 업무 DB",
+    "ETL이란?",
+    "AI 모듈이란?",
+    "AI 모듈이 필요한 이유",
+    "실습 2 · DB를 활용한 AI 파이프라인 만들기",
+    "실습 3 · study DB와 수업 노트"
+  ],
+  "practice": "개인·업무 DB와 todo·work 스킬을 만들고, 영상 링크 분석 결과는 메모 DB에, 강의 필기 정리 결과는 study DB에 저장하는 Electron 앱을 만듭니다.",
+  "parts": [
+    "a6-purpose",
+    "a6-schema",
+    "a6-types",
+    "a6-practice",
+    "a6-etl",
+    "a6-ai-module",
+    "a6-ai-needed",
+    "a6-pipeline",
+    "a6-study"
+  ]
+}

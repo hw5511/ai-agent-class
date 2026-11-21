@@ -1,0 +1,26 @@
+{
+  "id": "a6-purpose",
+  "title": "목적에 맞는 DB 만들기",
+  "cover": false,
+  "summary": "개인 일정과 업무 진행에 맞는 속성을 비교합니다.",
+  "slides": [
+    {
+      "id": "a6-purpose-01",
+      "template": "illustration",
+      "title": "개인 할일 · 업무 할일",
+      "illustration": "/illustrations/a6-purpose.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "개인 일정",
+          "body": "내가 할 일 · 마감일 · 생활 분류"
+        },
+        {
+          "n": 2,
+          "head": "업무 진행",
+          "body": "프로젝트 · 요청자 · 검토 단계"
+        }
+      ]
+    }
+  ]
+}
