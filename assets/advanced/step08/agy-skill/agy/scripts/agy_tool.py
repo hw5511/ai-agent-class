@@ -232,7 +232,14 @@ def _image(a) -> int:
         if not r.exists():
             out(f"참조 이미지가 없다: {r}")
             return 2
-    ask = a.prompt
+    if a.prompt_file:
+        pf = Path(a.prompt_file)
+        if not pf.exists():
+            out(f"프롬프트 파일이 없다: {pf}")
+            return 2
+        ask = pf.read_text(encoding="utf-8").strip()
+    else:
+        ask = a.prompt
     if a.aspect:
         ask += f"\n화면비는 {a.aspect} 로 만들어라."
     if refs:
@@ -307,7 +314,9 @@ def main() -> int:
     s.add_argument("--total-timeout", type=int, default=240)
     s.set_defaults(fn=cmd_login)
     s = sub.add_parser("image")
-    s.add_argument("--prompt", required=True)
+    g = s.add_mutually_exclusive_group(required=True)
+    g.add_argument("--prompt")
+    g.add_argument("--prompt-file", help="프롬프트를 UTF-8 텍스트 파일로 넘긴다 (여러 장을 만들 때 권장)")
     s.add_argument("--out", required=True)
     s.add_argument("--ref", action="append", default=[])
     s.add_argument("--aspect", default="")
