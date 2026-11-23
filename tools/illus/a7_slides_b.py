@@ -353,39 +353,65 @@ def mini_vs(x, y, w, h, kids, hit=None, term=None, panes=None, ghost=None, keyca
 
 def steps_first():
     b = [panel()]
-    fw, fh = 868, 400
-    xs = [20, 904]
-    ys = [14, 428]
-    P = r"PS C:\…\rehearsal_shared>"
-    P2 = r"PS C:\…\rehearsal_shared\PM>"
-    # 1 open folder + open terminal
-    x, y = xs[0], ys[0]
-    b += frame(x, y, fw, fh, 1, "폴더 열기 · 터미널 열기")
-    dx, dy = x + 24, y + 84
-    b += [R(dx, dy, 290, 292, 10, "#f7f8fa", "#c9ccd1", 1.5), T(dx + 18, dy + 36, "폴더 열기", 20, 800),
-          R(dx + 18, dy + 52, 254, 136, 8, "#fff", "#e5e5e5", 1.5)]
-    for i, (n, hit) in enumerate([("agent", False), ("rehearsal_shared", True), ("다운로드", False)]):
-        ry = dy + 60 + i * 42
-        if hit:
-            b += [R(dx + 24, ry, 242, 38, 6, "#fff", ACCENT, 3)]
-        b += [folder_ico(dx + 34, ry + 8, 0.38), T(dx + 66, ry + 27, n, 20, 800 if hit else 500, ACCENT if hit else "#3d4650")]
-    b += [R(dx + 100, dy + 214, 172, 44, 8, ACCENT), T(dx + 186, dy + 243, "폴더 선택", 20, 800, "#fff", "middle")]
-    b += [path(f"M{dx + 300} {dy + 150} L{dx + 336} {dy + 150}", ACCENT, True, True, 4)]
-    b += mini_vs(dx + 346, dy, fw - 24 - 346 - 24 + 24, 292, KIDS[:7], term=[(P + " ", TERM_TXT, 500)], keycap=["Ctrl", "`"], term_h=110)
-    # 2 cd + drag
-    x, y = xs[1], ys[0]
-    b += frame(x, y, fw, fh, 2, "cd 입력 · PM 폴더 끌어다 놓기")
-    b += mini_vs(x + 24, y + 84, fw - 48, fh - 108, KIDS[:7], hit="PM", term=[(P + " cd ", TERM_TXT, 700)], ghost=(x + 320, y + 214), term_h=130)
-    b += [path(f"M{x + 150} {y + 170} C{x + 200} {y + 190} {x + 270} {y + 215} {x + 316} {y + 236}", ACCENT, True, True, 4)]
-    # 3 Enter
-    x, y = xs[0], ys[1]
-    b += frame(x, y, fw, fh, 3, "Enter")
-    b += mini_vs(x + 24, y + 84, fw - 48, fh - 108, KIDS[:7], hit="PM", term=[(P + r" cd …\rehearsal_shared\PM", TERM_DIM, 500), (P2 + " ", TERM_TXT, 500)], keycap=["Enter"], term_h=130)
-    # 4 claude
-    x, y = xs[1], ys[1]
-    b += frame(x, y, fw, fh, 4, "claude 실행")
-    b += mini_vs(x + 24, y + 84, fw - 48, fh - 108, KIDS[:7], hit="PM",
-                 term=[(P2 + " claude", TERM_TXT, 700), ("✻ Welcome to Claude Code", "#e0956a", 800), (r"cwd: …\rehearsal_shared\PM", TERM_DIM, 500)], term_h=130)
+    fw, fh = 576, 316
+    xs = [20, 608, 1196]
+    y1 = 8
+    kids = KIDS[:6]
+    PP = "PS C:" + BS + "…" + BS + "rehearsal_shared>"
+    PP2 = "PS C:" + BS + "…" + BS + "rehearsal_shared" + BS + "PM>"
+    # 1 open folder + terminal
+    x = xs[0]
+    b += frame(x, y1, fw, fh, 1, "폴더 열기 · 터미널 열기")
+    b += mini_vs(x + 20, y1 + 76, fw - 40, 220, kids, term=[(PP + " ", TERM_TXT, 500)], keycap=["Ctrl", "`"], term_h=110, tsize=17, esize=17, erow=28)
+    # 2 cd + drag + Enter
+    x = xs[1]
+    b += frame(x, y1, fw, fh, 2, "cd · PM 폴더 · Enter")
+    x0, y0 = x + 20, y1 + 76
+    b += mini_vs(x0, y0, fw - 40, 220, kids, hit="PM", term=[(PP + " cd ", TERM_TXT, 700)], keycap=["Enter"], ghost=(x0 + 290, y0 + 66), term_h=110, tsize=17, esize=17, erow=28)
+    b += [path("M" + str(x0 + 150) + " " + str(y0 + 58) + " C" + str(x0 + 190) + " " + str(y0 + 48) + " " + str(x0 + 240) + " " + str(y0 + 70) + " " + str(x0 + 286) + " " + str(y0 + 84), ACCENT, True, True, 4)]
+    # 3 claude
+    x = xs[2]
+    b += frame(x, y1, fw, fh, 3, "claude 입력")
+    b += mini_vs(x + 20, y1 + 76, fw - 40, 220, kids, hit="PM", term=[("PS …" + BS + "PM> claude", TERM_TXT, 700)], term_h=110, tsize=17, esize=17, erow=28)
+    # 4 trust screen
+    x, y, w, h = 20, 340, 1752, 492
+    b += frame(x, y, w, h, 4, "신뢰 확인 · ↓ 한 번 후 Enter")
+    tx, ty, tw, th = x + 24, y + 84, 1120, h - 108
+    b += [R(tx, ty, tw, th, 8, DARK, DARKLINE, 2)]
+    lines = [
+        ("Accessing workspace:", TERM_TXT, 800),
+        ("C:" + BS + "Users" + BS + "내이름" + BS + "Documents" + BS + "rehearsal_shared" + BS + "PM", TERM_DIM, 500),
+        ("", TERM_TXT, 500),
+        ("Quick safety check: Is this a project you created or one you trust?", TERM_TXT, 700),
+        ("", TERM_TXT, 500),
+        ("⚠ This folder pre-approves 12 tool permissions in .claude/settings.json:", "#e0b050", 700),
+        ("WebSearch, WebFetch, Bash(python ../_공용/notion_poller.py *), … and 4 more.", TERM_DIM, 500),
+        ("These will apply without asking. Only proceed if you trust this configuration.", TERM_DIM, 500),
+        ("", TERM_TXT, 500),
+        ("❯ No, exit", "#fff", 800),
+        ("  Yes, I trust this folder", TERM_TXT, 700),
+        ("", TERM_TXT, 500),
+        ("Enter to confirm · Esc to cancel", TERM_DIM, 500),
+    ]
+    lh = 26
+    for i, (t_, c_, w_) in enumerate(lines):
+        b.append(T(tx + 22, ty + 30 + i * lh, t_, 20, w_, c_, mono=True))
+    # option rows: selected default (No) and the target (Yes)
+    oy = ty + 30 + 9 * lh
+    b += [R(tx + 10, oy - 20, 330, 28, 6, "none", RED, 2.5), R(tx + 10, oy + lh - 20, 420, 28, 6, "none", BLUE_T, 3)]
+    b += [path("M" + str(tx + 480) + " " + str(oy - 10) + " L" + str(tx + 480) + " " + str(oy + lh - 2), ACCENT, True, True, 4)]
+    # keys and result
+    kx = x + 1190
+    b += [R(kx, y + 100, 84, 64, 12, "#fff", INK, 3), T(kx + 42, y + 146, "↓", 40, 800, INK, "middle"),
+          T(kx + 108, y + 146, "+", 34, 600, MUTED, "middle"),
+          R(kx + 140, y + 100, 150, 64, 12, "#fff", INK, 3), T(kx + 215, y + 146, "Enter", 32, 800, INK, "middle")]
+    b += [path("M" + str(kx + 150) + " " + str(y + 186) + " L" + str(kx + 150) + " " + str(y + 250), ACCENT, True, True, 5)]
+    rx, ry, rw, rh = kx, y + 262, 540, 190
+    b += [R(rx, ry, rw, rh, 8, DARK, DARKLINE, 2),
+          R(rx + 20, ry + 20, rw - 40, 100, 8, "none", "#b4855b", 2),
+          T(rx + 40, ry + 58, "✻ Welcome to Claude Code", 22, 800, "#e0956a", mono=True),
+          T(rx + 40, ry + 90, "Sonnet 5", 18, 500, TERM_DIM, mono=True),
+          R(rx + 20, ry + 134, rw - 40, 40, 6, "none", DARKLINE, 2), T(rx + 38, ry + 162, ">", 20, 800, TERM_DIM, mono=True)]
     return b
 
 
@@ -410,11 +436,11 @@ def steps_repeat():
     b += mini_vs(ix, iy, iw, ih, kids, hit="김대표", panes=[[banner, (PMCWD, TERM_DIM, 500)], [("PS> cd ", TERM_TXT, 700)]],
                  ghost=(ix + 640, iy + 96), term_h=170, tsize=22, esize=20, erow=34)
     b += [path("M" + str(ix + 162) + " " + str(iy + 214) + " C" + str(ix + 168) + " " + str(iy + 60) + " " + str(ix + 500) + " " + str(iy + 30) + " " + str(ix + 636) + " " + str(iy + 108), ACCENT, True, True, 4)]
-    # 3 claude
-    b += frame(x1, y2, fw, fh, 3, "claude 실행")
+    # 3 claude + trust
+    b += frame(x1, y2, fw, fh, 3, "claude  +  ↓ · Enter")
     ix, iy = x1 + 24, y2 + 84
-    b += mini_vs(ix, iy, iw, ih, kids, hit="김대표", panes=[[banner, (PMCWD, TERM_DIM, 500)], [("> claude", TERM_TXT, 700), banner, (KDCWD, TERM_DIM, 500)]],
-                 term_h=170, tsize=22, esize=20, erow=34)
+    b += mini_vs(ix, iy, iw, ih, kids, hit="김대표", panes=[[banner, (PMCWD, TERM_DIM, 500)], [("> claude", TERM_TXT, 700), ("Quick safety check", TERM_DIM, 500), ("  No, exit", TERM_TXT, 500), ("❯ Yes, I trust", GREEN_T, 800)]],
+                 keycap=["↓", "Enter"], term_h=170, tsize=22, esize=20, erow=34)
     # 4 more (small)
     px, py = x2, y2
     b += [R(px, py, fw, fh, 14, "#fff", "#c9ccd1", 2)]
@@ -422,7 +448,7 @@ def steps_repeat():
     for i, n in enumerate(["박부장", "이과장", "정대리", "최주임"]):
         fx = px + 40 + (i % 2) * 400
         fy = py + 170 + (i // 2) * 110
-        b += [folder(fx, fy, 70, None), T(fx + 90, fy + 38, n, 26, 800), T(fx + 90, fy + 68, "분할 → cd → claude", 18, 600, MUTED)]
+        b += [folder(fx, fy, 70, None), T(fx + 90, fy + 38, n, 26, 800), T(fx + 90, fy + 68, "분할 → cd → claude → ↓ Enter", 18, 600, MUTED)]
     return b
 
 
