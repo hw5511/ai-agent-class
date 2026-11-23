@@ -211,16 +211,28 @@
               {
                 "role": "tool",
                 "text": "Read(rehearsal_shared\\guide.md)"
-              },
-              {
-                "role": "tool",
-                "text": "Read(.claude\\skills\\.env)"
               }
             ],
             "fit": true,
             "panel": {
-              "title": "Do you want to make this edit to rehearsal_shared\\_공용\\.env ?",
+              "title": "Bash command",
               "rows": [
+                {
+                  "seg": [
+                    {
+                      "t": "  python ..\\rehearsal_shared\\_공용\\setup_rehearsal.py all --agent-dir .",
+                      "c": "dim"
+                    }
+                  ]
+                },
+                {
+                  "seg": [
+                    {
+                      "t": "Do you want to proceed?",
+                      "c": "bold"
+                    }
+                  ]
+                },
                 {
                   "seg": [
                     {
@@ -233,7 +245,7 @@
                 {
                   "seg": [
                     {
-                      "t": "  2. Yes, allow all edits during this session",
+                      "t": "  2. Yes, and don't ask again for python commands",
                       "c": "dim"
                     }
                   ]
@@ -264,7 +276,7 @@
             "turns": [
               {
                 "role": "assistant",
-                "text": "세팅 통과\n키 이동 (agent → rehearsal_shared)      ✓ 통과\nStability 키 저장                       ✓ 통과\n노션 Task DB 연결                       ✓ 통과\nGit · Monitor 점검                      ✓ 통과\n권한 설정                               ✓ 통과\nSonnet 모델                             ✓ 통과\ndocx · xlsx 스킬 복사                   ✓ 통과",
+                "text": "세팅 통과\n노션 키 복사                                ✓ 통과\n네이버 키 복사                              ✓ 통과\nStability 키 저장                           ✓ 통과\nTask DB 연결                                ✓ 통과\n공식 docx · xlsx 스킬                       ✓ 통과\n패널 설정 (sonnet + 허용 목록)              ✓ 통과\nPython · requests · matplotlib              ✓ 통과\nGit Bash · Monitor 점검                     ✓ 통과\n구글 로그인 (gws)                           ✓ 통과",
                 "pre": true,
                 "badge": 3
               }
@@ -281,13 +293,13 @@
         },
         {
           "n": 2,
-          "head": "허용 선택",
-          "body": "작업 폴더 밖 쓰기 확인창에서 1번 Yes"
+          "head": "Bash 확인창에서 1번 Yes",
+          "body": "세팅 스크립트 실행 허용"
         },
         {
           "n": 3,
           "head": "세팅 통과 표",
-          "body": "7줄 모두 통과 확인"
+          "body": "9줄 모두 통과 확인"
         },
         {
           "n": "!",
