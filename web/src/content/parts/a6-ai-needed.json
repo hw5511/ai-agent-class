@@ -1,0 +1,49 @@
+{
+  "id": "a6-ai-needed",
+  "title": "AI 모듈이 필요한 이유",
+  "cover": false,
+  "summary": "코드로 처리할 값과 AI로 해석할 이미지 내용을 구분합니다.",
+  "slides": [
+    {
+      "id": "a6-ai-needed-01",
+      "template": "illustration",
+      "title": "정형 데이터 · 비정형 데이터",
+      "illustration": "/illustrations/a6-structured.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "정형 데이터",
+          "body": "날짜 · 길이 · URL 추출과 정렬은 코드"
+        },
+        {
+          "n": 2,
+          "head": "비정형 데이터",
+          "body": "영상 프레임의 사물·행동·의미는 AI 분석"
+        }
+      ]
+    },
+    {
+      "id": "a6-ai-needed-02",
+      "template": "illustration",
+      "title": "프레임과 자막을 함께 분석",
+      "illustration": "/illustrations/a6-multimodal.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "이미지 입력",
+          "body": "장면 전환 프레임을 하나씩 읽는 Sonnet"
+        },
+        {
+          "n": 2,
+          "head": "함께 넣는 정보",
+          "body": "메타데이터 · 있는 경우 자막"
+        },
+        {
+          "n": 3,
+          "head": "분석 한계",
+          "body": "선택된 장면 기준 · 자막 없는 음성은 미확인"
+        }
+      ]
+    }
+  ]
+}

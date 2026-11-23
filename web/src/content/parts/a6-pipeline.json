@@ -1,0 +1,474 @@
+{
+  "id": "a6-pipeline",
+  "title": "실습 2 · DB를 활용한 AI 파이프라인 만들기",
+  "cover": false,
+  "summary": "원문 전체를 한 번 입력하고 CLI 테스트부터 Electron 앱과 메모 DB 저장까지 확인합니다.",
+  "slides": [
+    {
+      "id": "a6-pipeline-01",
+      "template": "screen",
+      "title": "메모 DB와 영상 분석 앱 요청",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [],
+          "fit": true,
+          "input": {
+            "text": "이번에는 '메모'db를 만들어서 노션에 추가해줘. 그다음 뭘할거냐면 유튜브나 쇼츠 링크를 주면 그걸 우선 yt dlp로 영상다운, 메타데이터추출, 자동자막추출(있으면)을 먼저한다음, 다운로드한 영상을 장면전환감지로 주요프레임들을 추출해둔다음  claude -p json structured output으로 sonnet이 그 이미지들을 하나씩 읽고 이외 데이터도 같이 투입되어서, 그 내용을 토대로 영상 분석/요약 내용을 출력할거야. 그러면 메모 db 에 그 결과가 추가되었으면 좋겠어. 우선 너가 cli로 모듈을 만들어서 테스트를 거친다음, electron gui 앱으로 만들어서 실행까지 해줘",
+            "badge": 1
+          }
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "프롬프트 한 번 입력",
+          "body": "메모 DB · CLI 모듈과 테스트 · Electron 앱 실행"
+        },
+        {
+          "n": "!",
+          "head": "Claude의 작업",
+          "body": "설치와 실행도 Claude 담당 · 학생은 링크 입력"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "이번에는 '메모'db를 만들어서 노션에 추가해줘. 그다음 뭘할거냐면 유튜브나 쇼츠 링크를 주면 그걸 우선 yt dlp로 영상다운, 메타데이터추출, 자동자막추출(있으면)을 먼저한다음, 다운로드한 영상을 장면전환감지로 주요프레임들을 추출해둔다음  claude -p json structured output으로 sonnet이 그 이미지들을 하나씩 읽고 이외 데이터도 같이 투입되어서, 그 내용을 토대로 영상 분석/요약 내용을 출력할거야. 그러면 메모 db 에 그 결과가 추가되었으면 좋겠어. 우선 너가 cli로 모듈을 만들어서 테스트를 거친다음, electron gui 앱으로 만들어서 실행까지 해줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a6-pipeline-02",
+      "template": "screen",
+      "title": "Claude의 설치와 환경 확인",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [
+            {
+              "role": "tool",
+              "text": "yt-dlp --version / ffmpeg -version / ffprobe -version",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": "yt-dlp와 ffmpeg, ffprobe는 이미 설치되어 있습니다."
+            },
+            {
+              "role": "tool",
+              "text": "npm install --save-dev electron",
+              "badge": 2
+            },
+            {
+              "role": "assistant",
+              "text": "Electron 45.4.1 설치 후 CLI 모듈과 앱을 구성합니다."
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "영상 도구 확인",
+          "body": "기존 yt-dlp · ffmpeg · ffprobe 재사용"
+        },
+        {
+          "n": 2,
+          "head": "GUI 실행 도구",
+          "body": "리허설에서 Electron 설치 · 학생의 명령 입력 없음"
+        }
+      ]
+    },
+    {
+      "id": "a6-pipeline-03",
+      "template": "screen",
+      "title": "메모 DB 생성",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [
+            {
+              "role": "assistant",
+              "text": "메모 DB 속성",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": "제목        제목\n영상URL     URL\n채널        텍스트\n길이(초)    숫자\n요약        텍스트\n태그        다중 선택\n분석일      날짜",
+              "badge": 2,
+              "pre": true
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "메모 저장 목적",
+          "body": "원본 링크와 AI 분석 결과 보관"
+        },
+        {
+          "n": 2,
+          "head": "생성한 속성 7개",
+          "body": "제목 · 영상URL · 채널 · 길이 · 요약 · 태그 · 분석일"
+        }
+      ]
+    },
+    {
+      "id": "a6-pipeline-04",
+      "template": "screen",
+      "title": "CLI 모듈 제작",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [
+          {
+            "name": "src",
+            "folder": true
+          },
+          {
+            "name": "download.js",
+            "depth": 1
+          },
+          {
+            "name": "scenes.js",
+            "depth": 1
+          },
+          {
+            "name": "analyze.js",
+            "depth": 1
+          },
+          {
+            "name": "notion.js",
+            "depth": 1
+          },
+          {
+            "name": "cli.js",
+            "depth": 1
+          },
+          {
+            "name": "electron",
+            "folder": true
+          },
+          {
+            "name": "main.js",
+            "depth": 1
+          }
+        ],
+        "noSidebar": false,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [
+            {
+              "role": "tool",
+              "text": "Write(src/download.js) · Write(src/scenes.js)",
+              "badge": 1
+            },
+            {
+              "role": "tool",
+              "text": "Write(src/analyze.js) · Write(src/notion.js)",
+              "badge": 2
+            },
+            {
+              "role": "tool",
+              "text": "Write(src/cli.js) · Write(electron/main.js)",
+              "badge": 3
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "수집과 프레임",
+          "body": "yt-dlp 다운로드 · ffmpeg 장면 전환 감지"
+        },
+        {
+          "n": 2,
+          "head": "분석과 기록",
+          "body": "Sonnet 이미지 읽기 · JSON · 메모 DB 저장"
+        },
+        {
+          "n": 3,
+          "head": "같은 모듈의 두 입구",
+          "body": "CLI 테스트와 Electron 앱에서 재사용"
+        }
+      ]
+    },
+    {
+      "id": "a6-pipeline-05",
+      "template": "screen",
+      "title": "쇼츠 링크 다운로드와 자막 추출",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [
+            {
+              "role": "tool",
+              "text": "yt-dlp … https://www.youtube.com/shorts/wJD7PBnZCXw",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": "다운로드 완료 · 58초 · 1,392 KB · 9.9초",
+              "badge": 2
+            },
+            {
+              "role": "assistant",
+              "text": "메타데이터 추출 · 한국어 자동자막 추출 완료",
+              "badge": 3
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "쇼츠 링크 입력",
+          "body": "링크 하나로 영상 · 메타데이터 · 자막을 한 번에"
+        },
+        {
+          "n": 2,
+          "head": "영상 파일",
+          "body": "480p 이하 mp4 · 채널과 제목 확인"
+        },
+        {
+          "n": 3,
+          "head": "자동자막",
+          "body": "한국어 자동자막 vtt · 355자"
+        },
+        {
+          "n": "!",
+          "head": "봇 확인",
+          "body": "리허설 PC는 봇 확인 발생 · 브라우저 로그인 쿠키로 통과"
+        }
+      ]
+    },
+    {
+      "id": "a6-pipeline-06",
+      "template": "screen",
+      "title": "쇼츠 영상으로 모듈 검증",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [
+            {
+              "role": "assistant",
+              "text": "쇼츠 다운로드 9.9초 · 메타데이터 · 자동자막 355자",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": "장면 전환 15개 감지 · 주요 프레임 4장"
+            },
+            {
+              "role": "assistant",
+              "text": "analyze: done · Sonnet JSON · 11.7초 · 이미지 4장",
+              "badge": 2
+            },
+            {
+              "role": "assistant",
+              "text": "notion: saved · 서버 재조회로 행 1개와 본문 16개 블록 확인",
+              "badge": 3
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "쇼츠 한 번에 받기",
+          "body": "영상 · 메타데이터 · 자동자막"
+        },
+        {
+          "n": 2,
+          "head": "실제 Sonnet 분석",
+          "body": "0초 · 21.07초 · 22.07초 · 38.6초의 이미지 4장"
+        },
+        {
+          "n": 3,
+          "head": "메모 DB 저장",
+          "body": "속성 7개 · 본문 블록 16개 일치"
+        }
+      ]
+    },
+    {
+      "id": "a6-pipeline-07",
+      "template": "screen",
+      "title": "프레임별 분석과 JSON 결과",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a6-pipeline-frames.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 45.2,
+            "y": 7.9
+          },
+          {
+            "n": 2,
+            "x": 97.2,
+            "y": 7.9
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "장면별 이미지 읽기",
+          "body": "자막만 있는 오프닝 · 기울어진 지구 · 공전 도식"
+        },
+        {
+          "n": 2,
+          "head": "구조화된 분석 결과",
+          "body": "scenes · 장면 시점 · 자막 사용 여부"
+        },
+        {
+          "n": "!",
+          "head": "영상 출처",
+          "body": "4계절이 뚜렷한 이유는 무엇일까요? · AHA_knowledge channel · YouTube Shorts"
+        }
+      ]
+    },
+    {
+      "id": "a6-pipeline-08",
+      "template": "screen",
+      "title": "Electron 앱 실행",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a6-electron-app.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 16.6,
+            "y": 32.5
+          },
+          {
+            "n": 2,
+            "x": 16.6,
+            "y": 64.8
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "영상 링크 입력",
+          "body": "쇼츠 URL 입력과 분석 버튼"
+        },
+        {
+          "n": 2,
+          "head": "진행 상태",
+          "body": "수집 · 프레임 · Sonnet 분석 · 저장 단계"
+        }
+      ],
+      "replaceWithCapture": "Electron 내부 DOM 실행 확인 완료, 브라우저 화면 검수는 유키 단계"
+    },
+    {
+      "id": "a6-pipeline-09",
+      "template": "screen",
+      "title": "앱에서 분석한 결과",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a6-electron-result.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 16.6,
+            "y": 22.1
+          },
+          {
+            "n": 2,
+            "x": 16.6,
+            "y": 79.0
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "앱 결과 표시",
+          "body": "실제 Sonnet 결과 · 프레임 4장 로드"
+        },
+        {
+          "n": 2,
+          "head": "노션 저장 상태",
+          "body": "서버에서 다시 읽은 저장 행과 앱 결과 일치"
+        },
+        {
+          "n": "!",
+          "head": "영상 출처",
+          "body": "4계절이 뚜렷한 이유는 무엇일까요? · AHA_knowledge channel"
+        }
+      ]
+    },
+    {
+      "id": "a6-pipeline-10",
+      "template": "screen",
+      "title": "메모 DB 저장 결과 대조",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a6-notion-memo.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 18.7,
+            "y": 64.6
+          },
+          {
+            "n": 2,
+            "x": 24.6,
+            "y": 44.9
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "저장 후 노션 확인",
+          "body": "원본 링크 · 제목 · 채널 · 요약 한 행 대조"
+        },
+        {
+          "n": 2,
+          "head": "속성과 본문 점검",
+          "body": "속성 7개 · 본문 블록 16개 서버 재조회로 일치"
+        }
+      ]
+    }
+  ]
+}

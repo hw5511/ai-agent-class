@@ -1,0 +1,44 @@
+{
+  "id": "a6-schema",
+  "title": "스키마 구조란?",
+  "cover": false,
+  "summary": "스키마의 속성과 실제로 저장한 데이터의 차이를 확인합니다.",
+  "slides": [
+    {
+      "id": "a6-schema-01",
+      "template": "illustration",
+      "title": "속성 이름 · 타입 · 선택값",
+      "illustration": "/illustrations/a6-schema.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "스키마 구조",
+          "body": "저장할 속성의 이름 · 타입 · 선택값 정의"
+        },
+        {
+          "n": 2,
+          "head": "데이터 입력",
+          "body": "정해진 속성에 맞는 할일 한 건"
+        }
+      ]
+    },
+    {
+      "id": "a6-schema-02",
+      "template": "illustration",
+      "title": "스키마와 데이터",
+      "illustration": "/illustrations/a6-schema-data.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "공통 구조",
+          "body": "할일 · 상태 · 마감일 속성"
+        },
+        {
+          "n": 2,
+          "head": "행마다 다른 값",
+          "body": "병원 예약 · 장보기 · 독서"
+        }
+      ]
+    }
+  ]
+}

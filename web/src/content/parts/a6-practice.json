@@ -1,0 +1,819 @@
+{
+  "id": "a6-practice",
+  "title": "실습 1 · 개인과 업무 DB",
+  "cover": false,
+  "summary": "대시보드에서 개인·업무 DB를 설계하고 todo·work 스킬로 연결합니다.",
+  "slides": [
+    {
+      "id": "a6-practice-01",
+      "template": "screen",
+      "title": "새 개인 페이지",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a6-notion-new-page.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 8,
+            "y": 55
+          },
+          {
+            "n": 2,
+            "x": 23,
+            "y": 34
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "새 페이지 추가",
+          "body": "노션 개인 페이지 영역의 새 페이지"
+        },
+        {
+          "n": 2,
+          "head": "페이지 선택",
+          "body": "데이터베이스 대신 빈 페이지"
+        }
+      ]
+    },
+    {
+      "id": "a6-practice-02",
+      "template": "screen",
+      "title": "대시보드",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a6-notion-dashboard.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 25,
+            "y": 34
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "페이지 제목",
+          "body": "새 개인 페이지 제목 대시보드"
+        }
+      ]
+    },
+    {
+      "id": "a6-practice-03",
+      "template": "screen",
+      "title": "연결된 페이지 목록",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [],
+          "fit": true,
+          "input": {
+            "text": "현재 노션 cli스킬에 연결된 페이지 목록 설명해줘",
+            "badge": 1
+          }
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "페이지 목록 요청",
+          "body": "기존 notion-cli 스킬의 연결 범위 조회"
+        },
+        {
+          "n": "!",
+          "head": "대시보드 확인",
+          "body": "연결 추가와 새 페이지의 검색 반영 여부"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "현재 노션 cli스킬에 연결된 페이지 목록 설명해줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a6-practice-04",
+      "template": "screen",
+      "title": "목록에 없을 때의 연결",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a6-notion-connect.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 97,
+            "y": 13
+          },
+          {
+            "n": 2,
+            "x": 69,
+            "y": 66
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "페이지 연결 메뉴",
+          "body": "대시보드 오른쪽 위 메뉴의 연결"
+        },
+        {
+          "n": 2,
+          "head": "기존 claude 연결",
+          "body": "5회차 연결 추가 후 페이지 목록 재확인"
+        }
+      ]
+    },
+    {
+      "id": "a6-practice-05",
+      "template": "screen",
+      "title": "개인할일 스키마 추천",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [],
+          "fit": true,
+          "input": {
+            "text": "대시보드 페이지에 '개인할일'관리하기 위한 db를 만들려고 해 스키마 구조와 레이아웃뷰를 추천해줄래?",
+            "badge": 1
+          }
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "설계 추천 요청",
+          "body": "대시보드 페이지 · 개인할일 목적 · 스키마와 뷰"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "대시보드 페이지에 '개인할일'관리하기 위한 db를 만들려고 해 스키마 구조와 레이아웃뷰를 추천해줄래?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a6-practice-06",
+      "template": "screen",
+      "title": "개인할일 추천안",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [
+            {
+              "role": "assistant",
+              "text": "개인 할일 DB 추천안",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": "할일        제목\n상태        상태 · 할 일 / 진행 중 / 완료\n마감일      날짜\n우선순위    선택 · 높음 / 보통 / 낮음\n분류        선택 · 업무 / 개인 / 공부 / 집안일\n메모        텍스트",
+              "badge": 2,
+              "pre": true
+            },
+            {
+              "role": "assistant",
+              "text": "보드 · 상태별 / 캘린더 · 마감일 기준\n테이블 · 완료 제외, 마감일 정렬",
+              "badge": 3,
+              "pre": true
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "Sonnet 추천안",
+          "body": "실제 연결 리허설의 개인 할일 속성 6개"
+        },
+        {
+          "n": 2,
+          "head": "속성별 판단",
+          "body": "개인 할일에 업무 분류 포함 여부"
+        },
+        {
+          "n": 3,
+          "head": "레이아웃 추천",
+          "body": "보드 · 캘린더 · 테이블"
+        }
+      ]
+    },
+    {
+      "id": "a6-practice-07",
+      "template": "screen",
+      "title": "추천 내용 판단",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [
+            {
+              "role": "assistant",
+              "text": "분류: 업무 / 개인 / 집안일 / 공부",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": "테이블: 전체 목록이지만 완료가 아닌 것만 표시",
+              "badge": 2
+            },
+            {
+              "role": "assistant",
+              "text": "상태: 할 일 / 진행 중 / 완료",
+              "badge": 3
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "분류의 범위",
+          "body": "개인 DB에 업무까지 포함할지 판단"
+        },
+        {
+          "n": 2,
+          "head": "전체의 의미",
+          "body": "완료 항목도 조회할지 판단"
+        },
+        {
+          "n": 3,
+          "head": "진행 단계",
+          "body": "진행 중 구분이 필요한지 판단"
+        }
+      ]
+    },
+    {
+      "id": "a6-practice-08",
+      "template": "screen",
+      "title": "레이아웃 뷰 선택",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a6-notion-views.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 41,
+            "y": 59
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "같은 DB의 다른 보기",
+          "body": "상태별 보드 · 마감일 캘린더 · 전체 표"
+        },
+        {
+          "n": "!",
+          "head": "리허설 생성 결과",
+          "body": "추천 뷰 3개와 자동 Default view 1개"
+        }
+      ]
+    },
+    {
+      "id": "a6-practice-09",
+      "template": "screen",
+      "title": "개인할일 DB 생성",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [],
+          "fit": true,
+          "input": {
+            "text": "그대로 db를 만들고 샘플데이터 5개 정도 추가해줘",
+            "badge": 1
+          }
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "논의한 구조로 생성",
+          "body": "스키마 판단 후 DB와 샘플 5개 요청"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "그대로 db를 만들고 샘플데이터 5개 정도 추가해줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a6-practice-10",
+      "template": "screen",
+      "title": "개인 할일 샘플 5개",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a6-notion-personal.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 27,
+            "y": 39
+          },
+          {
+            "n": 2,
+            "x": 40,
+            "y": 70
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "DB 속성 대조",
+          "body": "합의한 속성 이름 · 타입 · 선택값"
+        },
+        {
+          "n": 2,
+          "head": "샘플 행 확인",
+          "body": "실제 저장 후 다시 조회한 5개 행"
+        }
+      ]
+    },
+    {
+      "id": "a6-practice-11",
+      "template": "screen",
+      "title": "todo 스킬 생성",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [],
+          "fit": true,
+          "input": {
+            "text": "/skill-creator그 db id를 현재폴더의 .claude/skills/.env에 저장하고, 노션 api를 이용해 crud하는 cli스킬을 todo라는 이름으로 만들어줘",
+            "badge": 1
+          }
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "원문 프롬프트",
+          "body": "DB id 저장 · 노션 API CRUD · todo 이름"
+        },
+        {
+          "n": "!",
+          "head": "플러그인 확인",
+          "body": "skill-creator 설치와 스킬 목록 확인 · 생성 결과 대조"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "/skill-creator그 db id를 현재폴더의 .claude/skills/.env에 저장하고, 노션 api를 이용해 crud하는 cli스킬을 todo라는 이름으로 만들어줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a6-practice-12",
+      "template": "screen",
+      "title": "todo 파일과 연결값",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [
+          {
+            "name": ".claude",
+            "folder": true
+          },
+          {
+            "name": "skills",
+            "folder": true,
+            "depth": 1
+          },
+          {
+            "name": "todo",
+            "folder": true,
+            "depth": 2
+          },
+          {
+            "name": "SKILL.md",
+            "depth": 3,
+            "active": true
+          }
+        ],
+        "noSidebar": false,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [
+            {
+              "role": "assistant",
+              "text": "todo 스킬 생성과 실제 노션 행 CRUD 확인",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": ".env에 NOTION_TODO_DB_ID를 저장했습니다.",
+              "badge": 2
+            }
+          ],
+          "fit": true
+        },
+        "editor": {
+          "file": ".claude/skills/todo/SKILL.md",
+          "lines": [
+            "---",
+            "name: todo",
+            "description: 노션 개인 할일 DB CRUD",
+            "---",
+            "",
+            "설정: .claude/skills/.env",
+            "NOTION_API_KEY",
+            "NOTION_TODO_DB_ID",
+            "",
+            "todo.py: list / add / get / update / delete"
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "스킬과 실행 파일",
+          "body": "SKILL.md · todo.py 생성"
+        },
+        {
+          "n": 2,
+          "head": "DB id 저장",
+          "body": "생성 응답의 실제 ID로 todo 연결"
+        }
+      ]
+    },
+    {
+      "id": "a6-practice-13",
+      "template": "screen",
+      "title": "todo 스킬 테스트",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [],
+          "fit": true,
+          "input": {
+            "text": "todo 스킬로 할일을 조회하고, 테스트 할일을 추가한 뒤 완료로 수정하고 그 테스트 할일만 삭제해줘",
+            "badge": 1
+          }
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "테스트 요청",
+          "body": "조회 · 테스트 한 건 추가 · 완료 수정 · 그 항목 삭제"
+        },
+        {
+          "n": "!",
+          "head": "실제 재조회 결과",
+          "body": "테스트 행만 휴지통 이동 · 샘플 5개 유지"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "todo 스킬로 할일을 조회하고, 테스트 할일을 추가한 뒤 완료로 수정하고 그 테스트 할일만 삭제해줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a6-practice-14",
+      "template": "screen",
+      "title": "업무용 스키마 추천",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [],
+          "fit": true,
+          "input": {
+            "text": "이번엔 업무관련해서 관리할 db를 만들고 싶어 스키마구조와 레이아웃 뷰를 추천해줄래?",
+            "badge": 1
+          }
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "다른 목적의 추천",
+          "body": "업무 관리에 맞는 스키마와 레이아웃"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "이번엔 업무관련해서 관리할 db를 만들고 싶어 스키마구조와 레이아웃 뷰를 추천해줄래?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a6-practice-15",
+      "template": "screen",
+      "title": "개인과 업무의 스키마 차이",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [
+            {
+              "role": "assistant",
+              "text": "개인: 할일 / 상태 / 마감일 / 우선순위 / 분류 / 메모",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": "업무: 업무명 / 상태 / 프로젝트 / 시작일 / 마감일 / 우선순위 / 요청자",
+              "badge": 2
+            },
+            {
+              "role": "assistant",
+              "text": "업무 상태: 요청됨 / 진행 중 / 검토 중 / 완료\n타임라인: 시작일부터 마감일까지 표시",
+              "badge": 3,
+              "pre": true
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "개인 할일 기준",
+          "body": "내 일정과 생활 분류"
+        },
+        {
+          "n": 2,
+          "head": "업무 속성 추가",
+          "body": "프로젝트 · 시작일 · 요청자"
+        },
+        {
+          "n": 3,
+          "head": "업무 흐름 반영",
+          "body": "검토 중 상태 · 기간 표시 타임라인"
+        }
+      ]
+    },
+    {
+      "id": "a6-practice-16",
+      "template": "screen",
+      "title": "업무 할일 DB 생성",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [],
+          "fit": true,
+          "input": {
+            "text": "그걸로 노션에 업무 할일이라는 db를 추가하고 샘플데이터 5개를 추가해줘",
+            "badge": 1
+          }
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "업무 DB와 샘플",
+          "body": "추천안 판단 후 업무 할일 DB · 샘플 5개"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "그걸로 노션에 업무 할일이라는 db를 추가하고 샘플데이터 5개를 추가해줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a6-practice-17",
+      "template": "screen",
+      "title": "업무 할일 샘플 5개",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a6-notion-work.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 27,
+            "y": 39
+          },
+          {
+            "n": 2,
+            "x": 79,
+            "y": 60
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "업무 할일 DB",
+          "body": "개인 할일과 다른 DB 이름"
+        },
+        {
+          "n": 2,
+          "head": "목적에 맞는 값",
+          "body": "프로젝트별 분류 · 요청자 · 검토 단계"
+        },
+        {
+          "n": "!",
+          "head": "Claude의 수정",
+          "body": "타임라인 요청 오류 1회 수정 후 생성"
+        }
+      ]
+    },
+    {
+      "id": "a6-practice-18",
+      "template": "screen",
+      "title": "work 스킬 생성",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [],
+          "fit": true,
+          "input": {
+            "text": "그 db id도 저장한다음 work 라는 crud하는 cli스킬로 만들어줘",
+            "badge": 1
+          }
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "두 번째 DB 연결",
+          "body": "업무 DB id도 저장 · work 이름의 CRUD 스킬"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "그 db id도 저장한다음 work 라는 crud하는 cli스킬로 만들어줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a6-practice-19",
+      "template": "screen",
+      "title": "todo · work의 연결 분리",
+      "screen": {
+        "kind": "vscode",
+        "folder": "notion-class",
+        "files": [
+          {
+            "name": ".claude",
+            "folder": true
+          },
+          {
+            "name": "skills",
+            "folder": true,
+            "depth": 1
+          },
+          {
+            "name": "todo",
+            "folder": true,
+            "depth": 2
+          },
+          {
+            "name": "SKILL.md",
+            "depth": 3
+          },
+          {
+            "name": "work",
+            "folder": true,
+            "depth": 2
+          },
+          {
+            "name": "SKILL.md",
+            "depth": 3,
+            "active": true
+          }
+        ],
+        "noSidebar": false,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\notion-class",
+          "turns": [
+            {
+              "role": "assistant",
+              "text": "work 스킬을 만들고 .env에 업무 DB ID를 저장했습니다.",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": "개인 할일 DB와 섞이지 않도록 NOTION_WORK_DB_ID만 사용합니다.",
+              "badge": 2
+            }
+          ],
+          "fit": true
+        },
+        "editor": {
+          "file": ".claude/skills/work/SKILL.md",
+          "lines": [
+            "---",
+            "name: work",
+            "description: 업무 할일 DB CRUD",
+            "---",
+            "",
+            "설정: .claude/skills/.env",
+            "NOTION_API_KEY",
+            "NOTION_WORK_DB_ID",
+            "",
+            "개인 DB는 NOTION_TODO_DB_ID로 분리"
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "work 생성 파일",
+          "body": "개인용 todo · 업무용 work"
+        },
+        {
+          "n": 2,
+          "head": "서로 다른 연결값",
+          "body": "NOTION_TODO_DB_ID · NOTION_WORK_DB_ID"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "a6-etl",
+  "title": "ETL이란?",
+  "cover": false,
+  "summary": "영상 링크를 받아 분석하고 DB에 저장하는 과정을 ETL로 살펴봅니다.",
+  "slides": [
+    {
+      "id": "a6-etl-01",
+      "template": "illustration",
+      "title": "진입점 · 로직 · 저장고",
+      "illustration": "/illustrations/a6-etl.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "Extract · 추출",
+          "body": "진입점에서 원본 데이터 받기"
+        },
+        {
+          "n": 2,
+          "head": "Transform · 변환",
+          "body": "로직으로 분석 · 필요한 구조로 변환"
+        },
+        {
+          "n": 3,
+          "head": "Load · 적재",
+          "body": "저장고에 결과 기록"
+        }
+      ]
+    },
+    {
+      "id": "a6-etl-02",
+      "template": "illustration",
+      "title": "쇼츠 링크에서 메모 DB까지",
+      "illustration": "/illustrations/a6-etl-shorts.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "진입점",
+          "body": "북마크한 영상의 링크"
+        },
+        {
+          "n": 2,
+          "head": "처리 로직",
+          "body": "영상 · 메타데이터 · 자막 · 프레임 · AI 요약"
+        },
+        {
+          "n": 3,
+          "head": "저장고",
+          "body": "제목 · 원본 URL · 요약을 담는 메모 DB"
+        },
+        {
+          "n": "!",
+          "head": "이번 입력 방식",
+          "body": "북마크 자동 감지 대신 링크 붙여넣기"
+        }
+      ]
+    }
+  ]
+}
