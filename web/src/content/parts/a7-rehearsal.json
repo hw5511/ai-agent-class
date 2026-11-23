@@ -1,0 +1,183 @@
+{
+  "id": "a7-rehearsal",
+  "title": "2부 실습 · 리허설",
+  "summary": "회의록 하나로 담당자 5명이 동시에 일하는 모습을 분할 터미널과 노션 현황판으로 확인합니다.",
+  "slides": [
+    {
+      "id": "a7-reh-01",
+      "template": "screen",
+      "title": "담당자 5칸 감시 시작",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a7-reh-01-watch.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 25.1,
+            "y": 29.8
+          },
+          {
+            "n": 2,
+            "x": 25.1,
+            "y": 54.8
+          },
+          {
+            "n": 3,
+            "x": 8.3,
+            "y": 29.8
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "담당자 칸마다 감시 시작 입력",
+          "body": "박부장 · 이과장 · 정대리 · 최주임 · 김대표"
+        },
+        {
+          "n": 2,
+          "head": "감시 중 한 줄",
+          "body": "내 이름으로 일이 오면 바로 깨어남"
+        },
+        {
+          "n": 3,
+          "head": "PM 칸은 대기",
+          "body": "회의록 링크를 받을 때까지 비워 두기"
+        },
+        {
+          "n": "!",
+          "head": "감시는 최대 30분",
+          "body": "끝나면 Claude 가 다시 켬"
+        }
+      ]
+    },
+    {
+      "id": "a7-reh-02",
+      "template": "compare",
+      "title": "PM 칸에 회의록 링크",
+      "ratio": [
+        1,
+        1
+      ],
+      "left": {
+        "label": "PM 칸",
+        "screen": {
+          "kind": "vscode",
+          "folder": "agent",
+          "files": [],
+          "noSidebar": true,
+          "terminal": {
+            "vendor": "claude",
+            "cwd": "C:\\Users\\내이름\\Documents\\리허설\\PM",
+            "turns": [
+              {
+                "role": "user",
+                "text": "https://docs.google.com/document/d/…",
+                "badge": 1
+              },
+              {
+                "role": "tool",
+                "text": "Read(회의록 구글 문서)"
+              },
+              {
+                "role": "tool",
+                "text": "Notion(Task DB 에 5건 등록)"
+              },
+              {
+                "role": "assistant",
+                "text": "할 일 5건 등록 완료\n박부장 · 이과장 · 정대리 · 최주임 · 김대표",
+                "pre": true,
+                "badge": 2
+              }
+            ],
+            "fit": true
+          }
+        }
+      },
+      "right": {
+        "label": "Task DB",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a7-reh-02-taskdb.svg",
+          "badges": [
+            {
+              "n": 3,
+              "x": 22.5,
+              "y": 13.1
+            },
+            {
+              "n": 4,
+              "x": 94.4,
+              "y": 83.3
+            }
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "회의록 구글 문서 링크",
+          "body": "PM 칸에 링크만 붙여넣기"
+        },
+        {
+          "n": 2,
+          "head": "5건 등록 결과",
+          "body": "담당자는 5명 중 한 명, PM 자신 제외"
+        },
+        {
+          "n": 3,
+          "head": "Task DB 5건",
+          "body": "담당자 이름마다 해당 칸이 깨어남, 상태는 모두 시작 전"
+        },
+        {
+          "n": 4,
+          "head": "작업 지시는 페이지 본문",
+          "body": "배경 · 세부 작업 · 컨셉 · 참고"
+        }
+      ]
+    },
+    {
+      "id": "a7-reh-03",
+      "template": "screen",
+      "title": "5명 동시 처리와 현황판",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a7-reh-03-work.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 25.1,
+            "y": 44.8
+          },
+          {
+            "n": 2,
+            "x": 68.3,
+            "y": 66.2
+          },
+          {
+            "n": 3,
+            "x": 78.3,
+            "y": 76.0
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "칸마다 동시에 처리",
+          "body": "완료와 처리 중이 섞여 보임"
+        },
+        {
+          "n": 2,
+          "head": "상태가 완료로 이동",
+          "body": "시작 전에서 진행 중, 완료 순서"
+        },
+        {
+          "n": 3,
+          "head": "메모에 결과 링크",
+          "body": "docx · xlsx 는 드라이브, 일정은 캘린더, 메일은 HTML 발송"
+        }
+      ]
+    }
+  ]
+}

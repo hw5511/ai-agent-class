@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 840" width="1792" height="840" font-family="Pretendard, 'Pretendard Variable', 'Malgun Gothic', sans-serif">
+<defs>
+  <filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#101113" flood-opacity="0.12"/></filter>
+  <filter id="shs" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#101113" flood-opacity="0.14"/></filter>
+  <marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1273c4"/></marker>
+  <marker id="ak" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101113"/></marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#12a150"/></marker>
+</defs>
+
+<rect x="20" y="14" width="568" height="400" rx="14" fill="#fff" stroke="#c9ccd1" stroke-width="2" />
+<circle cx="58" cy="54" r="24" fill="#1273c4"/>
+<text x="58" y="63" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+<text x="100" y="63" font-size="28" font-weight="800" fill="#101113" text-anchor="start">터미널 분할</text>
+<rect x="40" y="92" width="528" height="302" rx="8" fill="#1e1f22" stroke="#3a3d42" stroke-width="2" />
+<rect x="41" y="93" width="168" height="300" rx="7" fill="#252629" />
+<text x="54" y="122" font-size="19" font-weight="800" fill="#d7dadc" text-anchor="start">▾ 리허설</text>
+<text x="58" y="159" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ PM</text>
+<text x="58" y="190" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
+<text x="58" y="221" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
+<text x="58" y="252" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
+<text x="58" y="283" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
+<text x="58" y="314" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
+<text x="58" y="345" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
+<line x1="208" y1="244" x2="568" y2="244" stroke="#3a3d42" stroke-width="2"/>
+<text x="222" y="270" font-size="15" font-weight="700" fill="#8b9095" text-anchor="start">터미널</text>
+<text x="222" y="302" font-size="18" font-weight="800" fill="#e0956a" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">✻ Welcome to Claude Code</text>
+<text x="222" y="330" font-size="18" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">cwd: …\리허설\PM</text>
+<rect x="500" y="100" width="54" height="44" rx="8" fill="#fff" stroke="#1273c4" stroke-width="3" />
+<rect x="514" y="112" width="22" height="20" rx="3" fill="none" stroke="#101113" stroke-width="2.5" />
+<line x1="525" y1="112" x2="525" y2="132" stroke="#101113" stroke-width="2.5"/>
+<rect x="612" y="14" width="568" height="400" rx="14" fill="#fff" stroke="#c9ccd1" stroke-width="2" />
+<circle cx="650" cy="54" r="24" fill="#1273c4"/>
+<text x="650" y="63" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+<text x="692" y="63" font-size="28" font-weight="800" fill="#101113" text-anchor="start">cd  +  김대표 폴더</text>
+<rect x="632" y="92" width="528" height="302" rx="8" fill="#1e1f22" stroke="#3a3d42" stroke-width="2" />
+<rect x="633" y="93" width="168" height="300" rx="7" fill="#252629" />
+<text x="646" y="122" font-size="19" font-weight="800" fill="#d7dadc" text-anchor="start">▾ 리허설</text>
+<text x="650" y="159" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ PM</text>
+<text x="650" y="190" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
+<text x="650" y="221" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
+<text x="650" y="252" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
+<text x="650" y="283" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
+<rect x="638" y="293" width="156" height="28" rx="4" fill="#094771" stroke="#8fd0ff" stroke-width="1.5" />
+<text x="650" y="314" font-size="18" font-weight="600" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
+<text x="650" y="345" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
+<line x1="800" y1="244" x2="1160" y2="244" stroke="#3a3d42" stroke-width="2"/>
+<text x="814" y="270" font-size="15" font-weight="700" fill="#8b9095" text-anchor="start">터미널</text>
+<text x="814.0" y="302" font-size="17" font-weight="800" fill="#e0956a" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">✻ Claude Code</text>
+<text x="814.0" y="329" font-size="17" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">…\PM</text>
+<line x1="980.0" y1="252" x2="980.0" y2="390" stroke="#3a3d42" stroke-width="2"/>
+<text x="994.0" y="302" font-size="17" font-weight="700" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS&gt; cd </text>
+<rect x="802" y="164" width="120" height="36" rx="6" fill="#094771" stroke="#8fd0ff" stroke-width="2" />
+<text x="814" y="190" font-size="19" font-weight="700" fill="#fff" text-anchor="start">▸ 김대표</text>
+<path d="M812 204 C842 244 912 294 942 310" fill="none" stroke="#cfe3f5" stroke-width="23.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M812 204 C842 244 912 294 942 310" fill="none" stroke="#1273c4" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M950.7 314.7L918.2 317.2L934.8 286.2Z" fill="#1273c4" stroke="#1273c4" stroke-width="7" stroke-linejoin="round"/>
+<rect x="1204" y="14" width="568" height="400" rx="14" fill="#fff" stroke="#c9ccd1" stroke-width="2" />
+<circle cx="1242" cy="54" r="24" fill="#1273c4"/>
+<text x="1242" y="63" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+<text x="1284" y="63" font-size="28" font-weight="800" fill="#101113" text-anchor="start">claude 실행</text>
+<rect x="1224" y="92" width="528" height="302" rx="8" fill="#1e1f22" stroke="#3a3d42" stroke-width="2" />
+<rect x="1225" y="93" width="168" height="300" rx="7" fill="#252629" />
+<text x="1238" y="122" font-size="19" font-weight="800" fill="#d7dadc" text-anchor="start">▾ 리허설</text>
+<text x="1242" y="159" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ PM</text>
+<text x="1242" y="190" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
+<text x="1242" y="221" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
+<text x="1242" y="252" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
+<text x="1242" y="283" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
+<rect x="1230" y="293" width="156" height="28" rx="4" fill="#094771" stroke="#8fd0ff" stroke-width="1.5" />
+<text x="1242" y="314" font-size="18" font-weight="600" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
+<text x="1242" y="345" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
+<line x1="1392" y1="244" x2="1752" y2="244" stroke="#3a3d42" stroke-width="2"/>
+<text x="1406" y="270" font-size="15" font-weight="700" fill="#8b9095" text-anchor="start">터미널</text>
+<text x="1406.0" y="302" font-size="17" font-weight="800" fill="#e0956a" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">✻ Claude Code</text>
+<text x="1406.0" y="329" font-size="17" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">…\리허설\PM</text>
+<line x1="1572.0" y1="252" x2="1572.0" y2="390" stroke="#3a3d42" stroke-width="2"/>
+<text x="1586.0" y="302" font-size="17" font-weight="700" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">&gt; claude</text>
+<text x="1586.0" y="329" font-size="17" font-weight="800" fill="#e0956a" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">✻ Claude Code</text>
+<text x="1586.0" y="356" font-size="17" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">…\김대표</text>
+<line x1="40" y1="462" x2="1752" y2="462" stroke="#d5d8dc" stroke-width="2"/>
+<text x="60" y="538" font-size="38" font-weight="800" fill="#101113" text-anchor="start">같은 순서로</text>
+<text x="60" y="588" font-size="38" font-weight="800" fill="#1273c4" text-anchor="start">4번 더</text>
+<g transform="translate(420 514) scale(0.9375)">
+<path d="M0 16a12 12 0 0 1 12-12h42l14 14h80a12 12 0 0 1 12 12v82a12 12 0 0 1-12 12H12A12 12 0 0 1 0 112z" fill="#0d5c9e"/>
+<rect x="14" y="20" width="132" height="62" rx="6" fill="#fff"/>
+<rect x="26" y="32" width="70" height="6" rx="3" fill="#cfe3f5"/><rect x="26" y="46" width="96" height="6" rx="3" fill="#cfe3f5"/>
+<rect x="0" y="40" width="160" height="84" rx="12" fill="#1273c4"/>
+</g>
+<text x="495.0" y="662.125" font-size="28" font-weight="800" fill="#101113" text-anchor="middle">박부장</text>
+<text x="495" y="724" font-size="20" font-weight="600" fill="#5b6570" text-anchor="middle">분할 → cd → claude</text>
+<text x="660" y="602" font-size="40" font-weight="600" fill="#9aa0a6" text-anchor="middle">+</text>
+<g transform="translate(750 514) scale(0.9375)">
+<path d="M0 16a12 12 0 0 1 12-12h42l14 14h80a12 12 0 0 1 12 12v82a12 12 0 0 1-12 12H12A12 12 0 0 1 0 112z" fill="#0d5c9e"/>
+<rect x="14" y="20" width="132" height="62" rx="6" fill="#fff"/>
+<rect x="26" y="32" width="70" height="6" rx="3" fill="#cfe3f5"/><rect x="26" y="46" width="96" height="6" rx="3" fill="#cfe3f5"/>
+<rect x="0" y="40" width="160" height="84" rx="12" fill="#1273c4"/>
+</g>
+<text x="825.0" y="662.125" font-size="28" font-weight="800" fill="#101113" text-anchor="middle">이과장</text>
+<text x="825" y="724" font-size="20" font-weight="600" fill="#5b6570" text-anchor="middle">분할 → cd → claude</text>
+<text x="990" y="602" font-size="40" font-weight="600" fill="#9aa0a6" text-anchor="middle">+</text>
+<g transform="translate(1080 514) scale(0.9375)">
+<path d="M0 16a12 12 0 0 1 12-12h42l14 14h80a12 12 0 0 1 12 12v82a12 12 0 0 1-12 12H12A12 12 0 0 1 0 112z" fill="#0d5c9e"/>
+<rect x="14" y="20" width="132" height="62" rx="6" fill="#fff"/>
+<rect x="26" y="32" width="70" height="6" rx="3" fill="#cfe3f5"/><rect x="26" y="46" width="96" height="6" rx="3" fill="#cfe3f5"/>
+<rect x="0" y="40" width="160" height="84" rx="12" fill="#1273c4"/>
+</g>
+<text x="1155.0" y="662.125" font-size="28" font-weight="800" fill="#101113" text-anchor="middle">정대리</text>
+<text x="1155" y="724" font-size="20" font-weight="600" fill="#5b6570" text-anchor="middle">분할 → cd → claude</text>
+<text x="1320" y="602" font-size="40" font-weight="600" fill="#9aa0a6" text-anchor="middle">+</text>
+<g transform="translate(1410 514) scale(0.9375)">
+<path d="M0 16a12 12 0 0 1 12-12h42l14 14h80a12 12 0 0 1 12 12v82a12 12 0 0 1-12 12H12A12 12 0 0 1 0 112z" fill="#0d5c9e"/>
+<rect x="14" y="20" width="132" height="62" rx="6" fill="#fff"/>
+<rect x="26" y="32" width="70" height="6" rx="3" fill="#cfe3f5"/><rect x="26" y="46" width="96" height="6" rx="3" fill="#cfe3f5"/>
+<rect x="0" y="40" width="160" height="84" rx="12" fill="#1273c4"/>
+</g>
+<text x="1485.0" y="662.125" font-size="28" font-weight="800" fill="#101113" text-anchor="middle">최주임</text>
+<text x="1485" y="724" font-size="20" font-weight="600" fill="#5b6570" text-anchor="middle">분할 → cd → claude</text>
+</svg>
