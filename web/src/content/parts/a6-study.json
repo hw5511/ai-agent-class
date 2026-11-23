@@ -1,7 +1,6 @@
 {
   "id": "a6-study",
   "title": "실습 3 · study DB와 수업 노트",
-  "cover": false,
   "summary": "강의 메모를 업로드하면 AI가 내용을 정리하고 출처가 있는 추가정보와 함께 study DB에 저장하는 앱을 만듭니다.",
   "slides": [
     {

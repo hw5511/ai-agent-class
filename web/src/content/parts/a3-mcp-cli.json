@@ -1,7 +1,6 @@
 {
   "id": "a3-mcp-cli",
   "title": "MCP와 CLI의 차이",
-  "cover": false,
   "summary": "AI가 쓰는 MCP와 AI·내 앱에서 호출하는 CLI의 차이, CLI를 화면으로 감싸는 래핑",
   "slides": [
     {

@@ -1,7 +1,6 @@
 {
   "id": "a6-practice",
   "title": "실습 1 · 개인과 업무 DB",
-  "cover": false,
   "summary": "대시보드에서 개인·업무 DB를 설계하고 todo·work 스킬로 연결합니다.",
   "slides": [
     {

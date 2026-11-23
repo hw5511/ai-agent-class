@@ -1,7 +1,6 @@
 {
   "id": "a6-schema",
   "title": "스키마 구조란?",
-  "cover": false,
   "summary": "스키마의 속성과 실제로 저장한 데이터의 차이를 확인합니다.",
   "slides": [
     {

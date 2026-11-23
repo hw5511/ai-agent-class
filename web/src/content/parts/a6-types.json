@@ -1,7 +1,6 @@
 {
   "id": "a6-types",
   "title": "데이터 타입이란?",
-  "cover": false,
   "summary": "속성에 저장할 값과 필요한 기능에 맞춰 데이터 타입을 고릅니다.",
   "slides": [
     {

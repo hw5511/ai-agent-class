@@ -1,7 +1,6 @@
 {
   "id": "a6-purpose",
   "title": "목적에 맞는 DB 만들기",
-  "cover": false,
   "summary": "개인 일정과 업무 진행에 맞는 속성을 비교합니다.",
   "slides": [
     {

@@ -1,7 +1,6 @@
 {
   "id": "a6-ai-needed",
   "title": "AI 모듈이 필요한 이유",
-  "cover": false,
   "summary": "코드로 처리할 값과 AI로 해석할 이미지 내용을 구분합니다.",
   "slides": [
     {

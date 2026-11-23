@@ -1,7 +1,6 @@
 {
   "id": "a6-pipeline",
   "title": "실습 2 · DB를 활용한 AI 파이프라인 만들기",
-  "cover": false,
   "summary": "원문 전체를 한 번 입력하고 CLI 테스트부터 Electron 앱과 메모 DB 저장까지 확인합니다.",
   "slides": [
     {

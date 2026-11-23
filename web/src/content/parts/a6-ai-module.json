@@ -1,7 +1,6 @@
 {
   "id": "a6-ai-module",
   "title": "AI 모듈이란?",
-  "cover": false,
   "summary": "Claude Code CLI를 프로그램에서 호출해 결과를 받는 AI 모듈을 살펴봅니다.",
   "slides": [
     {

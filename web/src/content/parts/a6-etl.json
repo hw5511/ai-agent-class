@@ -1,7 +1,6 @@
 {
   "id": "a6-etl",
   "title": "ETL이란?",
-  "cover": false,
   "summary": "영상 링크를 받아 분석하고 DB에 저장하는 과정을 ETL로 살펴봅니다.",
   "slides": [
     {

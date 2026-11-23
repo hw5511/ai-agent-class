@@ -110,6 +110,10 @@ for (const course of readdirSync(sessionsDir)) {
       const pf = join(partsDir, `${id}.json`)
       const title = typeof pid === "string" ? (existsSync(pf) ? JSON.parse(readFileSync(pf, "utf8")).title : "") : pid.title
       if (/^(정리|마무리)/.test(title ?? "")) err(`${course}/${sf}`, `part "${title}" is a wrap-up part; the owner rule is no 정리 part in any step`)
+      // Owner rule 2026-09-21 (load.ts): every teaching part of a multi-part session opens with its PART cover. Only a session
+      // opener part (id ending in "-open", e.g. s7-open 「시작」) may set cover: false. 2026-11-23: sessions 3 and 6 lost all covers.
+      if (typeof pid === "string" && existsSync(pf) && (sess.parts ?? []).length > 1 && !/-open$/.test(id) && JSON.parse(readFileSync(pf, "utf8")).cover === false)
+        err(`${course}/${sf}`, `part ${id} sets cover: false; teaching parts must keep their PART cover (only an *-open part may turn it off)`)
       if (LEGACY_IMAGE_PARTS[id]) {
         if (LEGACY_IMAGE_PARTS[id] !== `${course}/${sf}`) err(`${course}/${sf}`, `legacy image part ${id} belongs to ${LEGACY_IMAGE_PARTS[id]} only`)
         legacySeen = true

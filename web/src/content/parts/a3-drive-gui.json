@@ -1,7 +1,6 @@
 {
   "id": "a3-drive-gui",
   "title": "실습: 드라이브 CLI를 감싼 웹 GUI",
-  "cover": false,
   "summary": "몇 초마다 다시 읽는 동기화 설명 후 프롬프트 1회 · CLI를 호출하는 웹 앱과 Drive의 양방향 반영",
   "slides": [
     {
