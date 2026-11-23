@@ -138,7 +138,7 @@ def before():
 def pm_flow():
     b = []
     # 1 task table
-    b += [window(50, 230, 520, 400), text(310, 288, 'Work DB · 노션', 32),
+    b += [window(50, 230, 520, 400), text(310, 288, 'Task DB · 노션', 32),
           rect(78, 320, 464, 56, '#fff', LINE, 1, 4), text(100, 357, '시장 동향 조사', 26, 600, anchor='start'),
           type_chip(380, 328, '리서치', 24), chip(440, 336, '', 'todo', 74) if False else '',
           rect(78, 384, 464, 56, '#fff', LINE, 1, 4), text(100, 421, '거래처 미팅', 26, 600, anchor='start'), type_chip(380, 392, '미팅', 24),
@@ -208,7 +208,7 @@ def pm_role():
     b += [mascot(480, 410, .85), desk(410, 524, 330, None, body_h=60), text(575, 589, 'PM 에이전트', 30, 800),
           bubble(440, 300, 290, 70, '액션아이템 5건', 32, text_color=ACCENT)]
     # Task DB
-    b += [window(880, 205, 860, 330, 'app'), text(1310, 262, 'Work DB · 노션', 30),
+    b += [window(880, 205, 860, 330, 'app'), text(1310, 262, 'Task DB · 노션', 30),
           arrow('M750 420C800 420 820 390 868 390', 820, 400, 868, 390)]
     heads = [('task', 900, 270), ('담당자', 1170, 150), ('유형', 1320, 120), ('마감일', 1440, 180)]
     for h, x, w in heads:
@@ -336,7 +336,6 @@ def shot_template():
          text(222, 44, 'notion.so/7회차-1부', 23, 600, MUTED, anchor='start'),
          text(50, 120, '7회차 1부 · PM 에이전트 실습', 28, 800, anchor='start'),
          rect(640, 84, 200, 54, ACCENT, ACCENT, 0, 10), text(740, 120, '복제', 30, 800, '#fff'),
-         badge(626, 84, 1),
          text(60, 262, '7회차 1부 · PM', 60, 800, anchor='start'), text(60, 332, '에이전트 실습', 60, 800, anchor='start')]
     # table preview
     b += [rect(60, 410, 780, 56, '#f7f8fa', LINE, 1, 4), text(80, 446, 'task', 25, 600, MUTED, anchor='start'),
@@ -355,7 +354,7 @@ def shot_connect():
     b = [rect(4, 4, w - 8, h - 8, r=13), rect(5, 5, w - 10, 62, '#f7f8fa', LINE, 1, 12),
          text(40, 46, '‹  ›  ↻', 27, 600, MUTED, anchor='start'), rect(190, 17, w - 230, 38, '#fff', LINE, 1, 10),
          text(222, 44, 'notion.so', 23, 600, MUTED, anchor='start'),
-         rect(5, 68, 230, 767, '#fff', LINE, 1, 0), text(26, 112, 'N  WOOHEE', 24, 800, anchor='start'),
+         rect(5, 68, 230, 767, '#fff', LINE, 1, 0), text(26, 112, '내 워크스페이스', 22, 800, anchor='start'),
          text(26, 190, '개인 페이지', 22, 600, MUTED, anchor='start'), doc(26, 214, 20, shadow=False),
          text(58, 234, '대시보드', 24, 600, anchor='start'), doc(26, 262, 20, accent=ACCENT, stroke=ACCENT, shadow=False),
          text(58, 282, '7회차 1부', 24, 800, ACCENT, anchor='start'),
@@ -371,42 +370,43 @@ def shot_connect():
         b.append(text(452, y + 8, s, 28, 800 if hi else 600, ACCENT if hi else INK, anchor='start'))
     b += [badge(414, 354, 3)]
     # connection list
-    b += [rect(520, 470, 360, 330, shadow=True), text(548, 520, '연결', 28, 800, anchor='start'),
+    b += [rect(520, 470, 360, 290, shadow=True), text(548, 520, '연결', 28, 800, anchor='start'),
           rect(546, 540, 308, 48, '#fff', LINE, 2, 8), text(562, 572, '연결 검색', 24, 400, MUTED, anchor='start'),
-          text(548, 640, 'Bardeen', 26, 600, anchor='start'),
-          rect(536, 664, 330, 56, '#eaf3fb', ACCENT, 3, 8), text(552, 702, 'claude', 30, 800, ACCENT, anchor='start'),
-          text(548, 770, '연결 관리', 24, 600, MUTED, anchor='start'), badge(870, 692, 4)]
+          rect(536, 600, 330, 56, '#eaf3fb', ACCENT, 3, 8), text(552, 638, 'claude', 30, 800, ACCENT, anchor='start'),
+          text(548, 720, '연결 관리', 24, 600, MUTED, anchor='start'), badge(870, 628, 4)]
     write('a7-notion-menu.svg', b, '복제한 7회차 1부 페이지의 점 세 개 메뉴에서 연결을 열어 claude 연결을 고르는 화면', w, h)
 
 
 def shot_done():
-    w, h = 1100, 840
+    w, h = 1400, 840
     b = [rect(4, 4, w - 8, h - 8, r=13), rect(5, 5, w - 10, 62, '#f7f8fa', LINE, 1, 12),
          text(40, 46, '‹  ›  ↻', 27, 600, MUTED, anchor='start'), rect(190, 17, w - 230, 38, '#fff', LINE, 1, 10),
          text(222, 44, 'notion.so', 23, 600, MUTED, anchor='start'),
          text(40, 130, '7회차 1부 · PM 에이전트 실습', 36, 800, anchor='start'), text(40, 184, 'Work DB', 30, 800, anchor='start')]
-    cols = [('task', 30, 270), ('유형', 300, 130), ('상태', 430, 170), ('마감일', 600, 140), ('메모', 740, 330)]
-    b.append(rect(20, 204, 1060, 52, '#f7f8fa', LINE, 1, 4))
-    for c, x, cw in cols:
+    cols = [('task', 30), ('유형', 560), ('상태', 670), ('마감일', 810), ('메모', 930)]
+    b.append(rect(20, 204, 1360, 52, '#f7f8fa', LINE, 1, 4))
+    for c, x in cols:
         b.append(text(x + 12, 238, c, 24, 600, MUTED, anchor='start'))
-    rows = [('지난 주 회의 정리', '문서', 'done', '11월 27일', ''),
-            ('견적 문의 회신', '이메일', 'done', '11월 27일', ''),
-            ('시장 동향 리서치', '리서치', 'done', '11월 28일', 'docs.google.com/document/…'),
-            ('월간 지출표 정리', '문서', 'done', '11월 28일', 'docs.google.com/spreadsheets/…'),
-            ('안내 메일 발송', '이메일', 'done', '11월 28일', 'mail.google.com/mail/…'),
-            ('거래처 답장 메일', '이메일', 'done', '11월 28일', 'mail.google.com/mail/…'),
-            ('거래처 미팅', '미팅', 'done', '11월 29일', 'calendar.google.com/…'),
-            ('팀 미팅', '미팅', 'doing', '11월 30일', ''),
-            ('다음 주 안내 메일', '이메일', 'todo', '12월 5일', '')]
-    for i, (t, ty, st, d, memo) in enumerate(rows):
+    rows = [('월간 KPI 보고서 초안 작성', '문서', 'done', '11월 22일', '완료됨 — 에이전트가 건너뜀', False),
+            ('주간 팀 미팅 안건 정리', '문서', 'done', '11월 22일', '완료됨 — 에이전트가 건너뜀', False),
+            ('신제품 런칭 홍보 이메일 발송', '이메일', 'done', '11월 23일', 'mail.google.com/mail/…', True),
+            ('이번달 업무 성과 정리 시트 작성', '문서', 'done', '11월 23일', 'docs.google.com/spreadsheets/…', True),
+            ('거래처 담당자에게 프로젝트 진행 현황 이메일 발송', '이메일', 'done', '11월 23일', 'mail.google.com/mail/…', True),
+            ('경쟁사 AI 도구 도입 사례 조사', '리서치', 'done', '11월 23일', 'docs.google.com/document/…', True),
+            ('신규 고객사 온보딩 미팅 일정 조율', '미팅', 'done', '11월 24일', 'calendar.google.com/…', True),
+            ('팀장님과 신규 프로젝트 킥오프 미팅 일정 확인', '미팅', 'done', '11월 25일', 'calendar.google.com/…', True),
+            ('파트너사 협력 제안서 이메일 발송', '이메일', 'todo', '11월 30일', '다음 주 마감 — 이번엔 처리 안 함', False)]
+    for i, (t, ty, st, d, memo, link) in enumerate(rows):
         y = 256 + i * 64
         lab = {'done': '완료', 'doing': '진행 중', 'todo': '시작 전'}[st]
-        b += [rule(20, y + 64, 1080, y + 64, LINE, 1), text(42, y + 41, t, 24, 600, anchor='start'),
-              type_chip(312, y + 14, ty, 22), chip(442, y + 12, lab, st, 124 if st == 'done' else 142, 22),
-              text(612, y + 41, d, 23, 400, anchor='start')]
-        if memo:
-            b.append(text(752, y + 40, memo, 21, 600, ACCENT, anchor='start', family=MONO))
-    b += [badge(560, 224, 1), badge(1052, 340, 2)]
+        tsz = 21 if len(t) > 22 else 23
+        b += [rule(20, y + 64, 1380, y + 64, LINE, 1), text(42, y + 41, t, tsz, 600, anchor='start'),
+              type_chip(572, y + 14, ty, 22), chip(682, y + 12, lab, st, 124, 22),
+              text(822, y + 41, d, 22, 400, anchor='start')]
+        if link:
+            b.append(text(942, y + 40, memo, 21, 600, ACCENT, anchor='start', family=MONO))
+        else:
+            b.append(text(942, y + 41, memo, 22, 600, MUTED, anchor='start'))
     write('a7-notion-done.svg', b, 'Work DB 표에서 상태가 완료로 바뀌고 메모 칸에 결과 링크가 남은 화면', w, h)
 
 
@@ -426,7 +426,7 @@ def manual_card(fname, title, lines, tools, out):
     tw_ = (w - 80 - (n - 1) * 16) / n
     for i, (lab, sub, ic) in enumerate(tools):
         b.append(tile(40 + i * (tw_ + 16), ty + 26, lab, sub, ic, w=tw_, h=104, size=26 if n > 1 else 30))
-    b.append(badge(w - 40, ty - 22, 3))
+    b.append(badge(200, ty + 1, 3))
     write(out, b, f'{fname} 유형별 매뉴얼 파일과 이 유형이 쓰는 앞 회차 도구', w, h)
 
 

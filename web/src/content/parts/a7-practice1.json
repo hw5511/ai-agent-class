@@ -19,8 +19,8 @@
           "badges": [
             {
               "n": 1,
-              "x": 82,
-              "y": 14
+              "x": 66,
+              "y": 14.5
             }
           ]
         }
@@ -313,18 +313,7 @@
         "screen": {
           "kind": "shot",
           "src": "/illustrations/a7-manual-meeting.svg",
-          "badges": [
-            {
-              "n": 2,
-              "x": 94,
-              "y": 5
-            },
-            {
-              "n": 3,
-              "x": 94,
-              "y": 75
-            }
-          ]
+          "badges": []
         }
       },
       "notes": [
@@ -397,18 +386,7 @@
         "screen": {
           "kind": "shot",
           "src": "/illustrations/a7-manual-research.svg",
-          "badges": [
-            {
-              "n": 2,
-              "x": 94,
-              "y": 5
-            },
-            {
-              "n": 3,
-              "x": 94,
-              "y": 75
-            }
-          ]
+          "badges": []
         }
       },
       "notes": [
@@ -481,18 +459,7 @@
         "screen": {
           "kind": "shot",
           "src": "/illustrations/a7-manual-document.svg",
-          "badges": [
-            {
-              "n": 2,
-              "x": 94,
-              "y": 5
-            },
-            {
-              "n": 3,
-              "x": 94,
-              "y": 75
-            }
-          ]
+          "badges": []
         }
       },
       "notes": [
@@ -565,18 +532,7 @@
         "screen": {
           "kind": "shot",
           "src": "/illustrations/a7-manual-mail.svg",
-          "badges": [
-            {
-              "n": 2,
-              "x": 94,
-              "y": 5
-            },
-            {
-              "n": 3,
-              "x": 94,
-              "y": 75
-            }
-          ]
+          "badges": []
         }
       },
       "notes": [
@@ -612,8 +568,8 @@
       "template": "compare",
       "title": "할 일 처리 실행",
       "ratio": [
-        4,
-        5
+        2,
+        3
       ],
       "left": {
         "label": "클로드 터미널",
@@ -642,7 +598,7 @@
               },
               {
                 "role": "assistant",
-                "text": "리서치 · 문서 · 이메일 완료, 미팅 진행 중",
+                "text": "오늘 4건과 미팅 2건을 완료했습니다. 어제 완료된 2건과 다음 주 1건은 건너뜁니다.",
                 "pre": true
               }
             ],
@@ -658,13 +614,13 @@
           "badges": [
             {
               "n": 3,
-              "x": 52,
-              "y": 35
+              "x": 58,
+              "y": 34
             },
             {
               "n": 4,
-              "x": 95,
-              "y": 41
+              "x": 93,
+              "y": 57
             }
           ]
         }
