@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 840" width="1000" height="840" font-family="Pretendard, 'Pretendard Variable', 'Malgun Gothic', sans-serif">
+<defs>
+  <filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#101113" flood-opacity="0.12"/></filter>
+  <filter id="shs" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#101113" flood-opacity="0.14"/></filter>
+  <marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1273c4"/></marker>
+  <marker id="ak" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101113"/></marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#12a150"/></marker>
+</defs>
+<rect x="16" y="16" width="968" height="808" rx="28" fill="#f7f8fa" stroke="#e5e5e5" stroke-width="2"/>
+<rect x="4" y="4" width="992" height="832" rx="13" fill="#fff" stroke="#c9ccd1" stroke-width="2"/>
+<path d="M5 66V18a13 13 0 0 1 13-13h964a13 13 0 0 1 13 13V66z" fill="#f7f8fa"/>
+<line x1="5" y1="66" x2="995" y2="66" stroke="#c9ccd1" stroke-width="1"/>
+<circle cx="34" cy="35" r="7" fill="#ff5f57"/><circle cx="56" cy="35" r="7" fill="#febc2e"/><circle cx="78" cy="35" r="7" fill="#28c840"/>
+<rect x="114" y="18" width="842" height="36" rx="18" fill="#fff" stroke="#c9ccd1" stroke-width="1.5" />
+<text x="138" y="43" font-size="20" font-weight="500" fill="#5b6570" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">notion.so/7회차-2부</text>
+<text x="44" y="148" font-size="34" font-weight="800" fill="#101113" text-anchor="start">Task DB</text>
+<text x="250" y="146" font-size="22" font-weight="700" fill="#1273c4" text-anchor="start">5건</text>
+<line x1="30" y1="190" x2="970" y2="190" stroke="#c9ccd1" stroke-width="1.5"/>
+<text x="44" y="180" font-size="20" font-weight="700" fill="#5b6570" text-anchor="start">task</text>
+<text x="270" y="180" font-size="20" font-weight="700" fill="#5b6570" text-anchor="start">유형</text>
+<text x="372" y="180" font-size="20" font-weight="700" fill="#5b6570" text-anchor="start">담당자</text>
+<text x="510" y="180" font-size="20" font-weight="700" fill="#5b6570" text-anchor="start">마감일</text>
+<text x="650" y="180" font-size="20" font-weight="700" fill="#5b6570" text-anchor="start">상태</text>
+<text x="790" y="180" font-size="20" font-weight="700" fill="#5b6570" text-anchor="start">메모</text>
+<text x="44" y="252" font-size="24" font-weight="700" fill="#101113" text-anchor="start">시장 조사 보고서</text>
+<rect x="366" y="222" width="106" height="42" rx="21" fill="#fff" stroke="#1273c4" stroke-width="2.5" />
+<text x="386" y="252" font-size="21" font-weight="800" fill="#1273c4" text-anchor="start">박부장</text>
+<text x="270" y="252" font-size="22" font-weight="500" fill="#3d4650" text-anchor="start">리서치</text>
+<text x="510" y="252" font-size="21" font-weight="500" fill="#3d4650" text-anchor="start">11월 25일</text>
+<rect x="644" y="222" width="104" height="42" rx="8" fill="#eceef0" />
+<text x="696" y="252" font-size="20" font-weight="700" fill="#5b6570" text-anchor="middle">시작 전</text>
+<rect x="790" y="236" width="150" height="14" rx="6" fill="#f0f1f3" />
+<line x1="30" y1="286" x2="970" y2="286" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="44" y="338" font-size="24" font-weight="700" fill="#101113" text-anchor="start">견적 요청 메일</text>
+<rect x="366" y="308" width="106" height="42" rx="21" fill="#fff" stroke="#1273c4" stroke-width="2.5" />
+<text x="386" y="338" font-size="21" font-weight="800" fill="#1273c4" text-anchor="start">이과장</text>
+<text x="270" y="338" font-size="22" font-weight="500" fill="#3d4650" text-anchor="start">이메일</text>
+<text x="510" y="338" font-size="21" font-weight="500" fill="#3d4650" text-anchor="start">11월 25일</text>
+<rect x="644" y="308" width="104" height="42" rx="8" fill="#eceef0" />
+<text x="696" y="338" font-size="20" font-weight="700" fill="#5b6570" text-anchor="middle">시작 전</text>
+<rect x="790" y="322" width="150" height="14" rx="6" fill="#f0f1f3" />
+<line x1="30" y1="372" x2="970" y2="372" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="44" y="424" font-size="24" font-weight="700" fill="#101113" text-anchor="start">개발 일정표</text>
+<rect x="366" y="394" width="106" height="42" rx="21" fill="#fff" stroke="#1273c4" stroke-width="2.5" />
+<text x="386" y="424" font-size="21" font-weight="800" fill="#1273c4" text-anchor="start">정대리</text>
+<text x="270" y="424" font-size="22" font-weight="500" fill="#3d4650" text-anchor="start">문서</text>
+<text x="510" y="424" font-size="21" font-weight="500" fill="#3d4650" text-anchor="start">11월 26일</text>
+<rect x="644" y="394" width="104" height="42" rx="8" fill="#eceef0" />
+<text x="696" y="424" font-size="20" font-weight="700" fill="#5b6570" text-anchor="middle">시작 전</text>
+<rect x="790" y="408" width="150" height="14" rx="6" fill="#f0f1f3" />
+<line x1="30" y1="458" x2="970" y2="458" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="44" y="510" font-size="24" font-weight="700" fill="#101113" text-anchor="start">시안 이미지 3종</text>
+<rect x="366" y="480" width="106" height="42" rx="21" fill="#fff" stroke="#1273c4" stroke-width="2.5" />
+<text x="386" y="510" font-size="21" font-weight="800" fill="#1273c4" text-anchor="start">최주임</text>
+<text x="270" y="510" font-size="22" font-weight="500" fill="#3d4650" text-anchor="start">디자인</text>
+<text x="510" y="510" font-size="21" font-weight="500" fill="#3d4650" text-anchor="start">11월 26일</text>
+<rect x="644" y="480" width="104" height="42" rx="8" fill="#eceef0" />
+<text x="696" y="510" font-size="20" font-weight="700" fill="#5b6570" text-anchor="middle">시작 전</text>
+<rect x="790" y="494" width="150" height="14" rx="6" fill="#f0f1f3" />
+<line x1="30" y1="544" x2="970" y2="544" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="44" y="596" font-size="24" font-weight="700" fill="#101113" text-anchor="start">이사회 일정 등록</text>
+<rect x="366" y="566" width="106" height="42" rx="21" fill="#fff" stroke="#1273c4" stroke-width="2.5" />
+<text x="386" y="596" font-size="21" font-weight="800" fill="#1273c4" text-anchor="start">김대표</text>
+<text x="270" y="596" font-size="22" font-weight="500" fill="#3d4650" text-anchor="start">일정</text>
+<text x="510" y="596" font-size="21" font-weight="500" fill="#3d4650" text-anchor="start">11월 27일</text>
+<rect x="644" y="566" width="104" height="42" rx="8" fill="#eceef0" />
+<text x="696" y="596" font-size="20" font-weight="700" fill="#5b6570" text-anchor="middle">시작 전</text>
+<rect x="790" y="580" width="150" height="14" rx="6" fill="#f0f1f3" />
+<line x1="30" y1="630" x2="970" y2="630" stroke="#e5e5e5" stroke-width="1.5"/>
+<rect x="44" y="650" width="900" height="150" rx="12" fill="#fff" stroke="#c9ccd1" stroke-width="1.5" />
+<text x="70" y="696" font-size="24" font-weight="800" fill="#101113" text-anchor="start">시장 조사 보고서</text>
+<text x="70" y="740" font-size="21" font-weight="700" fill="#5b6570" text-anchor="start">배경</text>
+<text x="180" y="740" font-size="21" font-weight="700" fill="#5b6570" text-anchor="start">세부 작업</text>
+<text x="340" y="740" font-size="21" font-weight="700" fill="#5b6570" text-anchor="start">컨셉</text>
+<text x="450" y="740" font-size="21" font-weight="700" fill="#5b6570" text-anchor="start">참고</text>
+<rect x="70" y="764" width="700" height="14" rx="6" fill="#eceef0" />
+</svg>

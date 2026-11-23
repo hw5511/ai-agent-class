@@ -1,0 +1,419 @@
+{
+  "id": "a7-prep",
+  "title": "2부 준비",
+  "summary": "Stability 무료 크레딧 가입, 2부 노션 복제, 리허설 키트 세팅, 6칸 터미널에 에이전트 6명을 띄웁니다.",
+  "slides": [
+    {
+      "id": "a7-prep-01",
+      "template": "screen",
+      "title": "Stability AI 가입과 API 키",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a7-prep-01-stability.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 92.1,
+            "y": 12.1
+          },
+          {
+            "n": 2,
+            "x": 82.0,
+            "y": 25.5
+          },
+          {
+            "n": 3,
+            "x": 54.1,
+            "y": 50.2
+          },
+          {
+            "n": 4,
+            "x": 92.1,
+            "y": 77.1
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "가입하면 25 credits",
+          "body": "대시보드 오른쪽 위에서 무료 크레딧 확인"
+        },
+        {
+          "n": 2,
+          "head": "API Keys → Create API Key",
+          "body": "왼쪽 목록에서 API Keys 선택 후 키 만들기"
+        },
+        {
+          "n": 3,
+          "head": "만든 즉시 Copy",
+          "body": "창을 닫으면 다시 못 봄, 화면 공유와 단톡방에 올리지 않기"
+        },
+        {
+          "n": 4,
+          "head": "Auto top-up 꺼짐 확인",
+          "body": "무료 크레딧만 사용, 카드 등록과 유료 결제 없음"
+        }
+      ],
+      "action": {
+        "label": "링크 열기",
+        "items": [
+          {
+            "kind": "link",
+            "href": "https://platform.stability.ai",
+            "text": "Stability AI Platform 열기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a7-prep-02",
+      "template": "screen",
+      "title": "2부 노션 템플릿 복제와 연결",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a7-prep-02-notion.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 18.0,
+            "y": 39.5
+          },
+          {
+            "n": 2,
+            "x": 94.9,
+            "y": 11.7
+          },
+          {
+            "n": 3,
+            "x": 54.4,
+            "y": 51.7
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "복제된 2부 페이지",
+          "body": "링크 열고 내 워크스페이스에 복제"
+        },
+        {
+          "n": 2,
+          "head": "오른쪽 위 ··· 메뉴의 연결",
+          "body": "페이지 안에서 메뉴 열고 연결 선택"
+        },
+        {
+          "n": 3,
+          "head": "내 노션 연결 선택",
+          "body": "5회차에서 만든 claude 연결 추가, 1부 페이지와 따로 연결"
+        }
+      ],
+      "action": {
+        "label": "링크 열기",
+        "items": [
+          {
+            "kind": "link",
+            "href": "https://app.notion.com/p/347ea273b92681e191d3ce9586ffaa16?duplicate=true",
+            "text": "7회차 2부 템플릿 복제"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a7-prep-03",
+      "template": "screen",
+      "title": "리허설 키트 압축 풀기",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a7-prep-03-unzip.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 3.0,
+            "y": 8.8
+          },
+          {
+            "n": 2,
+            "x": 3.9,
+            "y": 39.9
+          },
+          {
+            "n": 3,
+            "x": 93.2,
+            "y": 30.0
+          },
+          {
+            "n": 4,
+            "x": 93.2,
+            "y": 49.5
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "rehearsal_shared.zip",
+          "body": "다운로드한 파일 오른쪽 클릭 후 모두 압축 풀기"
+        },
+        {
+          "n": 2,
+          "head": "풀 위치는 리허설 폴더",
+          "body": "경로 끝을 리허설로 바꾸기"
+        },
+        {
+          "n": 3,
+          "head": "에이전트 폴더 안쪽은 금지",
+          "body": "이미 있는 설정과 섞임"
+        },
+        {
+          "n": 4,
+          "head": "풀린 모양",
+          "body": "guide.md 와 폴더 7개"
+        }
+      ],
+      "action": {
+        "label": "키트 받기",
+        "items": [
+          {
+            "kind": "download",
+            "href": "https://github.com/hw5511/ai-agent-class/releases/download/step8-materials/rehearsal_shared.zip",
+            "text": "rehearsal_shared.zip 다운로드"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a7-prep-04",
+      "template": "compare",
+      "title": "guide 끌어다 놓고 세팅 시키기",
+      "ratio": [
+        1,
+        1
+      ],
+      "left": {
+        "label": "프롬프트와 키",
+        "screen": {
+          "kind": "vscode",
+          "folder": "agent",
+          "files": [],
+          "noSidebar": true,
+          "terminal": {
+            "vendor": "claude",
+            "cwd": "C:\\Users\\내이름\\Documents\\agent",
+            "turns": [
+              {
+                "role": "user",
+                "text": "\"C:\\Users\\내이름\\Documents\\리허설\\guide.md\" 이거 읽고 현재폴더에 있는 api키들을 사용해서 리허설 폴더를 세팅해줘. stablity api키는 아래의 것을 쓰고, 노션 템플릿은 노션 스킬로 현재 연결된 페이지중에서 7회차 2부 페이지속 db id로 연동해줘\nsk-Q7x2Lm9Vr4Tn8Ke1Bd6Hc3Wf5Yp0Zs",
+                "pre": true,
+                "mark": "C:\\Users\\내이름\\Documents\\리허설\\guide.md",
+                "badge": 1
+              },
+              {
+                "role": "tool",
+                "text": "Read(리허설\\guide.md)"
+              },
+              {
+                "role": "tool",
+                "text": "Read(.claude\\skills\\.env)"
+              }
+            ],
+            "fit": true,
+            "panel": {
+              "title": "Do you want to make this edit to 리허설\\_공용\\.env ?",
+              "rows": [
+                {
+                  "seg": [
+                    {
+                      "t": "❯ 1. Yes",
+                      "c": "accent"
+                    }
+                  ],
+                  "badge": 2
+                },
+                {
+                  "seg": [
+                    {
+                      "t": "  2. Yes, allow all edits during this session",
+                      "c": "dim"
+                    }
+                  ]
+                },
+                {
+                  "seg": [
+                    {
+                      "t": "  3. No",
+                      "c": "dim"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "label": "세팅 통과 표",
+        "screen": {
+          "kind": "vscode",
+          "folder": "agent",
+          "files": [],
+          "noSidebar": true,
+          "terminal": {
+            "vendor": "claude",
+            "cwd": "C:\\Users\\내이름\\Documents\\agent",
+            "turns": [
+              {
+                "role": "assistant",
+                "text": "세팅 통과\n키 이동 (에이전트 폴더 → 리허설)      ✓ 통과\nStability 키 저장                     ✓ 통과\n노션 Task DB 연결                     ✓ 통과\nGit · Monitor 점검                    ✓ 통과\n권한 설정                             ✓ 통과\nSonnet 모델                           ✓ 통과\ndocx · xlsx 스킬 복사                 ✓ 통과",
+                "pre": true,
+                "badge": 3
+              }
+            ],
+            "fit": true
+          }
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "guide 끌어다 놓기",
+          "body": "파일 탐색기에서 지금 쓰던 Claude 창으로 끌어다 놓고 프롬프트와 키 붙여넣기"
+        },
+        {
+          "n": 2,
+          "head": "허용 선택",
+          "body": "작업 폴더 밖 쓰기 확인창에서 1번 Yes"
+        },
+        {
+          "n": 3,
+          "head": "세팅 통과 표",
+          "body": "7줄 모두 통과 확인"
+        },
+        {
+          "n": "!",
+          "head": "키를 여기 붙여넣기",
+          "body": "프롬프트 아래 줄에 Stability 키 붙여넣기"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "이거 읽고 현재폴더에 있는 api키들을 사용해서 리허설 폴더를 세팅해줘. stablity api키는 아래의 것을 쓰고, 노션 템플릿은 노션 스킬로 현재 연결된 페이지중에서 7회차 2부 페이지속 db id로 연동해줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a7-prep-05",
+      "template": "screen",
+      "title": "분할 터미널",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a7-prep-05-split.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 87.1,
+            "y": 38.1
+          },
+          {
+            "n": 2,
+            "x": 78.0,
+            "y": 61.2
+          },
+          {
+            "n": 3,
+            "x": 91.4,
+            "y": 38.3
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "분할 버튼",
+          "body": "터미널 오른쪽 위, 칸이 옆으로 하나 더 생김"
+        },
+        {
+          "n": 2,
+          "head": "칸 이동",
+          "body": "옆 칸 클릭 또는 Alt + 방향키"
+        },
+        {
+          "n": 3,
+          "head": "칸 닫기",
+          "body": "휴지통, 그 칸만 종료"
+        },
+        {
+          "n": "!",
+          "head": "칸마다 Claude 따로",
+          "body": "6칸이면 에이전트 6명을 한 화면에서 확인"
+        }
+      ]
+    },
+    {
+      "id": "a7-prep-06",
+      "template": "screen",
+      "title": "첫 칸 PM 띄우기",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a7-prep-06-first-pane.svg"
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "폴더 열기와 터미널 열기",
+          "body": "VS Code 파일 메뉴의 폴더 열기, Ctrl + 백틱 키"
+        },
+        {
+          "n": 2,
+          "head": "cd 입력 후 PM 폴더 끌어다 놓기",
+          "body": "cd 뒤에 공백, 왼쪽 탐색기에서 터미널로 끌기"
+        },
+        {
+          "n": 3,
+          "head": "Enter",
+          "body": "경로가 PM 으로 바뀜"
+        },
+        {
+          "n": 4,
+          "head": "claude 입력",
+          "body": "Claude Code 시작 화면 확인"
+        }
+      ]
+    },
+    {
+      "id": "a7-prep-07",
+      "template": "screen",
+      "title": "칸 나누고 반복",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a7-prep-07-repeat.svg"
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "터미널 분할",
+          "body": "새 칸에 빈 줄이 열림"
+        },
+        {
+          "n": 2,
+          "head": "cd 와 김대표 폴더",
+          "body": "탐색기에서 새 칸으로 끌어다 놓기"
+        },
+        {
+          "n": 3,
+          "head": "claude 입력",
+          "body": "칸마다 이름이 다른 Claude"
+        },
+        {
+          "n": "!",
+          "head": "같은 순서로 4번 더",
+          "body": "박부장 · 이과장 · 정대리 · 최주임"
+        }
+      ]
+    }
+  ]
+}

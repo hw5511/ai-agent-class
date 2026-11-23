@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 840" width="1792" height="840" font-family="Pretendard, 'Pretendard Variable', 'Malgun Gothic', sans-serif">
+<defs>
+  <filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#101113" flood-opacity="0.12"/></filter>
+  <filter id="shs" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#101113" flood-opacity="0.14"/></filter>
+  <marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1273c4"/></marker>
+  <marker id="ak" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101113"/></marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#12a150"/></marker>
+</defs>
+
+<g filter="url(#sh)"><rect x="4" y="4" width="1784" height="832" rx="14" fill="#1e1f22" stroke="#3a3d42" stroke-width="2"/></g>
+<path d="M5 50V19a14 14 0 0 1 14-14h1754a14 14 0 0 1 14 14V50z" fill="#2b2d31"/>
+<circle cx="30" cy="27" r="7" fill="#ff5f57"/><circle cx="52" cy="27" r="7" fill="#febc2e"/><circle cx="74" cy="27" r="7" fill="#28c840"/>
+<text x="896.0" y="34" font-size="19" font-weight="600" fill="#c9ccd1" text-anchor="middle">리허설 - Visual Studio Code</text>
+<rect x="5" y="50" width="62" height="784" rx="0" fill="#2b2d31" />
+<rect x="22" y="74" width="28" height="28" rx="6" fill="#5b6068" />
+<rect x="22" y="136" width="28" height="28" rx="6" fill="#5b6068" />
+<rect x="22" y="198" width="28" height="28" rx="6" fill="#5b6068" />
+<rect x="22" y="260" width="28" height="28" rx="6" fill="#5b6068" />
+<rect x="67" y="50" width="330" height="784" rx="0" fill="#252629" />
+<text x="85" y="84" font-size="16" font-weight="700" fill="#8b9095" text-anchor="start">탐색기</text>
+<text x="85" y="118" font-size="21" font-weight="800" fill="#d7dadc" text-anchor="start">▾ 리허설</text>
+<text x="107" y="168" font-size="20" font-weight="500" fill="#d7dadc" text-anchor="start">▸ PM</text>
+<text x="107" y="204" font-size="20" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
+<text x="107" y="240" font-size="20" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
+<text x="107" y="276" font-size="20" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
+<text x="107" y="312" font-size="20" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
+<text x="107" y="348" font-size="20" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
+<text x="107" y="384" font-size="20" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
+<text x="107" y="420" font-size="20" font-weight="500" fill="#d7dadc" text-anchor="start">  guide.md</text>
+<rect x="397" y="50" width="1390" height="56" rx="0" fill="#252629" />
+<rect x="397" y="50" width="190" height="56" rx="0" fill="#1e1f22" />
+<text x="421" y="86" font-size="21" font-weight="600" fill="#d7dadc" text-anchor="start">guide.md</text>
+<text x="437" y="164" font-size="24" font-weight="800" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace"># 리허설 세팅 가이드</text>
+<text x="437" y="204" font-size="21" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">1. 키 옮기기   2. 노션 연결   3. Monitor 점검</text>
+<rect x="397" y="290" width="1390" height="544" rx="0" fill="#1e1f22" />
+<line x1="397" y1="290" x2="1787" y2="290" stroke="#3a3d42" stroke-width="2"/>
+<text x="425" y="328" font-size="19" font-weight="500" fill="#8b9095" text-anchor="start">문제</text>
+<text x="555" y="328" font-size="19" font-weight="500" fill="#8b9095" text-anchor="start">출력</text>
+<text x="685" y="328" font-size="19" font-weight="500" fill="#8b9095" text-anchor="start">디버그 콘솔</text>
+<text x="815" y="328" font-size="19" font-weight="800" fill="#d7dadc" text-anchor="start">터미널</text>
+<rect x="811" y="336" width="76" height="3" rx="0" fill="#8fd0ff" />
+<text x="1457" y="328" font-size="30" font-weight="700" fill="#d7dadc" text-anchor="start">+</text>
+<text x="1491" y="326" font-size="20" font-weight="700" fill="#8b9095" text-anchor="start">⌄</text>
+<rect x="1535" y="298" width="52" height="44" rx="8" fill="none" stroke="#8fd0ff" stroke-width="3" />
+<rect x="1549" y="310" width="22" height="20" rx="3" fill="none" stroke="#d7dadc" stroke-width="2.5" />
+<line x1="1560" y1="310" x2="1560" y2="330" stroke="#d7dadc" stroke-width="2.5"/>
+<path d="M1625 314h24M1629 314l2 18h12l2-18M1633 311h8" fill="none" stroke="#d7dadc" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1689" y="332" font-size="24" font-weight="800" fill="#8b9095" text-anchor="start">···</text>
+<text x="1733" y="330" font-size="20" font-weight="500" fill="#8b9095" text-anchor="start">✕</text>
+<line x1="932" y1="354" x2="932" y2="834" stroke="#3a3d42" stroke-width="3"/>
+<rect x="401" y="358" width="527" height="472" rx="0" fill="none" stroke="#8fd0ff" stroke-width="3" />
+<rect x="427" y="380" width="475" height="150" rx="10" fill="none" stroke="#b4855b" stroke-width="2" />
+<text x="449" y="416" font-size="22" font-weight="800" fill="#e0956a" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">✻ Welcome to Claude Code</text>
+<text x="449" y="452" font-size="19" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">Sonnet 5</text>
+<text x="449" y="484" font-size="19" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">…\리허설\PM</text>
+<rect x="427" y="564" width="475" height="56" rx="8" fill="none" stroke="#3a3d42" stroke-width="2" />
+<text x="447" y="601" font-size="22" font-weight="800" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">&gt;</text>
+<text x="427" y="810" font-size="22" font-weight="800" fill="#8fd0ff" text-anchor="start">PM</text>
+<text x="962" y="408" font-size="21" font-weight="500" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS C:\…\리허설&gt; </text>
+<rect x="1176" y="390" width="12" height="26" rx="0" fill="#cfd2d4" />
+<text x="962" y="810" font-size="22" font-weight="700" fill="#8b9095" text-anchor="start">새 칸</text>
+<rect x="1481" y="354" width="306" height="480" rx="0" fill="#252629" />
+<line x1="1481" y1="354" x2="1481" y2="834" stroke="#3a3d42" stroke-width="2"/>
+<rect x="1489" y="364" width="290" height="50" rx="6" fill="#37373d" />
+<text x="1499" y="398" font-size="20" font-weight="700" fill="#d7dadc" text-anchor="start">▮  claude</text>
+<rect x="1489" y="424" width="290" height="50" rx="6" fill="none" />
+<text x="1499" y="458" font-size="20" font-weight="500" fill="#8b9095" text-anchor="start">▮  powershell</text>
+</svg>
