@@ -55,57 +55,59 @@ def toggle(x, y, on):
 
 # ============================================================ 16 Stability signup
 def stability():
+    PG, CARD, BORD, TXT, MUT, PUR = "#1f1f1f", "#2a2a2a", "#454545", "#ececec", "#9a9a9a", "#7c5cff"
     b = [panel()]
-    b += browser(4, 4, 1784, 832, "platform.stability.ai/account/keys")
-    py = 66
+    # dark browser frame
+    b += [f'<rect x="4" y="4" width="1784" height="832" rx="13" fill="{PG}" stroke="#555" stroke-width="2"/>',
+          f'<path d="M5 66V18a13 13 0 0 1 13-13h1756a13 13 0 0 1 13 13V66z" fill="#2d2d2d"/>',
+          f'<circle cx="34" cy="35" r="7" fill="#ff5f57"/><circle cx="56" cy="35" r="7" fill="#febc2e"/><circle cx="78" cy="35" r="7" fill="#28c840"/>',
+          R(114, 18, 1640, 36, 18, "#3a3a3a"), T(138, 43, "platform.stability.ai/account/keys", 20, 500, "#bdbdbd", mono=True)]
     # header
-    b += [R(5, py, 1782, 72, 0, "#fff"), L(5, py + 72, 1787, py + 72)]
-    b += [R(36, py + 18, 36, 36, 9, INK), T(54, py + 45, "S", 26, 900, "#fff", "middle"),
-          T(86, py + 46, "Stability AI", 28, 800), T(250, py + 46, "Platform", 22, 500, MUTED)]
-    b += [R(1432, py + 14, 200, 44, 22, "#fff", INK, 2.5), f'<circle cx="1458" cy="{py + 36}" r="11" fill="{INK}"/>',
-          T(1458, py + 42, "C", 15, 800, "#fff", "middle"), T(1480, py + 44, "25", 26, 800), T(1514, py + 44, "credits", 22, 600, MUTED)]
-    b += [f'<circle cx="1700" cy="{py + 36}" r="22" fill="#d7dbe0"/>', T(1700, py + 44, "H", 22, 700, MUTED, "middle")]
-    anchor("credits", 1650, py + 36)
+    hy = 67
+    b += [L(5, hy + 72, 1787, hy + 72, BORD, 1.5)]
+    b += [T(36, hy + 47, "stability.ai", 30, 800, TXT), T(206, hy + 47, "|", 30, 300, MUT), T(226, hy + 47, "platform", 28, 500, MUT)]
+    for nx, n in [(880, "Pricing"), (1010, "Docs"), (1110, "Community"), (1270, "Changelog")]:
+        b += [T(nx, hy + 46, n, 22, 500, MUT)]
+    b += [R(1488, hy + 14, 270, 46, 23, CARD, BORD, 1.5), f'<circle cx="1514" cy="{hy + 37}" r="14" fill="#5a5a5a"/>', T(1540, hy + 45, "me@gmail.com", 21, 500, TXT)]
     # sidebar
-    sy = py + 72
-    b += [L(265, sy, 265, 836)]
-    items = ["Overview", "API Keys", "Billing", "Usage", "Docs"]
-    for i, n in enumerate(items):
-        iy = sy + 32 + i * 62
+    sy = hy + 72
+    b += [L(265, sy, 265, 833, BORD, 1.5)]
+    for i, n in enumerate(["Account", "API Keys", "Billing"]):
+        iy = sy + 30 + i * 62
         if n == "API Keys":
-            b += [R(5, iy, 4, 50, 0, ACCENT), T(40, iy + 34, n, 26, 800, ACCENT)]
-            anchor("apikeys", 238, iy + 25)
+            b += [R(5, iy, 4, 50, 0, PUR), T(40, iy + 34, n, 26, 800, TXT)]
         else:
-            b += [T(40, iy + 34, n, 26, 500, "#3d4650")]
-    # main
-    b += [T(320, 250, "API Keys", 44, 800), T(320, 292, "Create and manage keys for the Stability API", 22, 500, MUTED)]
-    b += [R(1470, 214, 270, 56, 12, INK), T(1605, 250, "+  Create API Key", 24, 700, "#fff", "middle")]
+            b += [T(40, iy + 34, n, 26, 500, MUT)]
+    b += [L(30, sy + 30 + 3 * 62 + 4, 240, sy + 30 + 3 * 62 + 4, BORD, 1.5), T(40, sy + 30 + 3 * 62 + 46, "Logout", 26, 500, MUT)]
+    # main: API Keys
+    b += [T(320, 250, "API Keys", 44, 800, TXT)]
+    b += [R(1480, 214, 260, 56, 28, PUR), T(1610, 250, "+  Create API Key", 24, 700, "#fff", "middle")]
     anchor("create", 1470, 214)
-    b += [L(320, 350, 1740, 350)]
-    for cx, h in [(320, "Name"), (760, "Key"), (1160, "Created"), (1480, "Last used")]:
-        b += [T(cx, 340, h, 20, 700, MUTED)]
-    b += [T(320, 404, "class-rehearsal", 24, 600), T(760, 404, "sk-••••••••••••3f9a", 22, 500, "#3d4650", mono=True),
-          T(1160, 404, "Today", 24, 500), T(1480, 404, "Never", 24, 500, MUTED), L(320, 432, 1740, 432)]
-    # dim + modal
-    b += [R(266, sy + 1, 1520, 836 - sy - 4, 0, INK, extra='opacity="0.34"')]
-    mx, my, mw, mh = 420, 270, 740, 400
-    b += [f'<g filter="url(#sh)">{R(mx, my, mw, mh, 18, "#fff", "#c9ccd1", 1.5)}</g>']
-    b += [T(mx + 40, my + 66, "API key created", 34, 800), T(mx + 40, my + 104, "Name: class-rehearsal", 22, 500, MUTED)]
-    b += [R(mx + 40, my + 138, mw - 80, 72, 12, "#f7f8fa", "#c9ccd1", 1.5),
-          T(mx + 62, my + 184, "sk-Q7x2Lm9Vr4Tn8Ke1Bd6•••••", 22, 500, INK, mono=True)]
-    b += [R(mx + mw - 190, my + 152, 130, 44, 10, "#fff", ACCENT, 3), T(mx + mw - 125, my + 182, "Copy", 24, 800, ACCENT, "middle")]
-    anchor("copy", mx + mw - 190, my + 152)
-    b += [f'<circle cx="{mx + 58}" cy="{my + 262}" r="15" fill="{RED}"/>', T(mx + 58, my + 270, "!", 22, 900, "#fff", "middle"),
-          T(mx + 86, my + 270, "Copy this key now. You won't be able to see it again.", 22, 700, RED)]
-    b += [R(mx + mw - 170, my + 318, 130, 50, 12, INK), T(mx + mw - 105, my + 351, "Done", 24, 700, "#fff", "middle")]
+    b += [L(320, 330, 1740, 330, BORD, 1.5), T(340, 322, "Key", 20, 700, MUT), T(1090, 322, "Date Created", 20, 700, MUT)]
+    b += [R(320, 346, 1420, 92, 10, CARD, PUR, 2.5)]
+    b += [T(340, 402, "sk-0aF3kQ9xLm2Vr7TnB8Ke1Hc6Wd5Yp4ZsJgU3iOa9Nv1Xb", 22, 500, TXT, mono=True), T(1090, 402, "2026-11-25", 22, 500, TXT, mono=True)]
+    # three icon buttons: copy (ringed), eye, trash
+    cx = 1520
+    b += [R(cx - 26, 366, 52, 52, 10, "none", PUR, 3.5), R(cx - 11, 380, 16, 20, 3, "none", TXT, 2.5), R(cx - 5, 386, 16, 20, 3, CARD, TXT, 2.5)]
+    ex = 1606
+    b += [f'<path d="M{ex - 15} 392 Q{ex} 374 {ex + 15} 392 Q{ex} 410 {ex - 15} 392Z" fill="none" stroke="{TXT}" stroke-width="2.5"/>', f'<circle cx="{ex}" cy="392" r="4.5" fill="{TXT}"/>']
+    tx = 1690
+    b += [f'<path d="M{tx - 12} 380h24M{tx - 8} 380l2 24h12l2-24M{tx - 4} 376h8" fill="none" stroke="{TXT}" stroke-width="2.5" stroke-linecap="round"/>']
+    anchor("copy", cx, 362)
     # billing inset
-    bx, by, bw, bh = 1230, 470, 520, 310
-    b += [f'<g filter="url(#sh)">{R(bx, by, bw, bh, 18, "#fff", "#c9ccd1", 1.5)}</g>']
-    b += [T(bx + 36, by + 58, "Billing", 32, 800), L(bx + 36, by + 82, bx + bw - 36, by + 82),
-          T(bx + 36, by + 132, "Balance", 22, 500, MUTED), T(bx + bw - 36, by + 134, "25.00 credits", 28, 800, INK, "end"),
-          T(bx + 36, by + 202, "Auto top-up", 26, 700), toggle(bx + bw - 100, by + 178, False),
-          T(bx + 36, by + 236, "Off", 20, 700, MUTED), T(bx + 36, by + 278, "No payment method on file", 20, 500, MUTED)]
-    anchor("topup", bx + bw - 100, by + 178)
+    bx, by, bw, bh = 1000, 468, 770, 362
+    b += [f'<g filter="url(#sh)"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="14" fill="{PG}" stroke="#666" stroke-width="2"/></g>',
+          f'<path d="M{bx + 1} {by + 46}V{by + 15}a14 14 0 0 1 14-14h{bw - 30}a14 14 0 0 1 14 14V{by + 46}z" fill="#2d2d2d"/>',
+          T(bx + 22, by + 31, "platform.stability.ai/account/billing", 18, 500, "#bdbdbd", mono=True)]
+    cy_ = by + 66
+    b += [R(bx + 20, cy_, 430, 276, 12, CARD, BORD, 1.5), T(bx + 44, cy_ + 42, "Credits", 22, 700, MUT), T(bx + 44, cy_ + 112, "25", 68, 800, TXT),
+          T(bx + 44, cy_ + 156, "Purchase credits for API usage", 20, 500, MUT)]
+    b += [R(bx + 44, cy_ + 178, 200, 52, 10, PG, BORD, 1.5), T(bx + 64, cy_ + 214, "0", 24, 600, TXT, mono=True),
+          R(bx + 258, cy_ + 178, 96, 52, 26, PUR), T(bx + 306, cy_ + 213, "Buy", 24, 700, "#fff", "middle"),
+          T(bx + 44, cy_ + 258, "$1 = 100 credits", 19, 500, MUT)]
+    anchor("credits", bx + 200, cy_ + 90)
+    anchor("buy", bx + 380, cy_ + 156)
+    b += [R(bx + 470, cy_, 280, 276, 12, CARD, BORD, 1.5), T(bx + 494, cy_ + 42, "Charges", 22, 700, MUT), T(bx + 494, cy_ + 100, "No charges yet.", 21, 500, TXT)]
     return b
 
 
