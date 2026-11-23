@@ -54,7 +54,17 @@
           "head": "내 노션 연결",
           "body": "5회차에서 API 키를 만든 claude 연결을 고름, 연결을 붙여야 Claude 가 이 페이지의 표를 읽고 고칠 수 있음"
         }
-      ]
+      ],
+      "action": {
+        "label": "링크 열기",
+        "items": [
+          {
+            "kind": "link",
+            "href": "https://app.notion.com/p/345ea273b92681b1a3b6c6fc914aabc3?duplicate=true",
+            "text": "7회차 1부 템플릿 복제"
+          }
+        ]
+      }
     },
     {
       "id": "a7-practice1-04",
