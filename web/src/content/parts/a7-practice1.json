@@ -1,0 +1,706 @@
+{
+  "id": "a7-practice1",
+  "title": "1부 실습 · PM 에이전트",
+  "summary": "노션 할 일 표에 연결하고, 유형별 매뉴얼로 길을 안내하는 PM 스킬을 만들어 실행합니다.",
+  "slides": [
+    {
+      "id": "a7-practice1-03",
+      "template": "compare",
+      "title": "1부 템플릿 복제와 연결",
+      "ratio": [
+        1,
+        1
+      ],
+      "left": {
+        "label": "템플릿 페이지",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a7-notion-template.svg",
+          "badges": [
+            {
+              "n": 1,
+              "x": 82,
+              "y": 14
+            }
+          ]
+        }
+      },
+      "right": {
+        "label": "복제한 페이지 · 연결",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a7-notion-menu.svg",
+          "badges": []
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "템플릿 복제",
+          "body": "수업 링크로 7회차 1부 템플릿을 열고 오른쪽 위 복제를 누르면 내 노션에 같은 페이지가 생김"
+        },
+        {
+          "n": 2,
+          "head": "점 세 개 메뉴",
+          "body": "복제된 내 페이지 오른쪽 위의 점 세 개를 누르면 메뉴가 열림"
+        },
+        {
+          "n": 3,
+          "head": "연결 메뉴",
+          "body": "메뉴에서 연결을 고르면 이 페이지에 붙일 수 있는 연결 목록이 나옴"
+        },
+        {
+          "n": 4,
+          "head": "내 노션 연결",
+          "body": "5회차에서 API 키를 만든 claude 연결을 고름, 연결을 붙여야 Claude 가 이 페이지의 표를 읽고 고칠 수 있음"
+        }
+      ]
+    },
+    {
+      "id": "a7-practice1-04",
+      "template": "screen",
+      "title": "7회차 1부 페이지 찾기",
+      "screen": {
+        "kind": "vscode",
+        "folder": "pm-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\pm-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "노션 스킬로 현재 연결된 페이지 중에서 7회차 1부 페이지 찾아줘",
+              "badge": 1
+            },
+            {
+              "role": "tool",
+              "text": "Skill(notion-cli)"
+            },
+            {
+              "role": "assistant",
+              "text": "7회차 1부 · PM 에이전트 페이지를 찾았습니다.",
+              "badge": 2
+            },
+            {
+              "role": "assistant",
+              "text": "안에 할 일 표 1개가 있고, 항목은 9개입니다.\n표의 속성: 할 일 · 유형 · 상태 · 마감일 · 메모",
+              "badge": 3,
+              "pre": true
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "페이지 찾기 요청",
+          "body": "5회차에 만든 노션 스킬로 내가 연결한 페이지 중에서 7회차 1부를 찾게 시킴"
+        },
+        {
+          "n": 2,
+          "head": "연결 확인",
+          "body": "페이지가 찾아지면 방금 붙인 연결이 제대로 된 것, 안 나오면 앞 장의 연결을 다시 확인"
+        },
+        {
+          "n": 3,
+          "head": "표의 속성",
+          "body": "할 일 · 유형 · 상태 · 마감일 · 메모, 이 중 유형 칸이 길 안내의 기준"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "노션 스킬로 현재 연결된 페이지 중에서 7회차 1부 페이지 찾아줘"
+          }
+        ]
+      },
+      "replaceWithCapture": "real Sonnet answer of the find-page prompt"
+    },
+    {
+      "id": "a7-practice1-05",
+      "template": "illustration",
+      "title": "유형별 매뉴얼 라우팅",
+      "illustration": "/illustrations/a7-routing.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "SKILL.md 는 길 안내만",
+          "body": "유형이 미팅이면 이 파일, 조사면 저 파일, 이렇게 안내 문구만 적음, 처리 방법은 여기에 쓰지 않음"
+        },
+        {
+          "n": 2,
+          "head": "처리 방법은 reference 폴더",
+          "body": "유형마다 매뉴얼 파일이 하나씩, 파일 하나가 그 유형의 처리 순서와 쓸 도구를 담음"
+        },
+        {
+          "n": 3,
+          "head": "필요한 파일만 열기",
+          "body": "Claude 는 할 일의 유형을 보고 해당 매뉴얼 하나만 읽음, 그래서 유형이 늘어도 SKILL.md 가 길어지지 않음"
+        }
+      ]
+    },
+    {
+      "id": "a7-practice1-06",
+      "template": "screen",
+      "title": "PM 스킬 폴더 생성",
+      "screen": {
+        "kind": "vscode",
+        "folder": "pm-class",
+        "files": [
+          {
+            "name": ".claude",
+            "folder": true
+          },
+          {
+            "name": "skills",
+            "folder": true,
+            "depth": 1
+          },
+          {
+            "name": ".env",
+            "depth": 2
+          },
+          {
+            "name": "pm-cli",
+            "folder": true,
+            "depth": 2,
+            "badge": 2
+          },
+          {
+            "name": "SKILL.md",
+            "depth": 3,
+            "active": true
+          },
+          {
+            "name": "reference",
+            "folder": true,
+            "depth": 3,
+            "badge": 3
+          },
+          {
+            "name": "meeting.md",
+            "depth": 4
+          },
+          {
+            "name": "research.md",
+            "depth": 4
+          },
+          {
+            "name": "document.md",
+            "depth": 4
+          },
+          {
+            "name": "mail.md",
+            "depth": 4
+          },
+          {
+            "name": "pm.py",
+            "depth": 3
+          }
+        ],
+        "noSidebar": false,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\pm-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "이 페이지의 db id를 저장해서 cli스킬을 만들고 싶어. 그래서 우선 db에 crud 쿼리하는 cli스킬을 만드는데, 여기서 db의 '유형'에 따라 reference 폴더에 각각 대응 메뉴얼을 정리해두고 skillmd에서 각 파일 경로를 라우팅하는 방식으로 만들고 싶어",
+              "badge": 1
+            },
+            {
+              "role": "tool",
+              "text": "Write(.claude/skills/pm-cli/SKILL.md)"
+            },
+            {
+              "role": "tool",
+              "text": "Write(.claude/skills/pm-cli/reference/meeting.md · research.md · document.md · mail.md)"
+            },
+            {
+              "role": "assistant",
+              "text": "pm-cli 스킬을 만들었습니다. DB id 는 .claude/skills/.env 에 저장했고, 유형별 매뉴얼 4개는 reference 폴더에 비워 두었습니다."
+            }
+          ],
+          "fit": true
+        },
+        "editor": {
+          "file": ".claude/skills/pm-cli/SKILL.md",
+          "lines": [
+            "---",
+            "name: pm-cli",
+            "description: 노션 할 일 표 CRUD 와 유형별 처리",
+            "---",
+            "",
+            "유형이 미팅이면 reference/meeting.md",
+            "유형이 조사이면 reference/research.md",
+            "유형이 문서이면 reference/document.md",
+            "유형이 메일이면 reference/mail.md"
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "스킬 생성 요청",
+          "body": "표의 DB id 를 저장하고 표를 읽고 쓰는 스킬과, 유형별 매뉴얼로 가는 길 안내를 함께 만들게 시킴"
+        },
+        {
+          "n": 2,
+          "head": "pm-cli 스킬 폴더",
+          "body": "SKILL.md 와 표를 다루는 코드, 연결값은 .claude/skills/.env 에 저장"
+        },
+        {
+          "n": 3,
+          "head": "reference 폴더",
+          "body": "유형별 매뉴얼이 들어갈 자리, 지금은 비어 있고 다음 장부터 한 유형씩 채움"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "이 페이지의 db id를 저장해서 cli스킬을 만들고 싶어. 그래서 우선 db에 crud 쿼리하는 cli스킬을 만드는데, 여기서 db의 '유형'에 따라 reference 폴더에 각각 대응 메뉴얼을 정리해두고 skillmd에서 각 파일 경로를 라우팅하는 방식으로 만들고 싶어"
+          }
+        ]
+      },
+      "replaceWithCapture": "real Sonnet result: folder tree and SKILL.md of the pm-cli skill"
+    },
+    {
+      "id": "a7-practice1-07",
+      "template": "compare",
+      "title": "미팅 유형 매뉴얼",
+      "ratio": [
+        5,
+        4
+      ],
+      "left": {
+        "label": "클로드 터미널",
+        "screen": {
+          "kind": "vscode",
+          "folder": "pm-class",
+          "files": [],
+          "noSidebar": true,
+          "terminal": {
+            "vendor": "claude",
+            "cwd": "C:\\pm-class",
+            "turns": [
+              {
+                "role": "user",
+                "text": "미팅 유형은 캘린더로 처리하는 메뉴얼을 reference 폴더에 만들어줘. 마감일 날짜로 일정을 등록하고, 제목에 시간이 있으면 그 시각으로, 없으면 종일로 잡아줘. 결과 링크를 노션 메모에 남기고 상태를 완료로 바꿔줘",
+                "badge": 1
+              },
+              {
+                "role": "tool",
+                "text": "Write(.claude/skills/pm-cli/reference/meeting.md)"
+              },
+              {
+                "role": "assistant",
+                "text": "meeting.md 를 만들었습니다. 마감일 날짜로 캘린더에 일정을 넣고, 제목에 시간이 있으면 그 시각으로 등록합니다."
+              }
+            ],
+            "fit": true
+          }
+        }
+      },
+      "right": {
+        "label": "만들어진 meeting.md",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a7-manual-meeting.svg",
+          "badges": [
+            {
+              "n": 2,
+              "x": 94,
+              "y": 5
+            },
+            {
+              "n": 3,
+              "x": 94,
+              "y": 75
+            }
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "미팅 유형 요청",
+          "body": "미팅은 일정 등록이 일, 마감일을 날짜로 쓰고 제목에 시각이 있으면 그 시각, 없으면 종일 일정"
+        },
+        {
+          "n": 2,
+          "head": "만들어진 매뉴얼",
+          "body": "reference 폴더의 meeting.md, 이 유형일 때 Claude 가 따라갈 순서가 적힘"
+        },
+        {
+          "n": 3,
+          "head": "3회차 캘린더 도구",
+          "body": "3회차에 만든 gcal-cli 스킬로 구글 캘린더에 등록, 새 도구 설치는 없음"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "미팅 유형은 캘린더로 처리하는 메뉴얼을 reference 폴더에 만들어줘. 마감일 날짜로 일정을 등록하고, 제목에 시간이 있으면 그 시각으로, 없으면 종일로 잡아줘. 결과 링크를 노션 메모에 남기고 상태를 완료로 바꿔줘"
+          }
+        ]
+      },
+      "replaceWithCapture": "real Sonnet answer of this prompt in the 1부 rehearsal"
+    },
+    {
+      "id": "a7-practice1-08",
+      "template": "compare",
+      "title": "조사 유형 매뉴얼",
+      "ratio": [
+        5,
+        4
+      ],
+      "left": {
+        "label": "클로드 터미널",
+        "screen": {
+          "kind": "vscode",
+          "folder": "pm-class",
+          "files": [],
+          "noSidebar": true,
+          "terminal": {
+            "vendor": "claude",
+            "cwd": "C:\\pm-class",
+            "turns": [
+              {
+                "role": "user",
+                "text": "조사 유형은 웹조사하고 네이버 데이터랩 스킬을 써서 docx로 파일을 만들어서 구글닥스로 올리는 메뉴얼을 reference 폴더에 만들어줘. docx는 클로드 공식 문서 스킬로 만들어줘. 결과 링크를 노션 메모에 남기고 상태를 완료로 바꿔줘",
+                "badge": 1
+              },
+              {
+                "role": "tool",
+                "text": "Write(.claude/skills/pm-cli/reference/research.md)"
+              },
+              {
+                "role": "assistant",
+                "text": "research.md 를 만들었습니다. 웹 조사와 데이터랩으로 모은 내용을 docx 스킬로 문서에 담아 드라이브에 올립니다."
+              }
+            ],
+            "fit": true
+          }
+        }
+      },
+      "right": {
+        "label": "만들어진 research.md",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a7-manual-research.svg",
+          "badges": [
+            {
+              "n": 2,
+              "x": 94,
+              "y": 5
+            },
+            {
+              "n": 3,
+              "x": 94,
+              "y": 75
+            }
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "조사 유형 요청",
+          "body": "조사는 웹 조사와 네이버 데이터랩으로 자료를 모아 docx 보고서를 만들고 구글 닥스로 올리는 일"
+        },
+        {
+          "n": 2,
+          "head": "만들어진 매뉴얼",
+          "body": "reference 폴더의 research.md, 자료 모으기부터 업로드와 링크 남기기까지 순서대로 적힘"
+        },
+        {
+          "n": 3,
+          "head": "앞 회차 도구 셋",
+          "body": "4회차 데이터랩 스킬, 1회차 공식 docx 스킬, 3회차 드라이브 스킬, 드라이브에 올린 docx 는 구글 닥스로 열림"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "조사 유형은 웹조사하고 네이버 데이터랩 스킬을 써서 docx로 파일을 만들어서 구글닥스로 올리는 메뉴얼을 reference 폴더에 만들어줘. docx는 클로드 공식 문서 스킬로 만들어줘. 결과 링크를 노션 메모에 남기고 상태를 완료로 바꿔줘"
+          }
+        ]
+      },
+      "replaceWithCapture": "real Sonnet answer of this prompt in the 1부 rehearsal"
+    },
+    {
+      "id": "a7-practice1-09",
+      "template": "compare",
+      "title": "문서 유형 매뉴얼",
+      "ratio": [
+        5,
+        4
+      ],
+      "left": {
+        "label": "클로드 터미널",
+        "screen": {
+          "kind": "vscode",
+          "folder": "pm-class",
+          "files": [],
+          "noSidebar": true,
+          "terminal": {
+            "vendor": "claude",
+            "cwd": "C:\\pm-class",
+            "turns": [
+              {
+                "role": "user",
+                "text": "문서 유형은 xlsx로 파일을 만들어서 구글시트로 올리는 메뉴얼을 reference 폴더에 만들어줘. xlsx는 클로드 공식 문서 스킬로 만들어줘. 결과 링크를 노션 메모에 남기고 상태를 완료로 바꿔줘",
+                "badge": 1
+              },
+              {
+                "role": "tool",
+                "text": "Write(.claude/skills/pm-cli/reference/document.md)"
+              },
+              {
+                "role": "assistant",
+                "text": "document.md 를 만들었습니다. xlsx 스킬로 표 파일을 만들어 드라이브에 올리면 구글 시트로 열립니다."
+              }
+            ],
+            "fit": true
+          }
+        }
+      },
+      "right": {
+        "label": "만들어진 document.md",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a7-manual-document.svg",
+          "badges": [
+            {
+              "n": 2,
+              "x": 94,
+              "y": 5
+            },
+            {
+              "n": 3,
+              "x": 94,
+              "y": 75
+            }
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "문서 유형 요청",
+          "body": "문서는 표 파일을 만들어 구글 시트로 올리는 일, 파일은 클로드 공식 xlsx 스킬이 만듦"
+        },
+        {
+          "n": 2,
+          "head": "만들어진 매뉴얼",
+          "body": "reference 폴더의 document.md, 파일 만들기와 업로드와 링크 남기기 순서"
+        },
+        {
+          "n": 3,
+          "head": "앞 회차 도구 둘",
+          "body": "1회차 공식 xlsx 스킬과 3회차 드라이브 스킬, 드라이브에 올린 xlsx 는 따로 변환하지 않아도 구글 시트로 열림"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "문서 유형은 xlsx로 파일을 만들어서 구글시트로 올리는 메뉴얼을 reference 폴더에 만들어줘. xlsx는 클로드 공식 문서 스킬로 만들어줘. 결과 링크를 노션 메모에 남기고 상태를 완료로 바꿔줘"
+          }
+        ]
+      },
+      "replaceWithCapture": "real Sonnet answer of this prompt in the 1부 rehearsal"
+    },
+    {
+      "id": "a7-practice1-10",
+      "template": "compare",
+      "title": "메일 유형 매뉴얼",
+      "ratio": [
+        5,
+        4
+      ],
+      "left": {
+        "label": "클로드 터미널",
+        "screen": {
+          "kind": "vscode",
+          "folder": "pm-class",
+          "files": [],
+          "noSidebar": true,
+          "terminal": {
+            "vendor": "claude",
+            "cwd": "C:\\pm-class",
+            "turns": [
+              {
+                "role": "user",
+                "text": "이메일 유형은 gmail로 보내는 메뉴얼을 reference 폴더에 만들어줘. 받는 사람이 불명확하면 나에게 보내고, html로 보내줘. 결과 링크를 노션 메모에 남기고 상태를 완료로 바꿔줘",
+                "badge": 1
+              },
+              {
+                "role": "tool",
+                "text": "Write(.claude/skills/pm-cli/reference/mail.md)"
+              },
+              {
+                "role": "assistant",
+                "text": "mail.md 를 만들었습니다. 받는 사람이 불명확하면 나에게 html 메일로 실제 발송합니다."
+              }
+            ],
+            "fit": true
+          }
+        }
+      },
+      "right": {
+        "label": "만들어진 mail.md",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a7-manual-mail.svg",
+          "badges": [
+            {
+              "n": 2,
+              "x": 94,
+              "y": 5
+            },
+            {
+              "n": 3,
+              "x": 94,
+              "y": 75
+            }
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "메일 유형 요청",
+          "body": "메일은 지메일로 실제 발송하는 일, 받는 사람이 불명확하면 나에게 보내서 사고를 막음"
+        },
+        {
+          "n": 2,
+          "head": "만들어진 매뉴얼",
+          "body": "reference 폴더의 mail.md, html 본문으로 보내고 보낸 메일 링크를 메모에 남김"
+        },
+        {
+          "n": 3,
+          "head": "3회차 지메일 도구",
+          "body": "3회차에 만든 gmail-cli 스킬로 발송, 3회차의 html 안내메일과 같은 방식"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "이메일 유형은 gmail로 보내는 메뉴얼을 reference 폴더에 만들어줘. 받는 사람이 불명확하면 나에게 보내고, html로 보내줘. 결과 링크를 노션 메모에 남기고 상태를 완료로 바꿔줘"
+          }
+        ]
+      },
+      "replaceWithCapture": "real Sonnet answer of this prompt in the 1부 rehearsal"
+    },
+    {
+      "id": "a7-practice1-11",
+      "template": "compare",
+      "title": "할 일 처리 실행",
+      "ratio": [
+        4,
+        5
+      ],
+      "left": {
+        "label": "클로드 터미널",
+        "screen": {
+          "kind": "vscode",
+          "folder": "pm-class",
+          "files": [],
+          "noSidebar": true,
+          "terminal": {
+            "vendor": "claude",
+            "cwd": "C:\\pm-class",
+            "turns": [
+              {
+                "role": "user",
+                "text": "처리할 할 일 찾아서 처리해줘",
+                "badge": 1
+              },
+              {
+                "role": "tool",
+                "text": "Skill(pm-cli)"
+              },
+              {
+                "role": "assistant",
+                "text": "시작 전 할 일을 마감일 모레까지 찾았습니다. 하나씩 처리합니다.",
+                "badge": 2
+              },
+              {
+                "role": "assistant",
+                "text": "조사 · 문서 · 메일 완료, 미팅 진행 중",
+                "pre": true
+              }
+            ],
+            "fit": true
+          }
+        }
+      },
+      "right": {
+        "label": "노션 · 할 일 표",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a7-notion-done.svg",
+          "badges": [
+            {
+              "n": 3,
+              "x": 52,
+              "y": 35
+            },
+            {
+              "n": 4,
+              "x": 95,
+              "y": 41
+            }
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "처리 요청",
+          "body": "처리할 할 일 찾아서 처리해줘 한마디면 됨, 유형별 방법은 이미 매뉴얼에 있음"
+        },
+        {
+          "n": 2,
+          "head": "처리 대상",
+          "body": "상태가 시작 전이고 마감일이 모레까지인 할 일, 유형마다 맞는 매뉴얼을 읽고 처리"
+        },
+        {
+          "n": 3,
+          "head": "상태가 완료로",
+          "body": "할 일 하나가 끝날 때마다 노션 상태가 시작 전에서 진행 중, 완료로 바뀜, 노션을 열어 두고 지켜보기"
+        },
+        {
+          "n": 4,
+          "head": "메모의 결과 링크",
+          "body": "문서와 시트와 메일의 링크가 메모 칸에 남음, 링크를 누르면 결과물이 열림"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "처리할 할 일 찾아서 처리해줘"
+          }
+        ]
+      },
+      "replaceWithCapture": "real Notion table of the 1부 template after the run"
+    }
+  ]
+}
