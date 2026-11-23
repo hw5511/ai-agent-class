@@ -1,0 +1,234 @@
+{
+  "id": "a8-showreel-practice",
+  "title": "실습: 에디토리얼 쇼릴",
+  "summary": "모델을 Opus 로 바꾼 뒤 Remotion 과 earshot 스킬로 가장 높은 품질의 쇼릴을 만든다.",
+  "slides": [
+    {
+      "id": "a8-showreel-practice-01",
+      "template": "screen",
+      "title": "/model 로 Opus 선택",
+      "screen": {
+        "kind": "vscode",
+        "folder": "reel-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\reel-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "/model",
+              "badge": 1
+            },
+            {
+              "role": "assistant",
+              "text": "Opus 5 — For complex tasks",
+              "badge": 2
+            },
+            {
+              "role": "assistant",
+              "text": "Sonnet 5 — Most efficient for everyday tasks"
+            },
+            {
+              "role": "assistant",
+              "text": "Haiku 4.5 — Fastest for quick answers"
+            },
+            {
+              "role": "assistant",
+              "text": "Fable 5"
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "/model 입력",
+          "body": "모델 선택 목록 표시"
+        },
+        {
+          "n": 2,
+          "head": "Opus 5 선택",
+          "body": "복잡한 작업에 적합한 모델"
+        }
+      ],
+      "action": {
+        "label": "명령어 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "/model"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a8-showreel-practice-02",
+      "template": "screen",
+      "title": "쇼릴 제작 요청",
+      "screen": {
+        "kind": "vscode",
+        "folder": "reel-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\reel-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "remotion 공식 스킬과 earshot 스킬을 설치한다음. 너가 만들수있는 최대의 퀄리티로 [영상주제]를 보여주는 프로페셔널한 에디토리얼 쇼릴을 만들어줘",
+              "badge": 1
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "[영상주제] 바꾸기",
+          "body": "보여줄 주제로 직접 교체 · 예 우리 동네 작은 카페"
+        },
+        {
+          "n": "!",
+          "head": "걸리는 시간",
+          "body": "실측 55분 · Opus 사용량이 Sonnet 보다 많이 소모"
+        }
+      ],
+      "action": {
+        "label": "실습",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "remotion 공식 스킬과 earshot 스킬을 설치한다음. 너가 만들수있는 최대의 퀄리티로 [영상주제]를 보여주는 프로페셔널한 에디토리얼 쇼릴을 만들어줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a8-showreel-practice-03",
+      "template": "screen",
+      "title": "스킬 설치 · 영상 프로젝트 준비",
+      "screen": {
+        "kind": "vscode",
+        "folder": "reel-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\reel-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "remotion 공식 스킬과 earshot 스킬을 설치한다음. 너가 만들수있는 최대의 퀄리티로 우리 동네 작은 카페를 보여주는 프로페셔널한 에디토리얼 쇼릴을 만들어줘"
+            },
+            {
+              "role": "tool",
+              "text": "WebFetch(earshot 설치 방법 확인)"
+            },
+            {
+              "role": "tool",
+              "text": "Bash(npx -y create-video@latest --yes --blank --skills cafe-reel)",
+              "badge": 1
+            },
+            {
+              "role": "tool",
+              "text": "Bash(npx -y skills add remotion-dev/skills -a claude-code -y)",
+              "badge": 2
+            },
+            {
+              "role": "tool",
+              "text": "Bash(npx -y skills add Leonxlnx/earshot -a claude-code -y)"
+            },
+            {
+              "role": "tool",
+              "text": "Bash(uv tool install \"earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot\")",
+              "badge": 3
+            },
+            {
+              "role": "assistant",
+              "text": "두 스킬을 설치하고 43초짜리 1080p 에디토리얼 쇼릴을 완성했습니다.",
+              "badge": 4
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "영상 프로젝트 생성",
+          "body": "Remotion 프로젝트 폴더를 새로 만듦"
+        },
+        {
+          "n": 2,
+          "head": "Remotion 공식 스킬",
+          "body": "13개 스킬이 .claude/skills 에 설치"
+        },
+        {
+          "n": 3,
+          "head": "earshot 설치",
+          "body": "소리를 듣는 도구 · 첫 사용 때 모델 1.1GB 내려받기"
+        },
+        {
+          "n": 4,
+          "head": "완성 보고",
+          "body": "43초 1080p 영상 · 소리 검수까지"
+        }
+      ]
+    },
+    {
+      "id": "a8-showreel-practice-04",
+      "template": "compare",
+      "title": "완성된 쇼릴 장면",
+      "left": {
+        "label": "6~12초 표지",
+        "screen": {
+          "kind": "shot",
+          "src": "/shots/a8/reel-10.jpg",
+          "badges": [
+            {
+              "n": 1,
+              "x": 50,
+              "y": 18
+            }
+          ]
+        }
+      },
+      "right": {
+        "label": "18~24초 챕터",
+        "screen": {
+          "kind": "shot",
+          "src": "/shots/a8/reel-20.jpg",
+          "badges": [
+            {
+              "n": 2,
+              "x": 75,
+              "y": 30
+            }
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "표지 장면",
+          "body": "잡지 표지처럼 구성한 오프닝"
+        },
+        {
+          "n": 2,
+          "head": "챕터 장면",
+          "body": "장면마다 제목 · 페이지 번호 · 타임코드"
+        },
+        {
+          "n": "!",
+          "head": "결과",
+          "body": "43초 · 1920x1080 · 소리 포함 mp4"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "id": "a8-shorts-practice",
+  "title": "실습: 병렬 쇼츠 제작",
+  "summary": "한 번의 붙여넣기로 대본, 타입캐스트 음성, agy 이미지, Remotion 조립을 병렬로 돌려 30초 쇼츠를 만든다.",
+  "slides": [
+    {
+      "id": "a8-shorts-practice-01",
+      "template": "illustration",
+      "title": "쇼츠 제작 파이프라인",
+      "illustration": "/illustrations/a8-parallel-shorts.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "대본 작성",
+          "body": "30초 분량 과학 · 역사 이야기"
+        },
+        {
+          "n": 2,
+          "head": "병렬 작업",
+          "body": "음성과 이미지를 동시에 생성"
+        },
+        {
+          "n": 3,
+          "head": "Remotion 조립",
+          "body": "음성 길이에 맞춰 컷 배치 · 자막은 타임스탬프"
+        },
+        {
+          "n": "!",
+          "head": "준비물",
+          "body": "4회차에서 만든 typecast-tts 스킬 · agy 스킬 로그인 · Remotion 공식 스킬"
+        }
+      ]
+    },
+    {
+      "id": "a8-shorts-practice-02",
+      "template": "screen",
+      "title": "쇼츠 제작 요청",
+      "screen": {
+        "kind": "vscode",
+        "folder": "shorts-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\shorts-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "remotion을 사용해서 그러면 30초 정도의 흥미로운 과학/역사적 사실을 설명하는 쇼츠 대본을 작성해줘. 그다음 대본은 타입캐스트 스킬로 타임스탬프 방식으로 음성 생성하고, 필요한 이미지나 에셋 소스는 agy스킬로 생성한다음 이를 조립해서 리모션으로 30초 분량의 쇼츠를 만들어줘. 병렬로 작업해야해.",
+              "badge": 1
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "한 번에 붙여넣기",
+          "body": "대본부터 조립까지 한 문장으로 요청"
+        },
+        {
+          "n": 2,
+          "head": "병렬 지시",
+          "body": "음성과 이미지 생성을 동시에 진행"
+        },
+        {
+          "n": "!",
+          "head": "걸리는 시간",
+          "body": "실측 27분 · 한 번 붙여넣기로 30초 mp4 완성"
+        }
+      ],
+      "action": {
+        "label": "실습",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "remotion을 사용해서 그러면 30초 정도의 흥미로운 과학/역사적 사실을 설명하는 쇼츠 대본을 작성해줘. 그다음 대본은 타입캐스트 스킬로 타임스탬프 방식으로 음성 생성하고, 필요한 이미지나 에셋 소스는 agy스킬로 생성한다음 이를 조립해서 리모션으로 30초 분량의 쇼츠를 만들어줘. 병렬로 작업해야해."
+          }
+        ]
+      }
+    },
+    {
+      "id": "a8-shorts-practice-03",
+      "template": "screen",
+      "title": "붙여넣고 완성까지",
+      "screen": {
+        "kind": "vscode",
+        "folder": "shorts-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\shorts-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "remotion을 사용해서 그러면 30초 정도의 흥미로운 과학/역사적 사실을 설명하는 쇼츠 대본을 작성해줘. 그다음 대본은 타입캐스트 스킬로 타임스탬프 방식으로 음성 생성하고, 필요한 이미지나 에셋 소스는 agy스킬로 생성한다음 이를 조립해서 리모션으로 30초 분량의 쇼츠를 만들어줘. 병렬로 작업해야해.",
+              "badge": 1
+            },
+            {
+              "role": "tool",
+              "text": "Skill(typecast-tts)"
+            },
+            {
+              "role": "tool",
+              "text": "Skill(agy)"
+            },
+            {
+              "role": "tool",
+              "text": "Skill(remotion-best-practices)"
+            },
+            {
+              "role": "tool",
+              "text": "PowerShell(npx create-video@latest --yes --blank oxford-short)  백그라운드",
+              "badge": 2
+            },
+            {
+              "role": "tool",
+              "text": "PowerShell(python typecast.py timestamps --text-file script.txt)"
+            },
+            {
+              "role": "tool",
+              "text": "PowerShell(python agy_tool.py image --aspect 9:16 ...)  이미지 5장 백그라운드"
+            },
+            {
+              "role": "assistant",
+              "text": "30초 쇼츠 렌더가 끝났습니다. 1080x1920 세로, 약 30.5초입니다. 음성은 타입캐스트 단어 타임스탬프로 만들었고, agy 이미지 5장을 7개 장면에 넣어 Remotion 으로 조립했습니다.",
+              "badge": 3
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "스킬 세 개 호출",
+          "body": "typecast-tts · agy · Remotion 스킬을 스스로 읽고 시작"
+        },
+        {
+          "n": 2,
+          "head": "백그라운드 병렬",
+          "body": "영상 프로젝트 · 음성 · agy 이미지를 동시에 시작"
+        },
+        {
+          "n": 3,
+          "head": "완성 보고",
+          "body": "30.5초 · 1080x1920 · agy 이미지 5장 사용"
+        },
+        {
+          "n": "!",
+          "head": "실측과 대체",
+          "body": "26분 47초 · 도구 51회 · agy 할당량이 없으면 Claude 가 Remotion 으로 그림을 대신 그림"
+        }
+      ]
+    },
+    {
+      "id": "a8-shorts-practice-05",
+      "template": "screen",
+      "title": "완성된 쇼츠 장면",
+      "screen": {
+        "kind": "shot",
+        "src": "/shots/a8/shorts-frames.jpg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 30,
+            "y": 24
+          },
+          {
+            "n": 2,
+            "x": 50,
+            "y": 78
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "장면 전환",
+          "body": "문장마다 agy 이미지와 연도 큰 글자가 바뀜"
+        },
+        {
+          "n": 2,
+          "head": "자막",
+          "body": "음성 타임스탬프에 맞춰 단어마다 강조"
+        },
+        {
+          "n": "!",
+          "head": "내용 확인",
+          "body": "연도와 수치는 Claude 가 기억으로 쓴 것 · 게시 전 출처 확인"
+        }
+      ]
+    }
+  ]
+}

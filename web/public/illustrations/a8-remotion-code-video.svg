@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 840" width="1792" height="840" font-family="Pretendard, 'Pretendard Variable', 'Malgun Gothic', sans-serif">
+<!-- A8 Remotion renders React code into video frames -->
+<defs>
+  <filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#101113" flood-opacity="0.12"/></filter>
+  <filter id="shs" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#101113" flood-opacity="0.14"/></filter>
+  <marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1273c4"/></marker>
+  <marker id="ak" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101113"/></marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#12a150"/></marker>
+</defs>
+<rect x="80" y="190" width="600" height="470" rx="20" fill="#101113" stroke="#101113" stroke-width="0" filter="url(#shs)"/>
+<text x="120" y="260" font-size="26" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">export const Title = () =&gt; {</text>
+<text x="120" y="306" font-size="26" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">  const frame = useCurrentFrame()</text>
+<text x="120" y="352" font-size="26" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">  const y = interpolate(frame,</text>
+<text x="120" y="398" font-size="26" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">    [0, 30], [80, 0])</text>
+<text x="120" y="444" font-size="26" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">  return &lt;h1 style={{top: y}}&gt;</text>
+<text x="120" y="490" font-size="26" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">    SHOWREEL</text>
+<text x="120" y="536" font-size="26" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">  &lt;/h1&gt;</text>
+<text x="120" y="582" font-size="26" font-weight="600" fill="#fff" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">}</text>
+<circle cx="650" cy="195" r="28" fill="#1273c4" stroke="#fff" stroke-width="4"/><text x="650" y="205.6" font-size="29" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+<text x="380" y="725" font-size="32" font-weight="800" fill="#5b6570" text-anchor="middle">React 코드</text>
+<path d="M710 420L840 420" fill="none" stroke="#cfe3f5" stroke-width="24.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M710 420L840 420" fill="none" stroke="#1273c4" stroke-width="12.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M850.8 420.0L820.8 439.2L820.8 400.8Z" fill="#1273c4" stroke="#1273c4" stroke-width="7" stroke-linejoin="round"/>
+<rect x="880" y="300" width="120" height="210" rx="12" fill="#fff" stroke="#c9ccd1" stroke-width="2" filter="url(#shs)"/>
+<text x="940" y="410" font-size="34" font-weight="800" fill="#5b6570" text-anchor="middle" font-family="'D2Coding', Consolas, 'Courier New', monospace">0</text>
+<rect x="1020" y="340" width="120" height="210" rx="12" fill="#fff" stroke="#c9ccd1" stroke-width="2" filter="url(#shs)"/>
+<text x="1080" y="450" font-size="34" font-weight="800" fill="#5b6570" text-anchor="middle" font-family="'D2Coding', Consolas, 'Courier New', monospace">30</text>
+<rect x="1160" y="300" width="120" height="210" rx="12" fill="#fff" stroke="#c9ccd1" stroke-width="2" filter="url(#shs)"/>
+<text x="1220" y="410" font-size="34" font-weight="800" fill="#5b6570" text-anchor="middle" font-family="'D2Coding', Consolas, 'Courier New', monospace">60</text>
+<rect x="1300" y="340" width="120" height="210" rx="12" fill="#fff" stroke="#c9ccd1" stroke-width="2" filter="url(#shs)"/>
+<text x="1360" y="450" font-size="34" font-weight="800" fill="#5b6570" text-anchor="middle" font-family="'D2Coding', Consolas, 'Courier New', monospace">90</text>
+<text x="1090" y="580" font-size="28" font-weight="700" fill="#1273c4" text-anchor="middle">프레임 한 장씩 그린다 (초당 30장)</text>
+<circle cx="1450" cy="290" r="28" fill="#1273c4" stroke="#fff" stroke-width="4"/><text x="1450" y="300.6" font-size="29" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+<path d="M1470 410L1560 410" fill="none" stroke="#cfe3f5" stroke-width="24.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M1470 410L1560 410" fill="none" stroke="#1273c4" stroke-width="12.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M1570.8 410.0L1540.8 429.2L1540.8 390.8Z" fill="#1273c4" stroke="#1273c4" stroke-width="7" stroke-linejoin="round"/>
+<rect x="1580" y="270" width="150" height="280" rx="22" fill="#fff" stroke="#101113" stroke-width="5" filter="url(#shs)"/>
+<rect x="1600" y="300" width="110" height="195" rx="8" fill="#cfe3f5" stroke="#cfe3f5" stroke-width="0"/>
+<rect x="1600" y="505" width="110" height="52" rx="12" fill="#1273c4" stroke="#1273c4" stroke-width="0"/><text x="1655.0" y="540" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">mp4</text>
+<circle cx="1725" cy="275" r="28" fill="#1273c4" stroke="#fff" stroke-width="4"/><text x="1725" y="285.6" font-size="29" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+</svg>

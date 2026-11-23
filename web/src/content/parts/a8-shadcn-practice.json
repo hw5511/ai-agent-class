@@ -1,0 +1,245 @@
+{
+  "id": "a8-shadcn-practice",
+  "title": "실습: shadcn 으로 ERP 목업",
+  "summary": "shadcn 공식 스킬 설치와 ERP 대시보드 목업 5페이지 제작을 한 번에 맡긴다.",
+  "slides": [
+    {
+      "id": "a8-shadcn-practice-01",
+      "template": "screen",
+      "title": "shadcn 공식 스킬 설치 · ERP 요청",
+      "screen": {
+        "kind": "vscode",
+        "folder": "erp-class",
+        "files": [],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\erp-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "shadcn 공식 스킬 설치한다음 간단한 erp 대시보드 목업페이지 5페이지 정도 만들어줘",
+              "badge": 1
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": true
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "한 번에 붙여넣기",
+          "body": "스킬 설치와 5페이지 제작을 한 문장으로 요청"
+        },
+        {
+          "n": "!",
+          "head": "공식 스킬만 사용",
+          "body": "shadcn-ui/ui 저장소 스킬 · 비슷한 이름의 비공식 스킬 주의"
+        },
+        {
+          "n": "!",
+          "head": "걸리는 시간",
+          "body": "실측 18분 · 기다리는 동안 화면에 진행 표시"
+        }
+      ],
+      "action": {
+        "label": "실습",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "shadcn 공식 스킬 설치한다음 간단한 erp 대시보드 목업페이지 5페이지 정도 만들어줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a8-shadcn-practice-02",
+      "template": "screen",
+      "title": "스킬 설치와 앱 만들기",
+      "screen": {
+        "kind": "vscode",
+        "folder": "erp-class",
+        "files": [
+          {
+            "name": ".claude",
+            "folder": true
+          },
+          {
+            "name": "skills",
+            "depth": 1,
+            "folder": true
+          },
+          {
+            "name": "shadcn",
+            "depth": 2
+          },
+          {
+            "name": "migrate-radix-to-base",
+            "depth": 2
+          },
+          {
+            "name": "erp-dashboard",
+            "folder": true,
+            "badge": 2
+          }
+        ],
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\erp-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "shadcn 공식 스킬 설치한다음 간단한 erp 대시보드 목업페이지 5페이지 정도 만들어줘",
+              "badge": 1
+            },
+            {
+              "role": "tool",
+              "text": "PowerShell(npx -y skills add shadcn/ui -y)"
+            },
+            {
+              "role": "tool",
+              "text": "PowerShell(npx -y shadcn@latest init --name erp-dashboard --template vite)",
+              "badge": 2
+            },
+            {
+              "role": "tool",
+              "text": "PowerShell(npx -y shadcn@latest add sidebar card table badge chart ...)"
+            },
+            {
+              "role": "assistant",
+              "text": "shadcn 공식 스킬을 설치하고 ERP 대시보드 목업 5페이지를 만들었습니다. 빌드도 통과했습니다.",
+              "badge": 3
+            }
+          ],
+          "fit": true
+        },
+        "noSidebar": false
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "스킬 설치",
+          "body": "npx skills add shadcn/ui · 스킬 shadcn 과 migrate-radix-to-base"
+        },
+        {
+          "n": 2,
+          "head": "프로젝트 만들기",
+          "body": "shadcn init 으로 새 앱 폴더 erp-dashboard 생성"
+        },
+        {
+          "n": 3,
+          "head": "완성 보고",
+          "body": "5페이지 구성과 빌드 통과 안내"
+        }
+      ]
+    },
+    {
+      "id": "a8-shadcn-practice-03",
+      "template": "screen",
+      "title": "ERP 대시보드 결과",
+      "screen": {
+        "kind": "web",
+        "url": "localhost:4173",
+        "tabs": [
+          {
+            "title": "누리 ERP",
+            "icon": "globe",
+            "active": true
+          }
+        ],
+        "page": {
+          "type": "image",
+          "src": "/shots/a8/a8-erp-dashboard.png"
+        },
+        "pins": [
+          {
+            "n": 1,
+            "x": 8,
+            "y": 14
+          },
+          {
+            "n": 2,
+            "x": 45,
+            "y": 19
+          },
+          {
+            "n": 3,
+            "x": 45,
+            "y": 42
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "사이드바 메뉴",
+          "body": "대시보드 · 주문 · 재고 · 고객 · 재무 5개 페이지"
+        },
+        {
+          "n": 2,
+          "head": "요약 카드",
+          "body": "이번 달 매출 · 신규 주문 · 재고 부족 · 미수금"
+        },
+        {
+          "n": 3,
+          "head": "차트와 표",
+          "body": "매출 · 비용 추이 · 카테고리별 매출 · 최근 주문"
+        },
+        {
+          "n": "!",
+          "head": "예시 데이터",
+          "body": "실제 데이터가 아닌 더미 값"
+        }
+      ]
+    },
+    {
+      "id": "a8-shadcn-practice-04",
+      "template": "screen",
+      "title": "재무 페이지",
+      "screen": {
+        "kind": "web",
+        "url": "localhost:4173/finance",
+        "tabs": [
+          {
+            "title": "누리 ERP",
+            "icon": "globe",
+            "active": true
+          }
+        ],
+        "page": {
+          "type": "image",
+          "src": "/shots/a8/a8-erp-finance.png"
+        },
+        "pins": [
+          {
+            "n": 1,
+            "x": 45,
+            "y": 30
+          },
+          {
+            "n": 2,
+            "x": 8,
+            "y": 30
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "같은 구성 요소",
+          "body": "카드 · 표 · 차트 · 사이드바를 페이지마다 재사용"
+        },
+        {
+          "n": 2,
+          "head": "페이지 이동",
+          "body": "사이드바 메뉴로 5개 페이지 전환"
+        },
+        {
+          "n": "!",
+          "head": "직접 확인한 범위",
+          "body": "대시보드와 재무는 화면 확인 · 나머지 3페이지는 빌드까지"
+        }
+      ]
+    }
+  ]
+}

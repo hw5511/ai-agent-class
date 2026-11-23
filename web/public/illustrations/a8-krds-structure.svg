@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 840" width="1792" height="840" font-family="Pretendard, 'Pretendard Variable', 'Malgun Gothic', sans-serif">
+<!-- A8 KRDS structure: principles, styles, components, patterns + developer kit -->
+<defs>
+  <filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#101113" flood-opacity="0.12"/></filter>
+  <filter id="shs" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#101113" flood-opacity="0.14"/></filter>
+  <marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1273c4"/></marker>
+  <marker id="ak" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101113"/></marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#12a150"/></marker>
+</defs>
+<rect x="95" y="150" width="1000" height="98" rx="16" fill="#fff" stroke="#1273c4" stroke-width="4" filter="url(#shs)"/>
+<text x="135" y="212" font-size="40" font-weight="800" fill="#1273c4" text-anchor="start">디자인 원칙</text>
+<text x="380" y="210" font-size="26" font-weight="600" fill="#5b6570" text-anchor="start">디지털 정부서비스 UI/UX 의 방향성과 설계 기준</text>
+<circle cx="1070" cy="158" r="28" fill="#1273c4" stroke="#fff" stroke-width="4"/><text x="1070" y="168.6" font-size="29" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+<rect x="95" y="268" width="1000" height="98" rx="16" fill="#fff" stroke="#0d5c9e" stroke-width="4" filter="url(#shs)"/>
+<text x="135" y="330" font-size="40" font-weight="800" fill="#0d5c9e" text-anchor="start">스타일</text>
+<text x="380" y="328" font-size="26" font-weight="600" fill="#5b6570" text-anchor="start">색상 · 타이포그래피 · 형태 · 레이아웃 · 아이콘</text>
+<circle cx="1070" cy="276" r="28" fill="#1273c4" stroke="#fff" stroke-width="4"/><text x="1070" y="286.6" font-size="29" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+<rect x="95" y="386" width="1000" height="98" rx="16" fill="#fff" stroke="#1273c4" stroke-width="4" filter="url(#shs)"/>
+<text x="135" y="448" font-size="40" font-weight="800" fill="#1273c4" text-anchor="start">컴포넌트</text>
+<text x="380" y="446" font-size="26" font-weight="600" fill="#5b6570" text-anchor="start">버튼 · 입력 · 탐색 · 피드백 같은 가장 작은 화면 단위</text>
+<circle cx="1070" cy="394" r="28" fill="#1273c4" stroke="#fff" stroke-width="4"/><text x="1070" y="404.6" font-size="29" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+<rect x="95" y="504" width="1000" height="98" rx="16" fill="#fff" stroke="#0d5c9e" stroke-width="4" filter="url(#shs)"/>
+<text x="135" y="566" font-size="40" font-weight="800" fill="#0d5c9e" text-anchor="start">기본 패턴</text>
+<text x="380" y="564" font-size="26" font-weight="600" fill="#5b6570" text-anchor="start">입력 폼 · 오류 · 첨부파일 · 필터링처럼 반복되는 묶음</text>
+<circle cx="1070" cy="512" r="28" fill="#1273c4" stroke="#fff" stroke-width="4"/><text x="1070" y="522.6" font-size="29" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+<rect x="95" y="622" width="1000" height="98" rx="16" fill="#fff" stroke="#1273c4" stroke-width="4" filter="url(#shs)"/>
+<text x="135" y="684" font-size="40" font-weight="800" fill="#1273c4" text-anchor="start">서비스 패턴</text>
+<text x="380" y="682" font-size="26" font-weight="600" fill="#5b6570" text-anchor="start">로그인 · 검색 · 신청처럼 사용자 여정 기반 설계</text>
+
+<rect x="1170" y="150" width="585" height="570" rx="36" fill="rgb(234,243,251)"/>
+<text x="1462" y="215" font-size="36" font-weight="800" fill="#101113" text-anchor="middle">개발자에게 주는 것</text>
+<text x="1462" y="255" font-size="24" font-weight="600" fill="#5b6570" text-anchor="middle">krds.go.kr · GitHub</text>
+<rect x="1215" y="295" width="495" height="90" rx="14" fill="#fff" stroke="#c9ccd1" stroke-width="2"/>
+<text x="1462" y="352" font-size="26" font-weight="700" fill="#101113" text-anchor="middle">디자인 토큰 (코드로 정의한 값)</text>
+<rect x="1215" y="405" width="495" height="90" rx="14" fill="#fff" stroke="#c9ccd1" stroke-width="2"/>
+<text x="1462" y="462" font-size="28" font-weight="700" fill="#101113" text-anchor="middle">HTML 컴포넌트 키트</text>
+<rect x="1215" y="515" width="495" height="90" rx="14" fill="#101113" stroke="#101113" stroke-width="0"/>
+<text x="1462" y="572" font-size="28" font-weight="700" fill="#fff" text-anchor="middle" font-family="'D2Coding', Consolas, 'Courier New', monospace">npm install krds-uiux</text>
+<text x="1462" y="665" font-size="24" font-weight="600" fill="#5b6570" text-anchor="middle">Figma 리소스 · 튜토리얼 · 체크리스트</text>
+</svg>

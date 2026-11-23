@@ -1,0 +1,165 @@
+{
+  "id": "a8-kit",
+  "title": "컴포넌트 라이브러리란?",
+  "summary": "라이브러리가 남이 써둔 코드이듯, 화면 부품도 남이 만들어둔 키트가 있다. KRDS와 세 회사의 디자인 시스템, shadcn 을 살펴본다.",
+  "slides": [
+    {
+      "id": "a8-kit-01",
+      "template": "illustration",
+      "title": "라이브러리 · UI 키트",
+      "illustration": "/illustrations/a8-kit-library-vs-ui.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "라이브러리",
+          "body": "남이 써둔 코드를 가져다 사용"
+        },
+        {
+          "n": 2,
+          "head": "UI 키트",
+          "body": "남이 만들어둔 화면 부품 모음"
+        },
+        {
+          "n": 3,
+          "head": "직접 만들지 않기",
+          "body": "버튼 · 입력창 · 표는 가져다 조립"
+        }
+      ]
+    },
+    {
+      "id": "a8-kit-02",
+      "template": "illustration",
+      "title": "KRDS 대한민국 정부 디자인 시스템",
+      "illustration": "/illustrations/a8-krds-structure.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "디자인 원칙",
+          "body": "정부서비스 UI/UX 의 방향성과 설계 기준"
+        },
+        {
+          "n": 2,
+          "head": "스타일",
+          "body": "색상 · 타이포그래피 · 형태 · 레이아웃 · 아이콘"
+        },
+        {
+          "n": 3,
+          "head": "컴포넌트",
+          "body": "가장 작은 화면 단위 · 공통 요소 가이드"
+        },
+        {
+          "n": 4,
+          "head": "기본 · 서비스 패턴",
+          "body": "입력 폼 · 오류 같은 반복 묶음과 로그인 · 검색 · 신청 여정"
+        }
+      ],
+      "action": {
+        "label": "실습",
+        "items": [
+          {
+            "kind": "link",
+            "href": "https://www.krds.go.kr",
+            "text": "KRDS 누리집",
+            "desc": "디자인 시스템 전체 안내"
+          },
+          {
+            "kind": "link",
+            "href": "https://github.com/KRDS-uiux/krds-uiux",
+            "text": "KRDS HTML 컴포넌트 키트 GitHub"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a8-kit-03",
+      "template": "illustration",
+      "title": "당근 · 원티드 · 토스 디자인 시스템",
+      "illustration": "/illustrations/a8-kits-three.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "당근 SEED",
+          "body": "당근 제품을 위한 통합 디자인 언어 · Apache-2.0"
+        },
+        {
+          "n": 2,
+          "head": "원티드 Montage",
+          "body": "Wanted Lab 웹 디자인 시스템 · MIT"
+        },
+        {
+          "n": 3,
+          "head": "토스 TDS",
+          "body": "토스 제품 공통 디자인 시스템"
+        },
+        {
+          "n": "!",
+          "head": "토스 라이선스",
+          "body": "앱인토스 서비스 이용 범위 안에서만 사용"
+        }
+      ],
+      "action": {
+        "label": "실습",
+        "items": [
+          {
+            "kind": "link",
+            "href": "https://seed-design.io",
+            "text": "당근 SEED"
+          },
+          {
+            "kind": "link",
+            "href": "https://montage.wanted.co.kr",
+            "text": "원티드 Montage"
+          },
+          {
+            "kind": "link",
+            "href": "https://developers-apps-in-toss.toss.im/design/components.html",
+            "text": "토스 디자인 시스템 TDS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a8-kit-04",
+      "template": "illustration",
+      "title": "shadcn · 코드로 받는 화면 부품",
+      "illustration": "/illustrations/a8-shadcn-copy.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "shadcn 저장소",
+          "body": "버튼 · 카드 · 표 · 사이드바 같은 컴포넌트"
+        },
+        {
+          "n": 2,
+          "head": "내 프로젝트로 설치",
+          "body": "컴포넌트 코드 파일이 내 폴더 안으로 들어옴"
+        },
+        {
+          "n": 3,
+          "head": "고쳐 쓰기",
+          "body": "코드가 내 것이라 자유롭게 수정"
+        },
+        {
+          "n": "!",
+          "head": "공식 설명",
+          "body": "component library 가 아니라 library 를 만드는 방법"
+        }
+      ],
+      "action": {
+        "label": "실습",
+        "items": [
+          {
+            "kind": "link",
+            "href": "https://ui.shadcn.com/docs",
+            "text": "shadcn 문서"
+          },
+          {
+            "kind": "link",
+            "href": "https://ui.shadcn.com/docs/skills",
+            "text": "shadcn 스킬 안내"
+          }
+        ]
+      }
+    }
+  ]
+}
