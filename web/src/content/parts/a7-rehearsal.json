@@ -68,7 +68,7 @@
           "noSidebar": true,
           "terminal": {
             "vendor": "claude",
-            "cwd": "C:\\Users\\내이름\\Documents\\리허설\\PM",
+            "cwd": "C:\\Users\\내이름\\Documents\\rehearsal_shared\\PM",
             "turns": [
               {
                 "role": "user",

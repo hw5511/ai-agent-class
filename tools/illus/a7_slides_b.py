@@ -180,7 +180,7 @@ def unzip():
     b += [R(dx + 1, dy + 1, dw - 2, 58, 11, "#f7f8fa"), T(dx + 24, dy + 38, "압축(Zip) 폴더 풀기", 22, 700),
           T(dx + dw - 30, dy + 40, "✕", 22, 500, MUTED, "end")]
     b += [T(dx + 40, dy + 130, "파일을 다음 폴더에 압축 풀기:", 24, 600)]
-    b += [R(dx + 40, dy + 160, dw - 80, 70, 10, "#fff", ACCENT, 4), T(dx + 62, dy + 206, r"C:\Users\내이름\Documents\리허설", 24, 600, INK, mono=True)]
+    b += [R(dx + 40, dy + 160, dw - 80, 70, 10, "#fff", ACCENT, 4), T(dx + 62, dy + 206, r"C:\Users\내이름\Documents\rehearsal_shared", 24, 600, INK, mono=True)]
     anchor("path", dx + 40, dy + 195)
     b += [R(dx + dw - 190, dy + 262, 150, 52, 10, "#f7f8fa", "#c9ccd1", 1.5), T(dx + dw - 115, dy + 296, "찾아보기…", 22, 600, "#3d4650", "middle")]
     b += [R(dx + 40, dy + 280, 26, 26, 5, ACCENT), T(dx + 53, dy + 301, "✓", 20, 900, "#fff", "middle"),
@@ -207,7 +207,7 @@ def unzip():
     # rehearsal folder row (right)
     ry2 = ry + 190
     b += [R(ex + 30, ry2, ew - 60, 430, 12, "#fff", GREEN, 3)]
-    b += [folder_ico(ex + 50, ry2 + 16, 0.9), T(ex + 130, ry2 + 52, "리허설", 28, 800), T(ex + 130, ry2 + 86, "압축을 푼 새 폴더", 21, 500, MUTED)]
+    b += [folder_ico(ex + 50, ry2 + 16, 0.9), T(ex + 130, ry2 + 52, "rehearsal_shared", 28, 800), T(ex + 130, ry2 + 86, "압축을 푼 폴더", 21, 500, MUTED)]
     b += [check(ex + ew - 90, ry2 + 56, 30)]
     anchor("right", ex + ew - 90, ry2 + 56)
     kids = [("guide.md", False), ("PM", True), ("박부장", True), ("이과장", True), ("정대리", True), ("최주임", True), ("김대표", True), ("_공용", True)]
@@ -221,7 +221,7 @@ def unzip():
 
 
 # ============================================================ VS Code pieces (dark)
-def vs_window(x, y, w, h, title="리허설 - Visual Studio Code"):
+def vs_window(x, y, w, h, title="rehearsal_shared - Visual Studio Code"):
     return [f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{DARK}" stroke="{DARKLINE}" stroke-width="2"/></g>',
             f'<path d="M{x + 1} {y + 46}V{y + 15}a14 14 0 0 1 14-14h{w - 30}a14 14 0 0 1 14 14V{y + 46}z" fill="{DARK2}"/>',
             f'<circle cx="{x + 26}" cy="{y + 23}" r="7" fill="#ff5f57"/><circle cx="{x + 48}" cy="{y + 23}" r="7" fill="#febc2e"/><circle cx="{x + 70}" cy="{y + 23}" r="7" fill="#28c840"/>',
@@ -259,7 +259,7 @@ def split_terminal():
     b += [R(5, 50, 62, 784, 0, "#2b2d31")]
     for i in range(4):
         b += [R(22, 74 + i * 62, 28, 28, 6, "#5b6068")]
-    b += explorer(67, 50, 330, 784, "리허설", KIDS)
+    b += explorer(67, 50, 330, 784, "rehearsal_shared", KIDS)
     # editor
     ex = 397
     b += [R(ex, 50, 1390, 56, 0, "#252629"), R(ex, 50, 190, 56, 0, DARK), T(ex + 24, 86, "guide.md", 21, 600, TERM_TXT)]
@@ -289,13 +289,13 @@ def split_terminal():
     b += [R(px + 4, py + 4, half - 8, ph - 8, 0, "none", BLUE_T, 3)]
     b += [R(px + 30, py + 26, half - 60, 150, 10, "none", "#b4855b", 2),
           T(px + 52, py + 62, "✻ Welcome to Claude Code", 22, 800, "#e0956a", mono=True),
-          T(px + 52, py + 98, "Sonnet 5", 19, 500, TERM_DIM, mono=True), T(px + 52, py + 130, r"…\리허설\PM", 19, 500, TERM_DIM, mono=True)]
+          T(px + 52, py + 98, "Sonnet 5", 19, 500, TERM_DIM, mono=True), T(px + 52, py + 130, r"…\rehearsal_shared\PM", 19, 500, TERM_DIM, mono=True)]
     b += [R(px + 30, py + 210, half - 60, 56, 8, "none", DARKLINE, 2), T(px + 50, py + 247, ">", 22, 800, TERM_DIM, mono=True)]
     b += [T(px + 30, py + ph - 24, "PM", 22, 800, BLUE_T)]
     # right pane (new shell)
     rx = px + half
-    b += term_lines(rx + 30, py + 54, [("PS C:\\…\\리허설> ", TERM_TXT, 500)], 21)
-    b += [R(rx + 30 + 214, py + 36, 12, 26, 0, "#cfd2d4")]
+    b += term_lines(rx + 30, py + 54, [("PS C:\\…\\rehearsal_shared> ", TERM_TXT, 500)], 21)
+    b += [R(rx + 30 + 330, py + 36, 12, 26, 0, "#cfd2d4")]
     b += [T(rx + 30, py + ph - 24, "새 칸", 22, 700, TERM_DIM)]
     anchor("pane", rx + half - 70, py + 160)
     # terminal list (right strip)
@@ -319,7 +319,7 @@ def mini_vs(x, y, w, h, kids, hit=None, term=None, panes=None, ghost=None, keyca
     out = [R(x, y, w, h, 8, DARK, DARKLINE, 2)]
     ew = 168 if explorer_on else 0
     if explorer_on:
-        out += [R(x + 1, y + 1, ew, h - 2, 7, "#252629"), T(x + 14, y + 30, "▾ 리허설", 19, 800, TERM_TXT)]
+        out += [R(x + 1, y + 1, ew, h - 2, 7, "#252629"), T(x + 14, y + 30, "▾ rehearsal_shared", 15, 800, TERM_TXT)]
         for i, k in enumerate(kids):
             ky = y + 46 + i * 31
             if k == hit:
@@ -355,15 +355,15 @@ def steps_first():
     fw, fh = 868, 400
     xs = [20, 904]
     ys = [14, 428]
-    P = r"PS C:\…\리허설>"
-    P2 = r"PS C:\…\리허설\PM>"
+    P = r"PS C:\…\rehearsal_shared>"
+    P2 = r"PS C:\…\rehearsal_shared\PM>"
     # 1 open folder + open terminal
     x, y = xs[0], ys[0]
     b += frame(x, y, fw, fh, 1, "폴더 열기 · 터미널 열기")
     dx, dy = x + 24, y + 84
     b += [R(dx, dy, 290, 292, 10, "#f7f8fa", "#c9ccd1", 1.5), T(dx + 18, dy + 36, "폴더 열기", 20, 800),
           R(dx + 18, dy + 52, 254, 136, 8, "#fff", "#e5e5e5", 1.5)]
-    for i, (n, hit) in enumerate([("agent", False), ("리허설", True), ("다운로드", False)]):
+    for i, (n, hit) in enumerate([("agent", False), ("rehearsal_shared", True), ("다운로드", False)]):
         ry = dy + 60 + i * 42
         if hit:
             b += [R(dx + 24, ry, 242, 38, 6, "#fff", ACCENT, 3)]
@@ -379,12 +379,12 @@ def steps_first():
     # 3 Enter
     x, y = xs[0], ys[1]
     b += frame(x, y, fw, fh, 3, "Enter")
-    b += mini_vs(x + 24, y + 84, fw - 48, fh - 108, KIDS[:7], hit="PM", term=[(P + r" cd …\리허설\PM", TERM_DIM, 500), (P2 + " ", TERM_TXT, 500)], keycap=["Enter"], term_h=130)
+    b += mini_vs(x + 24, y + 84, fw - 48, fh - 108, KIDS[:7], hit="PM", term=[(P + r" cd …\rehearsal_shared\PM", TERM_DIM, 500), (P2 + " ", TERM_TXT, 500)], keycap=["Enter"], term_h=130)
     # 4 claude
     x, y = xs[1], ys[1]
     b += frame(x, y, fw, fh, 4, "claude 실행")
     b += mini_vs(x + 24, y + 84, fw - 48, fh - 108, KIDS[:7], hit="PM",
-                 term=[(P2 + " claude", TERM_TXT, 700), ("✻ Welcome to Claude Code", "#e0956a", 800), (r"cwd: …\리허설\PM", TERM_DIM, 500)], term_h=130)
+                 term=[(P2 + " claude", TERM_TXT, 700), ("✻ Welcome to Claude Code", "#e0956a", 800), (r"cwd: …\rehearsal_shared\PM", TERM_DIM, 500)], term_h=130)
     return b
 
 
@@ -393,11 +393,11 @@ def steps_repeat():
     fw, fh = 568, 400
     xs = [20, 612, 1204]
     y0 = 14
-    P = r"PS C:\…\리허설>"
+    P = r"PS C:\…\rehearsal_shared>"
     # 1 split
     x = xs[0]
     b += frame(x, y0, fw, fh, 1, "터미널 분할")
-    b += mini_vs(x + 20, y0 + 78, fw - 40, fh - 98, KIDS[:7], term=[("✻ Welcome to Claude Code", "#e0956a", 800), (r"cwd: …\리허설\PM", TERM_DIM, 500)], term_h=150)
+    b += mini_vs(x + 20, y0 + 78, fw - 40, fh - 98, KIDS[:7], term=[("✻ Welcome to Claude Code", "#e0956a", 800), (r"cwd: …\rehearsal_shared\PM", TERM_DIM, 500)], term_h=150)
     sx_ = x + fw - 80
     b += [R(sx_ - 8, y0 + 86, 54, 44, 8, "#fff", ACCENT, 3), R(sx_ + 6, y0 + 98, 22, 20, 3, "none", INK, 2.5), L(sx_ + 17, y0 + 98, sx_ + 17, y0 + 118, INK, 2.5)]
     # 2 cd + drag
@@ -411,7 +411,7 @@ def steps_repeat():
     x = xs[2]
     b += frame(x, y0, fw, fh, 3, "claude 실행")
     b += mini_vs(x + 20, y0 + 78, fw - 40, fh - 98, KIDS[:7], hit="김대표",
-                 panes=[[("✻ Claude Code", "#e0956a", 800), (r"…\리허설\PM", TERM_DIM, 500)],
+                 panes=[[("✻ Claude Code", "#e0956a", 800), (r"…\rehearsal_shared\PM", TERM_DIM, 500)],
                         [("> claude", TERM_TXT, 700), ("✻ Claude Code", "#e0956a", 800), (r"…\김대표", TERM_DIM, 500)]], term_h=150)
     # bottom: four more
     by = 462
@@ -435,7 +435,7 @@ def six_panes(mode):
         top, hh = 4, 832
     else:
         top, hh = 4, 436
-    b = vs_window(4, top, 1784, hh, "리허설 - Visual Studio Code")
+    b = vs_window(4, top, 1784, hh, "rehearsal_shared - Visual Studio Code")
     b += [R(5, top + 48, 1782, 44, 0, "#252629"), T(28, top + 78, "터미널", 19, 800, TERM_TXT), R(24, top + 88, 76, 3, 0, BLUE_T),
           T(1740, top + 76, "▮ ×6", 19, 700, TERM_DIM, "end")]
     pw = 1782 / 6

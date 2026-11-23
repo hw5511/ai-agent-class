@@ -13,7 +13,7 @@
 <text x="800" y="180" font-size="22" font-weight="500" fill="#5b6570" text-anchor="end">✕</text>
 <text x="70" y="270" font-size="24" font-weight="600" fill="#101113" text-anchor="start">파일을 다음 폴더에 압축 풀기:</text>
 <rect x="70" y="300" width="720" height="70" rx="10" fill="#fff" stroke="#1273c4" stroke-width="4" />
-<text x="92" y="346" font-size="24" font-weight="600" fill="#101113" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">C:\Users\내이름\Documents\리허설</text>
+<text x="92" y="346" font-size="24" font-weight="600" fill="#101113" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">C:\Users\내이름\Documents\rehearsal_shared</text>
 <rect x="640" y="402" width="150" height="52" rx="10" fill="#f7f8fa" stroke="#c9ccd1" stroke-width="1.5" />
 <text x="715" y="436" font-size="22" font-weight="600" fill="#3d4650" text-anchor="middle">찾아보기…</text>
 <rect x="70" y="420" width="26" height="26" rx="5" fill="#1273c4" />
@@ -42,8 +42,8 @@
 <circle cx="1670" cy="252" r="30" fill="#d64545"/><path d="M1659.2 241.2L1680.8 262.8M1680.8 241.2L1659.2 262.8" stroke="#fff" stroke-width="6.0" stroke-linecap="round"/>
 <rect x="910" y="360" width="820" height="430" rx="12" fill="#fff" stroke="#12a150" stroke-width="3" />
 <path transform="translate(930 376) scale(0.9)" d="M0 8a6 6 0 0 1 6-6h14l6 7h30a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#e8b84a"/>
-<text x="1010" y="412" font-size="28" font-weight="800" fill="#101113" text-anchor="start">리허설</text>
-<text x="1010" y="446" font-size="21" font-weight="500" fill="#5b6570" text-anchor="start">압축을 푼 새 폴더</text>
+<text x="1010" y="412" font-size="28" font-weight="800" fill="#101113" text-anchor="start">rehearsal_shared</text>
+<text x="1010" y="446" font-size="21" font-weight="500" fill="#5b6570" text-anchor="start">압축을 푼 폴더</text>
 <circle cx="1670" cy="416" r="30" fill="#12a150"/><path d="M1657.4 416.6l9.0 9.0 16.8-18.0" fill="none" stroke="#fff" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/>
 <path transform="translate(954 488) scale(0.9)" d="M4 0h24l12 12v34a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#fff" stroke="#c9ccd1" stroke-width="2.5"/><path transform="translate(954 488) scale(0.9)" d="M28 0v12h12" fill="none" stroke="#c9ccd1" stroke-width="2.5"/>
 <text x="1016" y="524" font-size="22" font-weight="700" fill="#101113" text-anchor="start">guide.md</text>

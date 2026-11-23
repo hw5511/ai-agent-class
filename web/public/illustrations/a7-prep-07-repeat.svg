@@ -13,7 +13,7 @@
 <text x="100" y="63" font-size="28" font-weight="800" fill="#101113" text-anchor="start">터미널 분할</text>
 <rect x="40" y="92" width="528" height="302" rx="8" fill="#1e1f22" stroke="#3a3d42" stroke-width="2" />
 <rect x="41" y="93" width="168" height="300" rx="7" fill="#252629" />
-<text x="54" y="122" font-size="19" font-weight="800" fill="#d7dadc" text-anchor="start">▾ 리허설</text>
+<text x="54" y="122" font-size="15" font-weight="800" fill="#d7dadc" text-anchor="start">▾ rehearsal_shared</text>
 <text x="58" y="159" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ PM</text>
 <text x="58" y="190" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
 <text x="58" y="221" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
@@ -24,7 +24,7 @@
 <line x1="208" y1="244" x2="568" y2="244" stroke="#3a3d42" stroke-width="2"/>
 <text x="222" y="270" font-size="15" font-weight="700" fill="#8b9095" text-anchor="start">터미널</text>
 <text x="222" y="302" font-size="18" font-weight="800" fill="#e0956a" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">✻ Welcome to Claude Code</text>
-<text x="222" y="330" font-size="18" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">cwd: …\리허설\PM</text>
+<text x="222" y="330" font-size="18" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">cwd: …\rehearsal_shared\PM</text>
 <rect x="500" y="100" width="54" height="44" rx="8" fill="#fff" stroke="#1273c4" stroke-width="3" />
 <rect x="514" y="112" width="22" height="20" rx="3" fill="none" stroke="#101113" stroke-width="2.5" />
 <line x1="525" y1="112" x2="525" y2="132" stroke="#101113" stroke-width="2.5"/>
@@ -34,7 +34,7 @@
 <text x="692" y="63" font-size="28" font-weight="800" fill="#101113" text-anchor="start">cd  +  김대표 폴더</text>
 <rect x="632" y="92" width="528" height="302" rx="8" fill="#1e1f22" stroke="#3a3d42" stroke-width="2" />
 <rect x="633" y="93" width="168" height="300" rx="7" fill="#252629" />
-<text x="646" y="122" font-size="19" font-weight="800" fill="#d7dadc" text-anchor="start">▾ 리허설</text>
+<text x="646" y="122" font-size="15" font-weight="800" fill="#d7dadc" text-anchor="start">▾ rehearsal_shared</text>
 <text x="650" y="159" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ PM</text>
 <text x="650" y="190" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
 <text x="650" y="221" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
@@ -58,7 +58,7 @@
 <text x="1284" y="63" font-size="28" font-weight="800" fill="#101113" text-anchor="start">claude 실행</text>
 <rect x="1224" y="92" width="528" height="302" rx="8" fill="#1e1f22" stroke="#3a3d42" stroke-width="2" />
 <rect x="1225" y="93" width="168" height="300" rx="7" fill="#252629" />
-<text x="1238" y="122" font-size="19" font-weight="800" fill="#d7dadc" text-anchor="start">▾ 리허설</text>
+<text x="1238" y="122" font-size="15" font-weight="800" fill="#d7dadc" text-anchor="start">▾ rehearsal_shared</text>
 <text x="1242" y="159" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ PM</text>
 <text x="1242" y="190" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
 <text x="1242" y="221" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
@@ -70,7 +70,7 @@
 <line x1="1392" y1="244" x2="1752" y2="244" stroke="#3a3d42" stroke-width="2"/>
 <text x="1406" y="270" font-size="15" font-weight="700" fill="#8b9095" text-anchor="start">터미널</text>
 <text x="1406.0" y="302" font-size="17" font-weight="800" fill="#e0956a" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">✻ Claude Code</text>
-<text x="1406.0" y="329" font-size="17" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">…\리허설\PM</text>
+<text x="1406.0" y="329" font-size="17" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">…\rehearsal_shared\PM</text>
 <line x1="1572.0" y1="252" x2="1572.0" y2="390" stroke="#3a3d42" stroke-width="2"/>
 <text x="1586.0" y="302" font-size="17" font-weight="700" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">&gt; claude</text>
 <text x="1586.0" y="329" font-size="17" font-weight="800" fill="#e0956a" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">✻ Claude Code</text>
