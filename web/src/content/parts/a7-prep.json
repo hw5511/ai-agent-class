@@ -157,8 +157,8 @@
         },
         {
           "n": 2,
-          "head": "풀 위치는 리허설 폴더",
-          "body": "경로 끝을 리허설로 바꾸기"
+          "head": "압축 풀기 결과는 rehearsal_shared 폴더",
+          "body": "에이전트 폴더 옆에 새로 생김"
         },
         {
           "n": 3,
@@ -203,24 +203,36 @@
             "turns": [
               {
                 "role": "user",
-                "text": "\"C:\\Users\\내이름\\Documents\\리허설\\guide.md\" 이거 읽고 현재폴더에 있는 api키들을 사용해서 리허설 폴더를 세팅해줘. stablity api키는 아래의 것을 쓰고, 노션 템플릿은 노션 스킬로 현재 연결된 페이지중에서 7회차 2부 페이지속 db id로 연동해줘\nsk-Q7x2Lm9Vr4Tn8Ke1Bd6Hc3Wf5Yp0Zs",
+                "text": "\"C:\\Users\\내이름\\Documents\\rehearsal_shared\\guide.md\" 이거 읽고 현재폴더에 있는 api키들을 사용해서 리허설 폴더를 세팅해줘. stablity api키는 아래의 것을 쓰고, 노션 템플릿은 노션 스킬로 현재 연결된 페이지중에서 7회차 2부 페이지속 db id로 연동해줘\nsk-Q7x2Lm9Vr4Tn8Ke1Bd6Hc3Wf5Yp0Zs",
                 "pre": true,
-                "mark": "C:\\Users\\내이름\\Documents\\리허설\\guide.md",
+                "mark": "C:\\Users\\내이름\\Documents\\rehearsal_shared\\guide.md",
                 "badge": 1
               },
               {
                 "role": "tool",
-                "text": "Read(리허설\\guide.md)"
-              },
-              {
-                "role": "tool",
-                "text": "Read(.claude\\skills\\.env)"
+                "text": "Read(rehearsal_shared\\guide.md)"
               }
             ],
             "fit": true,
             "panel": {
-              "title": "Do you want to make this edit to 리허설\\_공용\\.env ?",
+              "title": "Bash command",
               "rows": [
+                {
+                  "seg": [
+                    {
+                      "t": "  python ..\\rehearsal_shared\\_공용\\setup_rehearsal.py all --agent-dir .",
+                      "c": "dim"
+                    }
+                  ]
+                },
+                {
+                  "seg": [
+                    {
+                      "t": "Do you want to proceed?",
+                      "c": "bold"
+                    }
+                  ]
+                },
                 {
                   "seg": [
                     {
@@ -233,7 +245,7 @@
                 {
                   "seg": [
                     {
-                      "t": "  2. Yes, allow all edits during this session",
+                      "t": "  2. Yes, and don't ask again for python commands",
                       "c": "dim"
                     }
                   ]
@@ -264,7 +276,7 @@
             "turns": [
               {
                 "role": "assistant",
-                "text": "세팅 통과\n키 이동 (에이전트 폴더 → 리허설)      ✓ 통과\nStability 키 저장                     ✓ 통과\n노션 Task DB 연결                     ✓ 통과\nGit · Monitor 점검                    ✓ 통과\n권한 설정                             ✓ 통과\nSonnet 모델                           ✓ 통과\ndocx · xlsx 스킬 복사                 ✓ 통과",
+                "text": "세팅 통과\n노션 키 복사                                ✓ 통과\n네이버 키 복사                              ✓ 통과\nStability 키 저장                           ✓ 통과\nTask DB 연결                                ✓ 통과\n공식 docx · xlsx 스킬                       ✓ 통과\n패널 설정 (sonnet + 허용 목록)              ✓ 통과\nPython · requests · matplotlib              ✓ 통과\nGit Bash · Monitor 점검                     ✓ 통과\n구글 로그인 (gws)                           ✓ 통과",
                 "pre": true,
                 "badge": 3
               }
@@ -281,13 +293,13 @@
         },
         {
           "n": 2,
-          "head": "허용 선택",
-          "body": "작업 폴더 밖 쓰기 확인창에서 1번 Yes"
+          "head": "Bash 확인창에서 1번 Yes",
+          "body": "세팅 스크립트 실행 허용"
         },
         {
           "n": 3,
           "head": "세팅 통과 표",
-          "body": "7줄 모두 통과 확인"
+          "body": "9줄 모두 통과 확인"
         },
         {
           "n": "!",

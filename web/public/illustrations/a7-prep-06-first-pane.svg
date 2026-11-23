@@ -18,7 +18,7 @@
 <text x="110" y="185" font-size="20" font-weight="500" fill="#3d4650" text-anchor="start">agent</text>
 <rect x="68" y="200" width="242" height="38" rx="6" fill="#fff" stroke="#1273c4" stroke-width="3" />
 <path transform="translate(78 208) scale(0.38)" d="M0 8a6 6 0 0 1 6-6h14l6 7h30a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#e8b84a"/>
-<text x="110" y="227" font-size="20" font-weight="800" fill="#1273c4" text-anchor="start">리허설</text>
+<text x="110" y="227" font-size="20" font-weight="800" fill="#1273c4" text-anchor="start">rehearsal_shared</text>
 <path transform="translate(78 250) scale(0.38)" d="M0 8a6 6 0 0 1 6-6h14l6 7h30a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#e8b84a"/>
 <text x="110" y="269" font-size="20" font-weight="500" fill="#3d4650" text-anchor="start">다운로드</text>
 <rect x="144" y="312" width="172" height="44" rx="8" fill="#1273c4" />
@@ -26,17 +26,17 @@
 <path d="M344 248 L380 248" fill="none" stroke="#cfe3f5" stroke-width="23.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M344 248 L380 248" fill="none" stroke="#1273c4" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M389.9 248.0L362.4 265.6L362.4 230.4Z" fill="#1273c4" stroke="#1273c4" stroke-width="7" stroke-linejoin="round"/>
 <rect x="390" y="98" width="498" height="292" rx="8" fill="#1e1f22" stroke="#3a3d42" stroke-width="2" />
 <rect x="391" y="99" width="168" height="290" rx="7" fill="#252629" />
-<text x="404" y="128" font-size="19" font-weight="800" fill="#d7dadc" text-anchor="start">▾ 리허설</text>
-<text x="408" y="165" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ PM</text>
-<text x="408" y="196" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
-<text x="408" y="227" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
-<text x="408" y="258" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
-<text x="408" y="289" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
-<text x="408" y="320" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
-<text x="408" y="351" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
+<text x="404" y="128" font-size="15" font-weight="800" fill="#d7dadc" text-anchor="start">▾ rehearsal_shared</text>
+<text x="408" y="165.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ PM</text>
+<text x="408" y="196.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
+<text x="408" y="227.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
+<text x="408" y="258.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
+<text x="408" y="289.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
+<text x="408" y="320.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
+<text x="408" y="351.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
 <line x1="558" y1="280" x2="888" y2="280" stroke="#3a3d42" stroke-width="2"/>
 <text x="572" y="306" font-size="15" font-weight="700" fill="#8b9095" text-anchor="start">터미널</text>
-<text x="572" y="338" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS C:\…\리허설&gt; </text>
+<text x="572" y="338" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS C:\…\rehearsal_shared&gt; </text>
 <rect x="829" y="112" width="39" height="38" rx="7" fill="#fff" stroke="#101113" stroke-width="2.5" />
 <text x="848.5" y="139" font-size="19" font-weight="800" fill="#101113" text-anchor="middle">`</text>
 <rect x="729" y="112" width="90" height="38" rx="7" fill="#fff" stroke="#101113" stroke-width="2.5" />
@@ -47,20 +47,20 @@
 <text x="984" y="63" font-size="28" font-weight="800" fill="#101113" text-anchor="start">cd 입력 · PM 폴더 끌어다 놓기</text>
 <rect x="928" y="98" width="820" height="292" rx="8" fill="#1e1f22" stroke="#3a3d42" stroke-width="2" />
 <rect x="929" y="99" width="168" height="290" rx="7" fill="#252629" />
-<text x="942" y="128" font-size="19" font-weight="800" fill="#d7dadc" text-anchor="start">▾ 리허설</text>
+<text x="942" y="128" font-size="15" font-weight="800" fill="#d7dadc" text-anchor="start">▾ rehearsal_shared</text>
 <rect x="934" y="144" width="156" height="28" rx="4" fill="#094771" stroke="#8fd0ff" stroke-width="1.5" />
-<text x="946" y="165" font-size="18" font-weight="600" fill="#d7dadc" text-anchor="start">▸ PM</text>
-<text x="946" y="196" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
-<text x="946" y="227" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
-<text x="946" y="258" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
-<text x="946" y="289" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
-<text x="946" y="320" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
-<text x="946" y="351" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
+<text x="946" y="165.08" font-size="18" font-weight="600" fill="#d7dadc" text-anchor="start">▸ PM</text>
+<text x="946" y="196.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
+<text x="946" y="227.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
+<text x="946" y="258.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
+<text x="946" y="289.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
+<text x="946" y="320.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
+<text x="946" y="351.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
 <line x1="1096" y1="260" x2="1748" y2="260" stroke="#3a3d42" stroke-width="2"/>
 <text x="1110" y="286" font-size="15" font-weight="700" fill="#8b9095" text-anchor="start">터미널</text>
-<text x="1110" y="318" font-size="18" font-weight="700" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS C:\…\리허설&gt; cd </text>
-<rect x="1224" y="228" width="120" height="36" rx="6" fill="#094771" stroke="#8fd0ff" stroke-width="2" />
-<text x="1236" y="254" font-size="19" font-weight="700" fill="#fff" text-anchor="start">▸ PM</text>
+<text x="1110" y="318" font-size="18" font-weight="700" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS C:\…\rehearsal_shared&gt; cd </text>
+<rect x="1224" y="228" width="130" height="38" rx="6" fill="#094771" stroke="#8fd0ff" stroke-width="2" />
+<text x="1236" y="256" font-size="21" font-weight="700" fill="#fff" text-anchor="start">▸ PM</text>
 <path d="M1054 184 C1104 204 1174 229 1220 250" fill="none" stroke="#cfe3f5" stroke-width="23.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M1054 184 C1104 204 1174 229 1220 250" fill="none" stroke="#1273c4" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M1229.0 254.1L1196.7 258.7L1211.3 226.7Z" fill="#1273c4" stroke="#1273c4" stroke-width="7" stroke-linejoin="round"/>
 <rect x="20" y="428" width="868" height="400" rx="14" fill="#fff" stroke="#c9ccd1" stroke-width="2" />
 <circle cx="58" cy="468" r="24" fill="#1273c4"/>
@@ -68,19 +68,19 @@
 <text x="100" y="477" font-size="28" font-weight="800" fill="#101113" text-anchor="start">Enter</text>
 <rect x="44" y="512" width="820" height="292" rx="8" fill="#1e1f22" stroke="#3a3d42" stroke-width="2" />
 <rect x="45" y="513" width="168" height="290" rx="7" fill="#252629" />
-<text x="58" y="542" font-size="19" font-weight="800" fill="#d7dadc" text-anchor="start">▾ 리허설</text>
+<text x="58" y="542" font-size="15" font-weight="800" fill="#d7dadc" text-anchor="start">▾ rehearsal_shared</text>
 <rect x="50" y="558" width="156" height="28" rx="4" fill="#094771" stroke="#8fd0ff" stroke-width="1.5" />
-<text x="62" y="579" font-size="18" font-weight="600" fill="#d7dadc" text-anchor="start">▸ PM</text>
-<text x="62" y="610" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
-<text x="62" y="641" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
-<text x="62" y="672" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
-<text x="62" y="703" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
-<text x="62" y="734" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
-<text x="62" y="765" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
+<text x="62" y="579.08" font-size="18" font-weight="600" fill="#d7dadc" text-anchor="start">▸ PM</text>
+<text x="62" y="610.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
+<text x="62" y="641.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
+<text x="62" y="672.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
+<text x="62" y="703.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
+<text x="62" y="734.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
+<text x="62" y="765.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
 <line x1="212" y1="674" x2="864" y2="674" stroke="#3a3d42" stroke-width="2"/>
 <text x="226" y="700" font-size="15" font-weight="700" fill="#8b9095" text-anchor="start">터미널</text>
-<text x="226" y="732" font-size="18" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS C:\…\리허설&gt; cd …\리허설\PM</text>
-<text x="226" y="760" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS C:\…\리허설\PM&gt; </text>
+<text x="226" y="732" font-size="18" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS C:\…\rehearsal_shared&gt; cd …\rehearsal_shared\PM</text>
+<text x="226" y="760" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS C:\…\rehearsal_shared\PM&gt; </text>
 <rect x="737" y="526" width="107" height="38" rx="7" fill="#fff" stroke="#101113" stroke-width="2.5" />
 <text x="790.5" y="553" font-size="19" font-weight="800" fill="#101113" text-anchor="middle">Enter</text>
 <rect x="904" y="428" width="868" height="400" rx="14" fill="#fff" stroke="#c9ccd1" stroke-width="2" />
@@ -89,18 +89,18 @@
 <text x="984" y="477" font-size="28" font-weight="800" fill="#101113" text-anchor="start">claude 실행</text>
 <rect x="928" y="512" width="820" height="292" rx="8" fill="#1e1f22" stroke="#3a3d42" stroke-width="2" />
 <rect x="929" y="513" width="168" height="290" rx="7" fill="#252629" />
-<text x="942" y="542" font-size="19" font-weight="800" fill="#d7dadc" text-anchor="start">▾ 리허설</text>
+<text x="942" y="542" font-size="15" font-weight="800" fill="#d7dadc" text-anchor="start">▾ rehearsal_shared</text>
 <rect x="934" y="558" width="156" height="28" rx="4" fill="#094771" stroke="#8fd0ff" stroke-width="1.5" />
-<text x="946" y="579" font-size="18" font-weight="600" fill="#d7dadc" text-anchor="start">▸ PM</text>
-<text x="946" y="610" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
-<text x="946" y="641" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
-<text x="946" y="672" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
-<text x="946" y="703" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
-<text x="946" y="734" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
-<text x="946" y="765" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
+<text x="946" y="579.08" font-size="18" font-weight="600" fill="#d7dadc" text-anchor="start">▸ PM</text>
+<text x="946" y="610.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 박부장</text>
+<text x="946" y="641.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 이과장</text>
+<text x="946" y="672.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 정대리</text>
+<text x="946" y="703.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 최주임</text>
+<text x="946" y="734.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ 김대표</text>
+<text x="946" y="765.08" font-size="18" font-weight="500" fill="#d7dadc" text-anchor="start">▸ _공용</text>
 <line x1="1096" y1="674" x2="1748" y2="674" stroke="#3a3d42" stroke-width="2"/>
 <text x="1110" y="700" font-size="15" font-weight="700" fill="#8b9095" text-anchor="start">터미널</text>
-<text x="1110" y="732" font-size="18" font-weight="700" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS C:\…\리허설\PM&gt; claude</text>
+<text x="1110" y="732" font-size="18" font-weight="700" fill="#d7dadc" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">PS C:\…\rehearsal_shared\PM&gt; claude</text>
 <text x="1110" y="760" font-size="18" font-weight="800" fill="#e0956a" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">✻ Welcome to Claude Code</text>
-<text x="1110" y="788" font-size="18" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">cwd: …\리허설\PM</text>
+<text x="1110" y="788" font-size="18" font-weight="500" fill="#8b9095" text-anchor="start" font-family="'D2Coding', Consolas, 'Courier New', monospace">cwd: …\rehearsal_shared\PM</text>
 </svg>

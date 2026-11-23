@@ -15,6 +15,7 @@ TERM_DIM = "#8b9095"
 GREEN_T = "#4ad07a"
 BLUE_T = "#8fd0ff"
 anchors = {}
+BS = chr(92)
 
 
 def T(x, y, s, size=22, weight=500, fill=INK, anchor="start", mono=False):
@@ -180,7 +181,7 @@ def unzip():
     b += [R(dx + 1, dy + 1, dw - 2, 58, 11, "#f7f8fa"), T(dx + 24, dy + 38, "압축(Zip) 폴더 풀기", 22, 700),
           T(dx + dw - 30, dy + 40, "✕", 22, 500, MUTED, "end")]
     b += [T(dx + 40, dy + 130, "파일을 다음 폴더에 압축 풀기:", 24, 600)]
-    b += [R(dx + 40, dy + 160, dw - 80, 70, 10, "#fff", ACCENT, 4), T(dx + 62, dy + 206, r"C:\Users\내이름\Documents\리허설", 24, 600, INK, mono=True)]
+    b += [R(dx + 40, dy + 160, dw - 80, 70, 10, "#fff", ACCENT, 4), T(dx + 62, dy + 206, r"C:\Users\내이름\Documents\rehearsal_shared", 24, 600, INK, mono=True)]
     anchor("path", dx + 40, dy + 195)
     b += [R(dx + dw - 190, dy + 262, 150, 52, 10, "#f7f8fa", "#c9ccd1", 1.5), T(dx + dw - 115, dy + 296, "찾아보기…", 22, 600, "#3d4650", "middle")]
     b += [R(dx + 40, dy + 280, 26, 26, 5, ACCENT), T(dx + 53, dy + 301, "✓", 20, 900, "#fff", "middle"),
@@ -207,7 +208,7 @@ def unzip():
     # rehearsal folder row (right)
     ry2 = ry + 190
     b += [R(ex + 30, ry2, ew - 60, 430, 12, "#fff", GREEN, 3)]
-    b += [folder_ico(ex + 50, ry2 + 16, 0.9), T(ex + 130, ry2 + 52, "리허설", 28, 800), T(ex + 130, ry2 + 86, "압축을 푼 새 폴더", 21, 500, MUTED)]
+    b += [folder_ico(ex + 50, ry2 + 16, 0.9), T(ex + 130, ry2 + 52, "rehearsal_shared", 28, 800), T(ex + 130, ry2 + 86, "압축을 푼 폴더", 21, 500, MUTED)]
     b += [check(ex + ew - 90, ry2 + 56, 30)]
     anchor("right", ex + ew - 90, ry2 + 56)
     kids = [("guide.md", False), ("PM", True), ("박부장", True), ("이과장", True), ("정대리", True), ("최주임", True), ("김대표", True), ("_공용", True)]
@@ -221,7 +222,7 @@ def unzip():
 
 
 # ============================================================ VS Code pieces (dark)
-def vs_window(x, y, w, h, title="리허설 - Visual Studio Code"):
+def vs_window(x, y, w, h, title="rehearsal_shared - Visual Studio Code"):
     return [f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{DARK}" stroke="{DARKLINE}" stroke-width="2"/></g>',
             f'<path d="M{x + 1} {y + 46}V{y + 15}a14 14 0 0 1 14-14h{w - 30}a14 14 0 0 1 14 14V{y + 46}z" fill="{DARK2}"/>',
             f'<circle cx="{x + 26}" cy="{y + 23}" r="7" fill="#ff5f57"/><circle cx="{x + 48}" cy="{y + 23}" r="7" fill="#febc2e"/><circle cx="{x + 70}" cy="{y + 23}" r="7" fill="#28c840"/>',
@@ -259,7 +260,7 @@ def split_terminal():
     b += [R(5, 50, 62, 784, 0, "#2b2d31")]
     for i in range(4):
         b += [R(22, 74 + i * 62, 28, 28, 6, "#5b6068")]
-    b += explorer(67, 50, 330, 784, "리허설", KIDS)
+    b += explorer(67, 50, 330, 784, "rehearsal_shared", KIDS)
     # editor
     ex = 397
     b += [R(ex, 50, 1390, 56, 0, "#252629"), R(ex, 50, 190, 56, 0, DARK), T(ex + 24, 86, "guide.md", 21, 600, TERM_TXT)]
@@ -289,13 +290,13 @@ def split_terminal():
     b += [R(px + 4, py + 4, half - 8, ph - 8, 0, "none", BLUE_T, 3)]
     b += [R(px + 30, py + 26, half - 60, 150, 10, "none", "#b4855b", 2),
           T(px + 52, py + 62, "✻ Welcome to Claude Code", 22, 800, "#e0956a", mono=True),
-          T(px + 52, py + 98, "Sonnet 5", 19, 500, TERM_DIM, mono=True), T(px + 52, py + 130, r"…\리허설\PM", 19, 500, TERM_DIM, mono=True)]
+          T(px + 52, py + 98, "Sonnet 5", 19, 500, TERM_DIM, mono=True), T(px + 52, py + 130, r"…\rehearsal_shared\PM", 19, 500, TERM_DIM, mono=True)]
     b += [R(px + 30, py + 210, half - 60, 56, 8, "none", DARKLINE, 2), T(px + 50, py + 247, ">", 22, 800, TERM_DIM, mono=True)]
     b += [T(px + 30, py + ph - 24, "PM", 22, 800, BLUE_T)]
     # right pane (new shell)
     rx = px + half
-    b += term_lines(rx + 30, py + 54, [("PS C:\\…\\리허설> ", TERM_TXT, 500)], 21)
-    b += [R(rx + 30 + 214, py + 36, 12, 26, 0, "#cfd2d4")]
+    b += term_lines(rx + 30, py + 54, [("PS C:\\…\\rehearsal_shared> ", TERM_TXT, 500)], 21)
+    b += [R(rx + 30 + 330, py + 36, 12, 26, 0, "#cfd2d4")]
     b += [T(rx + 30, py + ph - 24, "새 칸", 22, 700, TERM_DIM)]
     anchor("pane", rx + half - 70, py + 160)
     # terminal list (right strip)
@@ -314,17 +315,17 @@ def frame(x, y, w, h, n, label):
     return out
 
 
-def mini_vs(x, y, w, h, kids, hit=None, term=None, panes=None, ghost=None, keycap=None, explorer_on=True, term_h=170, hl_cd=False):
+def mini_vs(x, y, w, h, kids, hit=None, term=None, panes=None, ghost=None, keycap=None, explorer_on=True, term_h=170, hl_cd=False, tsize=18, esize=18, erow=31):
     """small dark VS Code: explorer (left) + terminal (bottom). term = lines, or panes = [lines, lines]."""
     out = [R(x, y, w, h, 8, DARK, DARKLINE, 2)]
     ew = 168 if explorer_on else 0
     if explorer_on:
-        out += [R(x + 1, y + 1, ew, h - 2, 7, "#252629"), T(x + 14, y + 30, "▾ 리허설", 19, 800, TERM_TXT)]
+        out += [R(x + 1, y + 1, ew, h - 2, 7, "#252629"), T(x + 14, y + 30, "▾ rehearsal_shared", 15, 800, TERM_TXT)]
         for i, k in enumerate(kids):
-            ky = y + 46 + i * 31
+            ky = y + 46 + i * erow
             if k == hit:
-                out += [R(x + 6, ky, ew - 12, 28, 4, "#094771", BLUE_T, 1.5)]
-            out += [T(x + 18, ky + 21, "▸ " + k, 18, 600 if k == hit else 500, TERM_TXT)]
+                out += [R(x + 6, ky, ew - 12, erow - 3, 4, "#094771", BLUE_T, 1.5)]
+            out += [T(x + 18, ky + erow * 0.68, "▸ " + k, esize, 600 if k == hit else 500, TERM_TXT)]
     th = term_h
     ty = y + h - th
     tx = x + ew
@@ -334,12 +335,12 @@ def mini_vs(x, y, w, h, kids, hit=None, term=None, panes=None, ghost=None, keyca
         for i, lines in enumerate(panes):
             if i:
                 out += [L(tx + pw * i, ty + 8, tx + pw * i, y + h - 4, DARKLINE, 2)]
-            out += term_lines(tx + pw * i + 14, ty + 58, lines, 17, 27)
+            out += term_lines(tx + pw * i + 14, ty + 58, lines, tsize - 1 if tsize == 18 else tsize, round(tsize * 1.5))
     else:
-        out += term_lines(tx + 14, ty + 58, term or [], 18, 28)
+        out += term_lines(tx + 14, ty + 58, term or [], tsize, round(tsize * 1.55))
     if ghost:
         gx, gy = ghost
-        out += [R(gx, gy, 120, 36, 6, "#094771", BLUE_T, 2), T(gx + 12, gy + 26, "▸ " + hit, 19, 700, "#fff")]
+        out += [R(gx, gy, 130, 38, 6, "#094771", BLUE_T, 2), T(gx + 12, gy + 28, "▸ " + hit, 21, 700, "#fff")]
     if keycap:
         kx = x + w - 20
         for i, kk in enumerate(reversed(keycap)):
@@ -355,15 +356,15 @@ def steps_first():
     fw, fh = 868, 400
     xs = [20, 904]
     ys = [14, 428]
-    P = r"PS C:\…\리허설>"
-    P2 = r"PS C:\…\리허설\PM>"
+    P = r"PS C:\…\rehearsal_shared>"
+    P2 = r"PS C:\…\rehearsal_shared\PM>"
     # 1 open folder + open terminal
     x, y = xs[0], ys[0]
     b += frame(x, y, fw, fh, 1, "폴더 열기 · 터미널 열기")
     dx, dy = x + 24, y + 84
     b += [R(dx, dy, 290, 292, 10, "#f7f8fa", "#c9ccd1", 1.5), T(dx + 18, dy + 36, "폴더 열기", 20, 800),
           R(dx + 18, dy + 52, 254, 136, 8, "#fff", "#e5e5e5", 1.5)]
-    for i, (n, hit) in enumerate([("agent", False), ("리허설", True), ("다운로드", False)]):
+    for i, (n, hit) in enumerate([("agent", False), ("rehearsal_shared", True), ("다운로드", False)]):
         ry = dy + 60 + i * 42
         if hit:
             b += [R(dx + 24, ry, 242, 38, 6, "#fff", ACCENT, 3)]
@@ -379,51 +380,49 @@ def steps_first():
     # 3 Enter
     x, y = xs[0], ys[1]
     b += frame(x, y, fw, fh, 3, "Enter")
-    b += mini_vs(x + 24, y + 84, fw - 48, fh - 108, KIDS[:7], hit="PM", term=[(P + r" cd …\리허설\PM", TERM_DIM, 500), (P2 + " ", TERM_TXT, 500)], keycap=["Enter"], term_h=130)
+    b += mini_vs(x + 24, y + 84, fw - 48, fh - 108, KIDS[:7], hit="PM", term=[(P + r" cd …\rehearsal_shared\PM", TERM_DIM, 500), (P2 + " ", TERM_TXT, 500)], keycap=["Enter"], term_h=130)
     # 4 claude
     x, y = xs[1], ys[1]
     b += frame(x, y, fw, fh, 4, "claude 실행")
     b += mini_vs(x + 24, y + 84, fw - 48, fh - 108, KIDS[:7], hit="PM",
-                 term=[(P2 + " claude", TERM_TXT, 700), ("✻ Welcome to Claude Code", "#e0956a", 800), (r"cwd: …\리허설\PM", TERM_DIM, 500)], term_h=130)
+                 term=[(P2 + " claude", TERM_TXT, 700), ("✻ Welcome to Claude Code", "#e0956a", 800), (r"cwd: …\rehearsal_shared\PM", TERM_DIM, 500)], term_h=130)
     return b
 
 
 def steps_repeat():
     b = [panel()]
-    fw, fh = 568, 400
-    xs = [20, 612, 1204]
-    y0 = 14
-    P = r"PS C:\…\리허설>"
+    fw, fh = 868, 400
+    x1, x2 = 20, 904
+    y1, y2 = 8, 428
+    kids = KIDS[:7]
+    PMCWD = "…" + BS + "PM"
+    KDCWD = "…" + BS + "김대표"
+    banner = ("✻ Claude Code", "#e0956a", 800)
     # 1 split
-    x = xs[0]
-    b += frame(x, y0, fw, fh, 1, "터미널 분할")
-    b += mini_vs(x + 20, y0 + 78, fw - 40, fh - 98, KIDS[:7], term=[("✻ Welcome to Claude Code", "#e0956a", 800), (r"cwd: …\리허설\PM", TERM_DIM, 500)], term_h=150)
-    sx_ = x + fw - 80
-    b += [R(sx_ - 8, y0 + 86, 54, 44, 8, "#fff", ACCENT, 3), R(sx_ + 6, y0 + 98, 22, 20, 3, "none", INK, 2.5), L(sx_ + 17, y0 + 98, sx_ + 17, y0 + 118, INK, 2.5)]
+    b += frame(x1, y1, fw, fh, 1, "터미널 분할")
+    ix, iy, iw, ih = x1 + 24, y1 + 84, fw - 48, fh - 108
+    b += mini_vs(ix, iy, iw, ih, kids, term=[banner, (PMCWD, TERM_DIM, 500), ("> ", TERM_TXT, 700)], term_h=170, tsize=22, esize=20, erow=34)
+    sx_ = ix + iw - 76
+    b += [R(sx_ - 10, iy + 10, 62, 52, 9, "#fff", ACCENT, 4), R(sx_ + 6, iy + 24, 26, 24, 4, "none", INK, 3), L(sx_ + 19, iy + 24, sx_ + 19, iy + 48, INK, 3)]
     # 2 cd + drag
-    x = xs[1]
-    b += frame(x, y0, fw, fh, 2, "cd  +  김대표 폴더")
-    b += mini_vs(x + 20, y0 + 78, fw - 40, fh - 98, KIDS[:7], hit="김대표",
-                 panes=[[("✻ Claude Code", "#e0956a", 800), (r"…\PM", TERM_DIM, 500)], [("PS> cd ", TERM_TXT, 700)]],
-                 ghost=(x + 190, y0 + 150), term_h=150)
-    b += [path(f"M{x + 200} {y0 + 190} C{x + 230} {y0 + 230} {x + 300} {y0 + 280} {x + 330} {y0 + 296}", ACCENT, True, True, 4)]
+    b += frame(x2, y1, fw, fh, 2, "cd  +  김대표 폴더 끌어다 놓기")
+    ix, iy = x2 + 24, y1 + 84
+    b += mini_vs(ix, iy, iw, ih, kids, hit="김대표", panes=[[banner, (PMCWD, TERM_DIM, 500)], [("PS> cd ", TERM_TXT, 700)]],
+                 ghost=(ix + 640, iy + 96), term_h=170, tsize=22, esize=20, erow=34)
+    b += [path("M" + str(ix + 162) + " " + str(iy + 214) + " C" + str(ix + 168) + " " + str(iy + 60) + " " + str(ix + 500) + " " + str(iy + 30) + " " + str(ix + 636) + " " + str(iy + 108), ACCENT, True, True, 4)]
     # 3 claude
-    x = xs[2]
-    b += frame(x, y0, fw, fh, 3, "claude 실행")
-    b += mini_vs(x + 20, y0 + 78, fw - 40, fh - 98, KIDS[:7], hit="김대표",
-                 panes=[[("✻ Claude Code", "#e0956a", 800), (r"…\리허설\PM", TERM_DIM, 500)],
-                        [("> claude", TERM_TXT, 700), ("✻ Claude Code", "#e0956a", 800), (r"…\김대표", TERM_DIM, 500)]], term_h=150)
-    # bottom: four more
-    by = 462
-    b += [L(40, by, 1752, by, "#d5d8dc", 2)]
-    b += [T(60, by + 76, "같은 순서로", 38, 800), T(60, by + 126, "4번 더", 38, 800, ACCENT)]
-    names = ["박부장", "이과장", "정대리", "최주임"]
-    for i, n in enumerate(names):
-        fx = 420 + i * 330
-        b += [folder(fx, by + 52, 150, n, mono=False)]
-        b += [T(fx + 75, by + 262, "분할 → cd → claude", 20, 600, MUTED, "middle")]
-        if i < 3:
-            b += [T(fx + 240, by + 140, "+", 40, 600, "#9aa0a6", "middle")]
+    b += frame(x1, y2, fw, fh, 3, "claude 실행")
+    ix, iy = x1 + 24, y2 + 84
+    b += mini_vs(ix, iy, iw, ih, kids, hit="김대표", panes=[[banner, (PMCWD, TERM_DIM, 500)], [("> claude", TERM_TXT, 700), banner, (KDCWD, TERM_DIM, 500)]],
+                 term_h=170, tsize=22, esize=20, erow=34)
+    # 4 more (small)
+    px, py = x2, y2
+    b += [R(px, py, fw, fh, 14, "#fff", "#c9ccd1", 2)]
+    b += [T(px + 40, py + 84, "같은 순서로", 34, 800), T(px + 40, py + 128, "4번 더", 34, 800, ACCENT)]
+    for i, n in enumerate(["박부장", "이과장", "정대리", "최주임"]):
+        fx = px + 40 + (i % 2) * 400
+        fy = py + 170 + (i // 2) * 110
+        b += [folder(fx, fy, 70, None), T(fx + 90, fy + 38, n, 26, 800), T(fx + 90, fy + 68, "분할 → cd → claude", 18, 600, MUTED)]
     return b
 
 
@@ -435,7 +434,7 @@ def six_panes(mode):
         top, hh = 4, 832
     else:
         top, hh = 4, 436
-    b = vs_window(4, top, 1784, hh, "리허설 - Visual Studio Code")
+    b = vs_window(4, top, 1784, hh, "rehearsal_shared - Visual Studio Code")
     b += [R(5, top + 48, 1782, 44, 0, "#252629"), T(28, top + 78, "터미널", 19, 800, TERM_TXT), R(24, top + 88, 76, 3, 0, BLUE_T),
           T(1740, top + 76, "▮ ×6", 19, 700, TERM_DIM, "end")]
     pw = 1782 / 6
@@ -450,25 +449,21 @@ def six_panes(mode):
         if mode == "watch":
             if staff:
                 lines = [("✻ Claude Code", "#e0956a", 800), ("> 감시 시작", TERM_TXT, 700), ("", TERM_TXT, 500), ("⏺ Monitor 실행", TERM_TXT, 700),
-                         (f"  {n} --watch", TERM_DIM, 500), ("", TERM_TXT, 500), (f"● {n} 감시 중", GREEN_T, 800), ("  최대 30분", TERM_DIM, 500)]
+                         ("  notion_poller.py", TERM_DIM, 500), ("  " + n, TERM_DIM, 500), ("", TERM_TXT, 500), ("● " + n + " 감시 중", GREEN_T, 800), ("  최대 30분", TERM_DIM, 500)]
             else:
                 lines = [("✻ Claude Code", "#e0956a", 800), ("> ", TERM_TXT, 700), ("", TERM_TXT, 500), ("회의록 링크를", TERM_DIM, 500), ("기다리는 중", TERM_DIM, 500)]
-            sz = 21
         else:
             work = {
-                "박부장": [("시장 조사", TERM_TXT, 700), ("docx → Drive", TERM_DIM, 500), ("✓ 완료", GREEN_T, 800)],
-                "이과장": [("견적 요청", TERM_TXT, 700), ("HTML 메일", TERM_DIM, 500), ("● 처리 중", BLUE_T, 800)],
-                "정대리": [("개발 일정표", TERM_TXT, 700), ("xlsx → Drive", TERM_DIM, 500), ("✓ 완료", GREEN_T, 800)],
-                "최주임": [("시안 3종", TERM_TXT, 700), ("Stability 생성", TERM_DIM, 500), ("● 처리 중", BLUE_T, 800)],
-                "김대표": [("이사회 일정", TERM_TXT, 700), ("캘린더 등록", TERM_DIM, 500), ("✓ 완료", GREEN_T, 800)],
-                "PM": [("할 일 5건 등록", TERM_TXT, 700), ("담당자 5명", TERM_DIM, 500), ("대기 중", TERM_DIM, 700)],
+                "박부장": [("선케어 시장 조사", TERM_TXT, 700), ("docx → Drive", TERM_DIM, 500), ("✓ 완료", GREEN_T, 800)],
+                "이과장": [("협찬 견적 메일", TERM_TXT, 700), ("나에게 HTML", TERM_DIM, 500), ("● 처리 중", BLUE_T, 800)],
+                "정대리": [("랜딩 일정표", TERM_TXT, 700), ("xlsx → Drive", TERM_DIM, 500), ("✓ 완료", GREEN_T, 800)],
+                "최주임": [("시안 2종", TERM_TXT, 700), ("Stability 이미지", TERM_DIM, 500), ("● 처리 중", BLUE_T, 800)],
+                "김대표": [("이사회 보고서", TERM_TXT, 700), ("docx → Drive", TERM_DIM, 500), ("✓ 완료", GREEN_T, 800)],
+                "PM": [("할 일 5건 등록", TERM_TXT, 700), ("다음 회의 일정", TERM_DIM, 500), ("대기 중", TERM_DIM, 700)],
             }[n]
             lines = [("✻ Claude Code", "#e0956a", 800), ("", TERM_TXT, 500)] + work
-            sz = 21
-        out = []
         for j, ln in enumerate(lines):
-            out.append(T(x + 28, py + 112 + j * 42, ln[0], sz, ln[2], ln[1], mono=True))
-        b += out
+            b.append(T(x + 28, py + 112 + j * 42, ln[0], 21, ln[2], ln[1], mono=True))
     return b
 
 
@@ -478,40 +473,37 @@ def task_db():
     b = [panel_sized(w, h)]
     b += browser(4, 4, w - 8, h - 8, "notion.so/7회차-2부")
     b += [T(44, 148, "Task DB", 34, 800), T(250, 146, "5건", 22, 700, ACCENT)]
-    cols = [(44, "task"), (270, "유형"), (372, "담당자"), (510, "마감일"), (650, "상태"), (790, "메모")]
+    cols = [(44, "task"), (318, "유형"), (410, "담당자"), (546, "마감일"), (668, "상태"), (790, "메모")]
     b += [L(30, 190, w - 30, 190, "#c9ccd1", 1.5)]
     for cx, hh in cols:
         b += [T(cx, 180, hh, 20, 700, MUTED)]
-    rows = [("시장 조사 보고서", "박부장", "리서치", "11월 25일"), ("견적 요청 메일", "이과장", "이메일", "11월 25일"),
-            ("개발 일정표", "정대리", "문서", "11월 26일"), ("시안 이미지 3종", "최주임", "디자인", "11월 26일"),
-            ("이사회 일정 등록", "김대표", "일정", "11월 27일")]
+    rows = [("선케어 시장 조사 보고서", "박부장", "리서치", "11월 27일"), ("인플루언서 협찬 견적 메일", "이과장", "이메일", "11월 26일"),
+            ("랜딩페이지 개발 일정표", "정대리", "문서", "11월 28일"), ("패키지 디자인 시안 2종", "최주임", "디자인", "11월 28일"),
+            ("이사회 런칭 계획 보고서", "김대표", "문서", "12월 1일")]
     for i, (t, who, ty, due) in enumerate(rows):
         ry = 200 + i * 86
-        b += [T(44, ry + 52, t, 24, 700)]
-        b += [R(366, ry + 22, 40 + len(who) * 22, 42, 21, "#fff", ACCENT, 2.5), T(386, ry + 52, who, 21, 800, ACCENT)]
-        b += [T(270, ry + 52, ty, 22, 500, "#3d4650"), T(510, ry + 52, due, 21, 500, "#3d4650")]
-        b += [R(644, ry + 22, 104, 42, 8, "#eceef0"), T(696, ry + 52, "시작 전", 20, 700, MUTED, "middle"), R(790, ry + 36, 150, 14, 6, "#f0f1f3")]
+        b += [T(44, ry + 52, t, 21, 700)]
+        b += [R(404, ry + 22, 40 + len(who) * 22, 42, 21, "#fff", ACCENT, 2.5), T(424, ry + 52, who, 21, 800, ACCENT)]
+        b += [T(318, ry + 52, ty, 21, 500, "#3d4650"), T(546, ry + 52, due, 21, 500, "#3d4650")]
+        b += [R(662, ry + 22, 104, 42, 8, "#eceef0"), T(714, ry + 52, "시작 전", 20, 700, MUTED, "middle"), R(790, ry + 36, 150, 14, 6, "#f0f1f3")]
         b += [L(30, ry + 86, w - 30, ry + 86, "#e5e5e5", 1.5)]
-    anchor("who", 366, 200 + 22 + 21, w, h)
     anchor("rows", 44, 200 + 52 - 8, w, h)
-    anchor("pm_note", 880, 112, w, h)
-    # page body hint (peek) on first row
-    b += [R(44, 650, 900, 150, 12, "#fff", "#c9ccd1", 1.5), T(70, 696, "시장 조사 보고서", 24, 800), T(70, 740, "배경", 21, 700, MUTED), T(180, 740, "세부 작업", 21, 700, MUTED), T(340, 740, "컨셉", 21, 700, MUTED), T(450, 740, "참고", 21, 700, MUTED),
+    b += [R(44, 650, 900, 150, 12, "#fff", "#c9ccd1", 1.5), T(70, 696, "선케어 시장 조사 보고서", 24, 800)]
+    b += [T(70, 740, "배경", 21, 700, MUTED), T(180, 740, "세부 작업", 21, 700, MUTED), T(340, 740, "컨셉", 21, 700, MUTED), T(450, 740, "참고", 21, 700, MUTED),
           R(70, 764, 700, 14, 6, "#eceef0")]
-    anchor("body", 944, 700, w, h)
     return b, w, h
 
 
 def reh_work():
     b = [panel()]
     b += six_panes("work")
-    # notion board below
     by = 452
     b += [R(4, by, 1784, 384, 13, "#fff", "#c9ccd1", 2)]
     b += [T(36, by + 46, "Task DB", 26, 800), T(150, by + 45, "보드", 20, 600, MUTED), L(4, by + 62, 1788, by + 62, "#e5e5e5", 1.5)]
     colw = 580
-    cols = [("시작 전", "0", []), ("진행 중", "2", [("이과장", "견적 요청 메일", "메모: 메일 작성 중"), ("최주임", "시안 이미지 3종", "메모: 시안 생성 중")]),
-            ("완료", "3", [("박부장", "시장 조사 보고서", "docx · Drive 링크"), ("정대리", "개발 일정표", "xlsx · Drive 링크"), ("김대표", "이사회 일정 등록", "캘린더 일정 링크")])]
+    cols = [("시작 전", "0", []),
+            ("진행 중", "2", [("이과장", "인플루언서 협찬 견적 메일", "메모: 나에게 보내는 HTML 메일 작성 중"), ("최주임", "패키지 디자인 시안 2종", "메모: Stability 이미지 생성 중")]),
+            ("완료", "3", [("박부장", "선케어 시장 조사 보고서", "docx · Drive 링크"), ("정대리", "랜딩페이지 개발 일정표", "xlsx · Drive 링크"), ("김대표", "이사회 런칭 계획 보고서", "docx · Drive 링크")])]
     for i, (name, cnt, cards) in enumerate(cols):
         cx = 36 + i * (colw + 14)
         b += [T(cx, by + 104, name, 24, 800, GREEN if name == "완료" else INK), T(cx + 110 if name != "시작 전" else cx + 114, by + 104, cnt, 22, 700, MUTED)]
@@ -523,9 +515,6 @@ def reh_work():
             b += [R(cx, cy, colw - 20, 76, 10, "#fff", GREEN if hit else "#c9ccd1", 2.5 if hit else 1.5)]
             b += [T(cx + 20, cy + 34, task, 22, 800), T(cx + 20, cy + 62, memo, 19, 600, ACCENT if hit else MUTED),
                   T(cx + colw - 40, cy + 34, who, 20, 700, MUTED, "end")]
-    anchor("board_done", 36 + 2 * (colw + 14) + colw - 40, by + 104)
-    anchor("board_memo", 36 + 2 * (colw + 14) + 180, by + 124 + 62)
-    anchor("panes_done", 5 + 1782 / 6 * 1.5, 4 + 92 + 112 + 4 * 42)
     return b
 
 
