@@ -1,0 +1,95 @@
+{
+  "id": "a3-mcp-cli",
+  "title": "MCP와 CLI의 차이",
+  "cover": false,
+  "summary": "AI가 쓰는 MCP와 AI·내 앱에서 호출하는 CLI의 차이, CLI를 화면으로 감싸는 래핑",
+  "slides": [
+    {
+      "id": "a3-mcp-cli-01",
+      "template": "illustration",
+      "title": "2회차의 두 가지 책 검색",
+      "illustration": "/illustrations/a3-mcp-cli-recall.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "Playwright MCP",
+          "body": "AI가 브라우저 도구를 호출하며 책 검색"
+        },
+        {
+          "n": 2,
+          "head": "book-search 스킬",
+          "body": "사용법 문서를 읽고 책 검색 CLI 실행"
+        },
+        {
+          "n": "!",
+          "head": "스킬과 실행 도구",
+          "body": "스킬은 사용법 · 실제 실행은 MCP나 CLI"
+        }
+      ]
+    },
+    {
+      "id": "a3-gws-02",
+      "template": "illustration",
+      "title": "웹 커넥터 vs GWS CLI",
+      "illustration": "/illustrations/a3-gws-vs-connector.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "웹 커넥터",
+          "body": "미리 연결된 도구로 구글 작업 요청"
+        },
+        {
+          "n": 2,
+          "head": "GWS CLI",
+          "body": "구글 API 기능을 명령으로 실행"
+        },
+        {
+          "n": 3,
+          "head": "필요한 기능 선택",
+          "body": "공유 권한 · 반복 일정 · 폼 게시 명령"
+        }
+      ]
+    },
+    {
+      "id": "a3-mcp-cli-03",
+      "template": "illustration",
+      "title": "AI의 도구와 내가 쓸 도구",
+      "illustration": "/illustrations/a3-mcp-cli-callers.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "MCP 연결",
+          "body": "AI 앱과 도구의 공통 연결 방식 · 수업에서는 Claude에게 요청"
+        },
+        {
+          "n": 2,
+          "head": "CLI 연결",
+          "body": "사람이나 프로그램이 실행하는 명령 · AI와 내 웹 앱에서 호출"
+        }
+      ]
+    },
+    {
+      "id": "a3-mcp-cli-04",
+      "template": "illustration",
+      "title": "래핑 · CLI를 감싼 앱",
+      "illustration": "/illustrations/a3-mcp-cli-wrapping.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "내가 쓰는 버튼",
+          "body": "AI에게 매번 요청하는 대신 웹 화면 조작"
+        },
+        {
+          "n": 2,
+          "head": "버튼 뒤의 CLI",
+          "body": "웹 서버가 버튼에 연결된 gws 명령 실행"
+        },
+        {
+          "n": 3,
+          "head": "드라이브 작업",
+          "body": "폴더와 파일의 실제 저장 위치는 Google Drive"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "id": "a3-drive-gui",
+  "title": "실습: 드라이브 CLI를 감싼 웹 GUI",
+  "cover": false,
+  "summary": "몇 초마다 다시 읽는 동기화 설명 후 프롬프트 1회 · CLI를 호출하는 웹 앱과 Drive의 양방향 반영",
+  "slides": [
+    {
+      "id": "a3-drive-gui-01",
+      "template": "illustration",
+      "title": "몇 초마다 다시 읽기",
+      "illustration": "/illustrations/a3-drive-gui-polling.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "폴더 목록 확인",
+          "body": "리허설 서버는 4초마다 Drive 폴더 다시 읽기"
+        },
+        {
+          "n": 2,
+          "head": "변경 알림과 화면 갱신",
+          "body": "달라진 목록을 열린 화면에 전송 · 새로고침 없이 반영"
+        },
+        {
+          "n": "!",
+          "head": "짧은 간격의 실시간",
+          "body": "짧은 간격으로 계속 확인하는 방식의 실시간 · 서버 실행 필요"
+        }
+      ]
+    },
+    {
+      "id": "a3-drive-gui-02",
+      "template": "screen",
+      "title": "드라이브 웹 GUI 만들기 요청",
+      "screen": {
+        "kind": "vscode",
+        "folder": "gws-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\gws-class",
+          "turns": [
+            {
+              "role": "user",
+              "text": "gws 드라이브 cli명령어를 기반으로 구글드라이브에 '테스트'라는 폴더를 만들고, '테스트'폴더와 실시간 동기화 되는 웹 gui를 만들고 실행해줘",
+              "badge": 1
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "프롬프트 한 번 붙여넣기",
+          "body": "앞서 만든 gdrive-cli 스킬이 있는 폴더에서 요청"
+        }
+      ],
+      "action": {
+        "label": "프롬프트 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "gws 드라이브 cli명령어를 기반으로 구글드라이브에 '테스트'라는 폴더를 만들고, '테스트'폴더와 실시간 동기화 되는 웹 gui를 만들고 실행해줘"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a3-drive-gui-03",
+      "template": "screen",
+      "title": "Claude의 폴더 생성과 앱 제작",
+      "screen": {
+        "kind": "vscode",
+        "folder": "gws-class",
+        "files": [],
+        "noSidebar": true,
+        "terminal": {
+          "vendor": "claude",
+          "cwd": "C:\\gws-class",
+          "turns": [
+            {
+              "role": "tool",
+              "text": "Bash(Create the 테스트 folder in Drive)",
+              "badge": 1
+            },
+            {
+              "role": "tool",
+              "text": "Write(drive-sync/server.mjs)"
+            },
+            {
+              "role": "tool",
+              "text": "Write(drive-sync/src/App.tsx)",
+              "badge": 2
+            },
+            {
+              "role": "tool",
+              "text": "Bash(Type-check and build frontend)"
+            },
+            {
+              "role": "assistant",
+              "text": "구글 드라이브에 테스트 폴더를 만들었고, 이 폴더와 실시간으로 동기화되는 웹 GUI를 띄웠습니다. 서버는 계속 실행 중입니다."
+            },
+            {
+              "role": "assistant",
+              "text": "주소: http://127.0.0.1:18331",
+              "badge": 3
+            }
+          ],
+          "fit": true
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "구글 드라이브 폴더 생성",
+          "body": "테스트 이름의 새 폴더 생성"
+        },
+        {
+          "n": 2,
+          "head": "CLI를 감싼 웹 앱",
+          "body": "gws 명령을 실행하는 서버와 웹 화면 제작"
+        },
+        {
+          "n": 3,
+          "head": "실행 주소 열기",
+          "body": "Claude가 알려 준 로컬 주소를 브라우저에서 열기"
+        },
+        {
+          "n": "!",
+          "head": "Sonnet 리허설",
+          "body": "5분 43초 · 도구 25회 · 제작 중 오류 보정 포함"
+        }
+      ]
+    },
+    {
+      "id": "a3-drive-gui-04",
+      "template": "screen",
+      "title": "드라이브의 테스트 폴더",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a3-drive-folder-initial.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 46,
+            "y": 17
+          },
+          {
+            "n": 2,
+            "x": 45,
+            "y": 43
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "내 드라이브의 테스트",
+          "body": "웹 앱과 연결된 실제 Google Drive 폴더"
+        },
+        {
+          "n": 2,
+          "head": "같은 폴더의 파일 목록",
+          "body": "리허설에서 만든 파일과 하위 폴더"
+        }
+      ]
+    },
+    {
+      "id": "a3-drive-gui-05",
+      "template": "screen",
+      "title": "브라우저에서 열린 웹 GUI",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a3-drive-gui-initial.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 94,
+            "y": 7
+          },
+          {
+            "n": 2,
+            "x": 74,
+            "y": 7
+          },
+          {
+            "n": 3,
+            "x": 92,
+            "y": 26
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "드라이브에서 열기",
+          "body": "연결된 테스트 폴더를 Google Drive에서 열기"
+        },
+        {
+          "n": 2,
+          "head": "실시간 연결",
+          "body": "켜진 서버가 목록을 확인하고 변경 알림 전송"
+        },
+        {
+          "n": 3,
+          "head": "파일 올리기",
+          "body": "웹 화면의 버튼으로 Drive CLI 호출"
+        }
+      ]
+    },
+    {
+      "id": "a3-drive-gui-06",
+      "template": "screen",
+      "title": "웹 화면에서 메모 저장",
+      "screen": {
+        "kind": "shot",
+        "src": "/illustrations/a3-drive-gui-input.svg",
+        "badges": [
+          {
+            "n": 1,
+            "x": 53,
+            "y": 81
+          },
+          {
+            "n": 2,
+            "x": 94,
+            "y": 92
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "새 텍스트 파일",
+          "body": "파일 이름과 내용 입력"
+        },
+        {
+          "n": 2,
+          "head": "저장 버튼",
+          "body": "화면에서 만든 메모.txt를 테스트 폴더에 저장"
+        }
+      ]
+    },
+    {
+      "id": "a3-drive-gui-07",
+      "template": "compare",
+      "title": "웹 GUI에서 만든 파일의 반영",
+      "left": {
+        "label": "웹 GUI",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a3-drive-gui-saved.svg",
+          "badges": [
+            {
+              "n": 1,
+              "x": 34,
+              "y": 62
+            }
+          ]
+        }
+      },
+      "right": {
+        "label": "Google Drive · 테스트",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a3-drive-folder-saved.svg",
+          "badges": [
+            {
+              "n": 2,
+              "x": 40,
+              "y": 43
+            }
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "웹 화면에 추가된 메모",
+          "body": "화면에서 만든 메모.txt 생성"
+        },
+        {
+          "n": 2,
+          "head": "Drive에 저장된 같은 파일",
+          "body": "웹 앱이 gws 명령으로 실제 파일 저장"
+        }
+      ]
+    },
+    {
+      "id": "a3-drive-gui-08",
+      "template": "compare",
+      "title": "드라이브의 변경과 웹 GUI 갱신",
+      "left": {
+        "label": "Google Drive · 변경된 이름",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a3-drive-folder-renamed.svg",
+          "badges": [
+            {
+              "n": 1,
+              "x": 41,
+              "y": 43
+            }
+          ]
+        }
+      },
+      "right": {
+        "label": "웹 GUI · 자동 반영",
+        "screen": {
+          "kind": "shot",
+          "src": "/illustrations/a3-drive-gui-renamed.svg",
+          "badges": [
+            {
+              "n": 2,
+              "x": 40,
+              "y": 47
+            }
+          ]
+        }
+      },
+      "notes": [
+        {
+          "n": 1,
+          "head": "드라이브에서 이름 변경",
+          "body": "테스트 폴더 안의 메모 이름 바꾸기"
+        },
+        {
+          "n": 2,
+          "head": "몇 초 뒤 같은 이름",
+          "body": "드라이브에서 바꾼 메모.txt로 자동 갱신"
+        },
+        {
+          "n": "!",
+          "head": "서버와 화면 실행 유지",
+          "body": "짧은 간격으로 다시 확인한 목록을 화면에 반영"
+        }
+      ]
+    }
+  ]
+}
