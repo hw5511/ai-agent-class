@@ -138,19 +138,19 @@ def before():
 def pm_flow():
     b = []
     # 1 task table
-    b += [window(50, 230, 520, 400), text(310, 288, '할 일 표 · 노션', 32),
+    b += [window(50, 230, 520, 400), text(310, 288, 'Work DB · 노션', 32),
           rect(78, 320, 464, 56, '#fff', LINE, 1, 4), text(100, 357, '시장 동향 조사', 26, 600, anchor='start'),
-          type_chip(380, 328, '조사', 24), chip(440, 336, '', 'todo', 74) if False else '',
+          type_chip(380, 328, '리서치', 24), chip(440, 336, '', 'todo', 74) if False else '',
           rect(78, 384, 464, 56, '#fff', LINE, 1, 4), text(100, 421, '거래처 미팅', 26, 600, anchor='start'), type_chip(380, 392, '미팅', 24),
-          rect(78, 448, 464, 56, '#fff', LINE, 1, 4), text(100, 485, '안내 메일 발송', 26, 600, anchor='start'), type_chip(380, 456, '메일', 24),
+          rect(78, 448, 464, 56, '#fff', LINE, 1, 4), text(100, 485, '안내 메일 발송', 26, 600, anchor='start'), type_chip(380, 456, '이메일', 24),
           chip(78, 540, '시작 전', 'todo', 150), badge(46, 218, 1)]
     # 2 PM judges the type
     b += [mascot(700, 425, .9), desk(655, 560, 420, 'PM 에이전트', body_h=120, label_size=32),
           bubble(690, 290, 270, 78, '유형이 뭐지?', 34, text_color=ACCENT), badge(1000, 325, 2),
           arrow('M590 490H690', 640, 490, 690, 490)]
     # 3 skills by type
-    skills = [('미팅', '캘린더', ico_brand('googlecalendar')), ('조사', '조사 + docx', ico_logo('word.svg')),
-              ('문서', 'xlsx', ico_logo('excel.svg')), ('메일', '지메일', ico_brand('gmail'))]
+    skills = [('미팅', '캘린더', ico_brand('googlecalendar')), ('리서치', '조사 + docx', ico_logo('word.svg')),
+              ('문서', 'xlsx', ico_logo('excel.svg')), ('이메일', '지메일', ico_brand('gmail'))]
     for i, (t, s, ic) in enumerate(skills):
         y = 200 + i * 116
         b += [tile(1230, y, t, s, ic, w=450, h=100, size=32),
@@ -169,7 +169,7 @@ def routing():
     # SKILL.md = signboard
     b += [rect(60, 215, 600, 520, shadow=True), text(100, 285, 'SKILL.md', 42, 800, anchor='start', family=MONO),
           text(100, 330, '길 안내만 적힌 파일', 27, 600, MUTED, anchor='start'), badge(60, 215, 1)]
-    types = ['미팅', '조사', '문서', '메일']
+    types = ['미팅', '리서치', '문서', '이메일']
     files = ['meeting.md', 'research.md', 'document.md', 'mail.md']
     for i, (t, f) in enumerate(zip(types, files)):
         y = 380 + i * 82
@@ -208,14 +208,14 @@ def pm_role():
     b += [mascot(480, 410, .85), desk(410, 524, 330, None, body_h=60), text(575, 589, 'PM 에이전트', 30, 800),
           bubble(440, 300, 290, 70, '액션아이템 5건', 32, text_color=ACCENT)]
     # Task DB
-    b += [window(880, 205, 860, 330, 'app'), text(1310, 262, 'Task DB · 노션', 30),
+    b += [window(880, 205, 860, 330, 'app'), text(1310, 262, 'Work DB · 노션', 30),
           arrow('M750 420C800 420 820 390 868 390', 820, 400, 868, 390)]
-    heads = [('할 일', 900, 270), ('담당자', 1170, 150), ('유형', 1320, 120), ('마감일', 1440, 180)]
+    heads = [('task', 900, 270), ('담당자', 1170, 150), ('유형', 1320, 120), ('마감일', 1440, 180)]
     for h, x, w in heads:
         b.append(text(x, 322, h, 24, 600, MUTED, anchor='start'))
     b.append(rule(900, 336, 1720, 336, LINE, 1))
-    rows = [('시장조사 보고서', '박부장', '조사', '11월 28일'), ('예산안 정리', '이과장', '문서', '11월 29일'),
-            ('외주업체 컨택', '정대리', '메일', '11월 27일'), ('이사회 보고서', '김대표', '조사', '12월 2일')]
+    rows = [('시장조사 보고서', '박부장', '리서치', '11월 28일'), ('예산안 정리', '이과장', '문서', '11월 29일'),
+            ('외주업체 컨택', '정대리', '이메일', '11월 27일'), ('이사회 보고서', '김대표', '리서치', '12월 2일')]
     for i, (t, who, ty, d) in enumerate(rows):
         y = 346 + i * 44
         b += [text(900, y + 31, t, 25, 600, anchor='start'), text(1170, y + 31, who, 25, 800, ACCENT, anchor='start'),
@@ -334,12 +334,12 @@ def shot_template():
     b = [rect(4, 4, w - 8, h - 8, r=13), rect(5, 5, w - 10, 62, '#f7f8fa', LINE, 1, 12),
          text(40, 46, '‹  ›  ↻', 27, 600, MUTED, anchor='start'), rect(190, 17, w - 230, 38, '#fff', LINE, 1, 10),
          text(222, 44, 'notion.so/7회차-1부', 23, 600, MUTED, anchor='start'),
-         text(50, 120, '7회차 1부 · PM 에이전트', 28, 800, anchor='start'),
+         text(50, 120, '7회차 1부 · PM 에이전트 실습', 28, 800, anchor='start'),
          rect(640, 84, 200, 54, ACCENT, ACCENT, 0, 10), text(740, 120, '복제', 30, 800, '#fff'),
          badge(626, 84, 1),
-         text(60, 270, '7회차 1부', 72, 800, anchor='start'), text(60, 340, 'PM 에이전트 실습 템플릿', 32, 600, MUTED, anchor='start')]
+         text(60, 262, '7회차 1부 · PM', 60, 800, anchor='start'), text(60, 332, '에이전트 실습', 60, 800, anchor='start')]
     # table preview
-    b += [rect(60, 410, 780, 56, '#f7f8fa', LINE, 1, 4), text(80, 446, '할 일', 25, 600, MUTED, anchor='start'),
+    b += [rect(60, 410, 780, 56, '#f7f8fa', LINE, 1, 4), text(80, 446, 'task', 25, 600, MUTED, anchor='start'),
           text(400, 446, '유형', 25, 600, MUTED, anchor='start'), text(560, 446, '상태', 25, 600, MUTED, anchor='start'),
           text(700, 446, '마감일', 25, 600, MUTED, anchor='start')]
     for i in range(4):
@@ -359,7 +359,7 @@ def shot_connect():
          text(26, 190, '개인 페이지', 22, 600, MUTED, anchor='start'), doc(26, 214, 20, shadow=False),
          text(58, 234, '대시보드', 24, 600, anchor='start'), doc(26, 262, 20, accent=ACCENT, stroke=ACCENT, shadow=False),
          text(58, 282, '7회차 1부', 24, 800, ACCENT, anchor='start'),
-         text(270, 120, '7회차 1부 · PM 에이전트', 26, 800, anchor='start'), text(842, 124, '···', 36, 800, anchor='end'), badge(790, 150, 2),
+         text(270, 120, '7회차 1부 · PM 에이전트 실습', 24, 800, anchor='start'), text(842, 124, '···', 36, 800, anchor='end'), badge(790, 150, 2),
          text(270, 330, '7회차 1부', 62, 800, anchor='start')]
     # ... menu
     b += [rect(420, 150, 300, 330, shadow=True)]
@@ -384,25 +384,30 @@ def shot_done():
     b = [rect(4, 4, w - 8, h - 8, r=13), rect(5, 5, w - 10, 62, '#f7f8fa', LINE, 1, 12),
          text(40, 46, '‹  ›  ↻', 27, 600, MUTED, anchor='start'), rect(190, 17, w - 230, 38, '#fff', LINE, 1, 10),
          text(222, 44, 'notion.so', 23, 600, MUTED, anchor='start'),
-         text(50, 150, '7회차 1부', 56, 800, anchor='start'), text(50, 214, '할 일 표', 34, 800, anchor='start')]
-    cols = [('할 일', 40, 300), ('유형', 340, 120), ('상태', 460, 170), ('메모', 630, 440)]
-    b.append(rect(30, 250, 1040, 56, '#f7f8fa', LINE, 1, 4))
+         text(40, 130, '7회차 1부 · PM 에이전트 실습', 36, 800, anchor='start'), text(40, 184, 'Work DB', 30, 800, anchor='start')]
+    cols = [('task', 30, 270), ('유형', 300, 130), ('상태', 430, 170), ('마감일', 600, 140), ('메모', 740, 330)]
+    b.append(rect(20, 204, 1060, 52, '#f7f8fa', LINE, 1, 4))
     for c, x, cw in cols:
-        b.append(text(x + 12, 286, c, 25, 600, MUTED, anchor='start'))
-    rows = [('시장 동향 조사', '조사', 'done', 'docs.google.com/document/d/…'),
-            ('월간 지출표 정리', '문서', 'done', 'docs.google.com/spreadsheets/d/…'),
-            ('안내 메일 발송', '메일', 'done', 'mail.google.com/mail/u/0/#sent/…'),
-            ('거래처 미팅', '미팅', 'doing', ''),
-            ('다음 주 일정 확인', '문서', 'todo', '')]
-    for i, (t, ty, st, memo) in enumerate(rows):
-        y = 306 + i * 84
+        b.append(text(x + 12, 238, c, 24, 600, MUTED, anchor='start'))
+    rows = [('지난 주 회의 정리', '문서', 'done', '11월 27일', ''),
+            ('견적 문의 회신', '이메일', 'done', '11월 27일', ''),
+            ('시장 동향 리서치', '리서치', 'done', '11월 28일', 'docs.google.com/document/…'),
+            ('월간 지출표 정리', '문서', 'done', '11월 28일', 'docs.google.com/spreadsheets/…'),
+            ('안내 메일 발송', '이메일', 'done', '11월 28일', 'mail.google.com/mail/…'),
+            ('거래처 답장 메일', '이메일', 'done', '11월 28일', 'mail.google.com/mail/…'),
+            ('거래처 미팅', '미팅', 'done', '11월 29일', 'calendar.google.com/…'),
+            ('팀 미팅', '미팅', 'doing', '11월 30일', ''),
+            ('다음 주 안내 메일', '이메일', 'todo', '12월 5일', '')]
+    for i, (t, ty, st, d, memo) in enumerate(rows):
+        y = 256 + i * 64
         lab = {'done': '완료', 'doing': '진행 중', 'todo': '시작 전'}[st]
-        b += [rule(30, y + 84, 1070, y + 84, LINE, 1), text(52, y + 52, t, 27, 600, anchor='start'),
-              type_chip(352, y + 24, ty, 24), chip(472, y + 22, lab, st, 142 if st != 'done' else 124, 24)]
+        b += [rule(20, y + 64, 1080, y + 64, LINE, 1), text(42, y + 41, t, 24, 600, anchor='start'),
+              type_chip(312, y + 14, ty, 22), chip(442, y + 12, lab, st, 124 if st == 'done' else 142, 22),
+              text(612, y + 41, d, 23, 400, anchor='start')]
         if memo:
-            b.append(text(642, y + 50, memo, 23, 600, ACCENT, anchor='start', family=MONO))
-    b += [badge(610, 330, 1), badge(1046, 346, 2)]
-    write('a7-notion-done.svg', b, '노션 할 일 표에서 상태가 완료로 바뀌고 메모 칸에 결과 링크가 남은 화면', w, h)
+            b.append(text(752, y + 40, memo, 21, 600, ACCENT, anchor='start', family=MONO))
+    b += [badge(560, 224, 1), badge(1052, 340, 2)]
+    write('a7-notion-done.svg', b, 'Work DB 표에서 상태가 완료로 바뀌고 메모 칸에 결과 링크가 남은 화면', w, h)
 
 
 def manual_card(fname, title, lines, tools, out):
@@ -429,11 +434,11 @@ def manuals():
     cal = ico_brand('googlecalendar')
     manual_card('reference/meeting.md', '미팅 유형', ['마감일 날짜로 구글 캘린더에 일정 등록', '제목에 시간이 있으면 그 시각으로', '시간이 없으면 종일 일정으로', '결과 링크를 노션 메모에 남기기', '상태를 완료로 바꾸기'],
                 [('gcal-cli', '3회차 · 구글 캘린더', cal)], 'a7-manual-meeting.svg')
-    manual_card('reference/research.md', '조사 유형', ['웹 조사로 자료 모으기', '네이버 데이터랩으로 검색 트렌드 확인', 'docx 스킬로 보고서 파일 만들기', '구글 드라이브에 올려 구글 닥스로 열기', '결과 링크를 메모에 남기고 상태 완료'],
+    manual_card('reference/research.md', '리서치 유형', ['웹 조사로 자료 모으기', '네이버 데이터랩으로 검색 트렌드 확인', 'docx 스킬로 보고서 파일 만들기', '구글 드라이브에 올려 구글 닥스로 열기', '결과 링크를 메모에 남기고 상태 완료'],
                 [('데이터랩', '4회차', ico_chart), ('docx', '1회차', ico_logo('word.svg')), ('gdrive-cli', '3회차', ico_brand('googledrive'))], 'a7-manual-research.svg')
     manual_card('reference/document.md', '문서 유형', ['xlsx 스킬로 표 파일 만들기', '구글 드라이브에 올려 구글 시트로 열기', '결과 링크를 노션 메모에 남기기', '상태를 완료로 바꾸기'],
                 [('xlsx', '1회차', ico_logo('excel.svg')), ('gdrive-cli', '3회차', ico_brand('googledrive'))], 'a7-manual-document.svg')
-    manual_card('reference/mail.md', '메일 유형', ['지메일로 메일 발송', '받는 사람이 불명확하면 나에게 보내기', '본문은 html 로 작성', '결과 링크를 노션 메모에 남기기', '상태를 완료로 바꾸기'],
+    manual_card('reference/mail.md', '이메일 유형', ['지메일로 메일 발송', '받는 사람이 불명확하면 나에게 보내기', '본문은 html 로 작성', '결과 링크를 노션 메모에 남기기', '상태를 완료로 바꾸기'],
                 [('gmail-cli', '3회차 · 지메일', ico_brand('gmail'))], 'a7-manual-mail.svg')
 
 
