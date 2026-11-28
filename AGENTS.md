@@ -1,9 +1,23 @@
+---
+project: ai-agent-class
+kind: code
+client: hq
+board: -
+owner: ours-public
+---
 # AGENTS.md — ai-agent-class
 
-## 레포 목적
-AI 에이전트 강의 수업자료.
+## 목적
+AI 에이전트 강의(basic · advanced · automation 과정)의 수업자료를 슬라이드 데이터로 만들고 GitHub Pages(hw5511.github.io/ai-agent-class)로 배포한다. 수강생과 강사가 보는 공개 저장소다.
 
-## 정본 = `web/` React 뷰어 (shadcn 버전, 2026-09-22 교체)
+## 지금 상태
+- 정본 뷰어는 `web/` React(shadcn) 버전. basic 1~4회차는 새 슬라이드로 검수 완료, 5~8회차와 advanced 는 기존 이미지 슬라이드 + 액션박스(상세 = `TODO.md`).
+- automation 은 2026-10-23 부터 새 슬라이드만 쓴다(4회차 x 4시간).
+- 진행 중인 일감은 커밋 이력(`git log`)이 일지다. 지금 어디까지인지는 최근 커밋 메시지를 먼저 본다.
+
+## 정한 것
+
+### 정본 = `web/` React 뷰어 (shadcn 버전, 2026-09-22 교체)
 
 **hw5511.github.io/ai-agent-class 는 `web/` 을 빌드한 사이트다.** 예전 `viewer.template.html` +
 `build.py` 로 만든 `index.html` 뷰어는 더 이상 배포되지 않는다(`build.py` 는 설명회용
@@ -37,6 +51,25 @@ automation 은 2026-10-23 부터 새 슬라이드만 쓴다(4회차 x 4시간, 1
 
 **기존(이미지) 슬라이드 주의:** 이미지 교체 시 `slides.json` 순서와 `stepNN.json` 의 `imagePath` 가 일치해야 한다.
 흐름에서 뺀 슬라이드는 지우지 말고 같은 폴더의 `_archive/` 로 옮긴다. `tools/slidekit.py`·`slidekit2/` 는 옛 이미지 슬라이드 제작 도구다.
+
+## 하면 안 되는 것
+- 공개 저장소다. 정답지 · 메신저 시드 · 완성본 · 비공개 사정 · 비밀 값을 올리지 않는다(`.gitignore` 가 막는 것 포함).
+- 이 저장소에는 `docs/작업기록/` 을 두지 않는다(공개). 지시서 · 보고서 원문은 하네스 손님 폴더에 둔다.
+- 어느 회차에도 `정리` · `마무리` 파트를 넣지 않는다(CEO 반복 지시, `check-content.mjs` 가 막는다).
+- 흐름에서 뺀 슬라이드를 지우지 않는다. `_archive/` 로 옮긴다.
+
+## 문서 목차
+| 문서 | 무엇 |
+|---|---|
+| [TODO.md](TODO.md) | 할 일과 완료 기록 |
+| [web/CONTENT_RULES.md](web/CONTENT_RULES.md) | 새 슬라이드 작성 규칙 |
+| [docs/step6-spec-draft.md](docs/step6-spec-draft.md) | 6회차 명세 초안 |
+| [docs/plans/adv4-rework-plan.md](docs/plans/adv4-rework-plan.md) | advanced 4회차 재작업 계획 |
+
+## 자료 위치
+- 코드 · 슬라이드 데이터: 이 저장소(`web/src/content/`, `courses/`, `assets/`). 배포: GitHub Pages(`main` push → Actions).
+- 개발 서버: 본부 PC PM2 `agentclass-web`(포트 3080).
+- 실습 자료 생성기: `tools/automation/reimburse/`. 정답지 · 시드 · 완성본은 저장소 밖.
 
 ## 로컬 작업 에스컬레이션 (필수)
 
