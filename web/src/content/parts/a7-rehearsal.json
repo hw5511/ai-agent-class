@@ -138,7 +138,16 @@
           "head": "작업 지시는 페이지 본문",
           "body": "배경 · 세부 작업 · 컨셉 · 참고"
         }
-      ]
+      ],
+      "action": {
+        "label": "회의록 링크 복사",
+        "items": [
+          {
+            "kind": "copy",
+            "value": "https://docs.google.com/document/d/1xou1GeVB5REq6aMME2FtS7RzINTkmqHmWh6Xeq3sKeQ/edit?usp=sharing"
+          }
+        ]
+      }
     },
     {
       "id": "a7-reh-03",
