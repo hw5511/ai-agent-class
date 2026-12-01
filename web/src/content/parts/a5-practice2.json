@@ -185,7 +185,7 @@
           "turns": [
             {
               "role": "user",
-              "text": "아래의 페이지에 api 키 연결상태 확인하고, 해당 페이지의 db id를 추출해서 기존 tasks 스킬의 db id를 바꾸고 해당 db의 구조로 tasks 스킬을 수정해줘 https://app.notion.com/p/764ea273b92682d2953a81d5b2e2f00e",
+              "text": "새로 연결한 todolist 페이지에서 dbid를 찾아서, tasks스킬의 db id를 바꾸고, 스킬도 수정해줘",
               "badge": 1
             },
             {
@@ -234,8 +234,8 @@
       "notes": [
         {
           "n": 1,
-          "head": "페이지 링크와 수정 요청",
-          "body": "프롬프트 다음 줄에 복사한 페이지의 링크를 붙여넣으세요. 리허설에서는 도구를 8번 호출했고 86.8초가 걸렸습니다."
+          "head": "tasks 스킬 수정 요청",
+          "body": "프롬프트를 그대로 붙여넣으세요. 연결한 todolist 페이지에서 DB ID 를 찾아 tasks 스킬을 고칩니다."
         },
         {
           "n": 2,
@@ -258,8 +258,7 @@
         "items": [
           {
             "kind": "copy",
-            "value": "아래의 페이지에 api 키 연결상태 확인하고, 해당 페이지의 db id를 추출해서 기존 tasks 스킬의 db id를 바꾸고 해당 db의 구조로 tasks 스킬을 수정해줘",
-            "desc": "다음 줄에 템플릿 페이지 링크를 붙여넣기"
+            "value": "새로 연결한 todolist 페이지에서 dbid를 찾아서, tasks스킬의 db id를 바꾸고, 스킬도 수정해줘"
           }
         ]
       }
