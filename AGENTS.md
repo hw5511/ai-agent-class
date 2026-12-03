@@ -24,7 +24,7 @@ automation 은 2026-10-23 부터 새 슬라이드만 쓴다(4회차 x 4시간, 1
 **새 슬라이드를 고칠 때:**
 1. 규칙 = `web/CONTENT_RULES.md` (시각요소만 슬라이드에 · 설명은 키워드로 notes 에 · 번호 배지 = notes 번호).
 2. `node web/scripts/check-content.mjs` 가 0 errors 여야 한다 (배지↔설명 짝 · 문장형 제목 · AI 말투 검사).
-3. 확인은 본부 개발 서버 http://211.189.207.75:3080 (PM2 `agentclass-web`, `web/` 의 vite dev) 에서 한다.
+3. 확인은 본부 개발 서버 http://hq.dainchat.com:3080 (PM2 `agentclass-web`, `web/` 의 vite dev) 에서 한다.
 4. 목업 화면 부품 = `web/src/components/mock/` (VSCodeMock · AgentTerminal · WebMocks), 필드 정의 = `web/src/content/schema.ts`.
 5. 공용 그림 = `web/public/illustrations/*.svg`, 캡처 = `web/public/shots/`. JSON 에는 `/illustrations/x.svg` 처럼 루트 경로로 적는다
    (배포 하위경로 `/ai-agent-class/` 는 `asset()` 이 붙인다 — `web/src/lib/utils.ts`).
