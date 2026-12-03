@@ -11,7 +11,8 @@ owner: ours-public
 AI 에이전트 강의(basic · advanced · automation 과정)의 수업자료를 슬라이드 데이터로 만들고 GitHub Pages(hw5511.github.io/ai-agent-class)로 배포한다. 수강생과 강사가 보는 공개 저장소다.
 
 ## 지금 상태
-- 정본 뷰어는 `web/` React(shadcn) 버전. basic 1~4회차는 새 슬라이드로 검수 완료, 5~8회차와 advanced 는 기존 이미지 슬라이드 + 액션박스(상세 = `TODO.md`).
+- 정본 뷰어는 `web/` React(shadcn) 버전. basic 1~8회차와 advanced 1~8회차 전부 새 슬라이드(세션 파일 + 파트 파일, 2026-12-03 확인)다. 옛 이미지 슬라이드는 advanced 4회차 파트 `a4-legacy-public-apis` 한 장만 남았다(상세 = `TODO.md`).
+- 남은 일: advanced 6·8회차 설명 보강(11-23 지적, 분석만 끝났고 수정은 아직, 상세 = `TODO.md`).
 - automation 은 2026-10-23 부터 새 슬라이드만 쓴다(4회차 x 4시간).
 - 진행 중인 일감은 커밋 이력(`git log`)이 일지다. 지금 어디까지인지는 최근 커밋 메시지를 먼저 본다.
 
@@ -30,8 +31,8 @@ automation 은 2026-10-23 부터 새 슬라이드만 쓴다(4회차 x 4시간, 1
 
 | 종류 | 위치 | 설명 |
 |---|---|---|
-| 새 슬라이드 (CEO 검수 완료: basic 1~4회차) | `web/src/content/sessions/<course>/stepNN.json` + `web/src/content/parts/<part-id>.json` | 템플릿 + 목업 화면 + 설명(notes) + 액션박스. 회차 파일은 파트 id 목록만 갖는다 |
-| 기존 슬라이드 (basic 5~8회차, advanced 전체) | `courses/<course>/stepNN.json` + `assets/...` 이미지 | 옛 덱을 그대로 이미지 슬라이드로 보여주고 액션박스를 붙인다. 같은 회차에 새 세션 파일이 생기면 그쪽이 대체한다 |
+| 새 슬라이드 (basic 1~8회차, advanced 1~8회차 전부) | `web/src/content/sessions/<course>/stepNN.json` + `web/src/content/parts/<part-id>.json` | 템플릿 + 목업 화면 + 설명(notes) + 액션박스. 회차 파일은 파트 id 목록만 갖는다 |
+| 기존 슬라이드 (지금 쓰는 회차 없음) | `courses/<course>/stepNN.json` + `assets/...` 이미지 | 옛 덱을 이미지 슬라이드로 보여주고 액션박스를 붙이는 대체 경로. basic · advanced 모든 회차에 새 세션 파일이 생겨 그쪽이 대체했다(`load.ts` 의 `adaptLegacy` 는 남아 있다) |
 
 **회차 구성 규칙 (CEO, 반복 지시):** 어느 회차에도 `정리` · `마무리` 파트를 넣지 않는다. `check-content.mjs` 가 막는다.
 
