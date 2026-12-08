@@ -37,7 +37,7 @@ automation 은 2026-10-23 부터 새 슬라이드만 쓴다(4회차 x 4시간, 1
 **회차 구성 규칙 (CEO, 반복 지시):** 어느 회차에도 `정리` · `마무리` 파트를 넣지 않는다. `check-content.mjs` 가 막는다.
 
 **새 슬라이드를 고칠 때:**
-1. 규칙 = `web/CONTENT_RULES.md` (시각요소만 슬라이드에 · 설명은 키워드로 notes 에 · 번호 배지 = notes 번호).
+1. 규칙 = `web/CONTENT_RULES.md` (시각요소만 슬라이드에 · 설명은 notes 에 · 제목(head)은 키워드 · 설명 본문(body)은 1~3문장 말씀체 · 번호 배지 = notes 번호). 키워드 규칙은 head 에만 적용된다(CEO 09-22 두 번째 개정, 검사기도 head 만 막는다).
 2. `node web/scripts/check-content.mjs` 가 0 errors 여야 한다 (배지↔설명 짝 · 문장형 제목 · AI 말투 검사).
 3. 확인은 본부 개발 서버 http://hq.dainchat.com:3080 (PM2 `agentclass-web`, `web/` 의 vite dev) 에서 한다.
 4. 목업 화면 부품 = `web/src/components/mock/` (VSCodeMock · AgentTerminal · WebMocks), 필드 정의 = `web/src/content/schema.ts`.
