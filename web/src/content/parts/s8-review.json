@@ -1,0 +1,40 @@
+{
+  "id": "s8-review",
+  "title": "복습 영상",
+  "summary": "수업이 끝난 뒤 woohee.me/class/10001 에서 이 과정 영상 복습",
+  "slides": [
+    {
+      "id": "s8-review-01",
+      "template": "illustration",
+      "title": "복습 영상 사이트",
+      "illustration": "/illustrations/review-basic.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "강의 영상 목록",
+          "body": "woohee.me/class/10001 기초 과정 수업 영상 모음"
+        },
+        {
+          "n": 2,
+          "head": "주소로 접속",
+          "body": "주소창에 woohee.me/class/10001 입력"
+        },
+        {
+          "n": 3,
+          "head": "QR 스캔",
+          "body": "휴대폰 카메라로 QR 촬영 후 바로 접속"
+        }
+      ],
+      "action": {
+        "label": "복습 영상",
+        "items": [
+          {
+            "kind": "link",
+            "href": "https://woohee.me/class/10001",
+            "text": "woohee.me/class/10001 열기"
+          }
+        ]
+      }
+    }
+  ]
+}

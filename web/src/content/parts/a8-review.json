@@ -1,0 +1,40 @@
+{
+  "id": "a8-review",
+  "title": "복습 영상",
+  "summary": "심화 과정 영상은 woohee.me/class/10002 에 업로드 예정",
+  "slides": [
+    {
+      "id": "a8-review-01",
+      "template": "illustration",
+      "title": "복습 영상 사이트",
+      "illustration": "/illustrations/review-advanced.svg",
+      "notes": [
+        {
+          "n": 1,
+          "head": "강의 준비 중",
+          "body": "woohee.me/class/10002 심화 과정, 영상 업로드 예정"
+        },
+        {
+          "n": 2,
+          "head": "주소로 접속",
+          "body": "주소창에 woohee.me/class/10002 입력"
+        },
+        {
+          "n": 3,
+          "head": "QR 스캔",
+          "body": "휴대폰 카메라로 QR 촬영 후 바로 접속"
+        }
+      ],
+      "action": {
+        "label": "복습 영상",
+        "items": [
+          {
+            "kind": "link",
+            "href": "https://woohee.me/class/10002",
+            "text": "woohee.me/class/10002 열기"
+          }
+        ]
+      }
+    }
+  ]
+}
