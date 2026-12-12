@@ -106,6 +106,7 @@
           {
             "kind": "copy",
             "value": "irm https://claude.ai/install.ps1 | iex",
+            "manualCopy": true,
             "desc": "Windows"
           },
           {
@@ -317,6 +318,7 @@
           {
             "kind": "copy",
             "value": "powershell -NoProfile -ExecutionPolicy ByPass -c \"irm https://chatgpt.com/codex/install.ps1 | iex\"",
+            "manualCopy": true,
             "desc": "Windows"
           },
           {

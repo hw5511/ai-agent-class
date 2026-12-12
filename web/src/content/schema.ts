@@ -461,6 +461,6 @@ export interface ActionBox {
 }
 
 export type ActionItem =
-  | { kind: "copy"; value: string; desc?: string }
+  | { kind: "copy"; value: string; desc?: string; manualCopy?: boolean }
   | { kind: "link"; href: string; text: string; desc?: string }
   | { kind: "download"; href: string; text: string; desc?: string }
