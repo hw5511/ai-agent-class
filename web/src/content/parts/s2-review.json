@@ -307,6 +307,7 @@
         "items": [
           {
             "kind": "copy",
+            "manualCopy": true,
             "value": "irm https://claude.ai/install.ps1 | iex"
           }
         ]

@@ -29,6 +29,7 @@
           {
             "kind": "copy",
             "value": "irm https://antigravity.google/cli/install.ps1 | iex",
+            "manualCopy": true,
             "desc": "Windows"
           },
           {

@@ -3,6 +3,7 @@ import { CheckIcon, CopyIcon, DownloadIcon, LinkIcon } from "lucide-react"
 import type { ActionBox, ActionItem } from "@/content/schema"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
 import { actionHref } from "@/lib/utils"
 
 // navigator.clipboard only exists on https/localhost; the class site is served over plain http on the
@@ -50,6 +51,29 @@ export function ActionPanel({ action }: { action?: ActionBox }) {
 
 function Item({ it }: { it: ActionItem }) {
   const [done, setDone] = useState(false)
+  // Installer commands are selected here. Only the student initiates the copy.
+  if (it.kind === "copy" && it.manualCopy) {
+    return (
+      <label className="flex flex-col gap-1">
+        <span className="flex flex-wrap items-center justify-between gap-x-1 text-sm text-muted-foreground">
+          {it.desc && <span>{it.desc}</span>}
+          <span className="text-xs">드래그해서 복사(Ctrl+C)</span>
+        </span>
+        <Input
+          className="h-11 select-text"
+          readOnly
+          value={it.value}
+          title={it.value}
+          onFocus={e => e.currentTarget.select()}
+          onClick={e => e.currentTarget.select()}
+          onKeyDown={e => {
+            // Keep selection shortcuts inside the field instead of changing slides.
+            if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.stopPropagation()
+          }}
+        />
+      </label>
+    )
+  }
   if (it.kind === "copy") {
     return (
       <div className="flex flex-col gap-1">
